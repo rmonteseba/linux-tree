@@ -1,0 +1,465 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import { distros, stats } from "../data/distros";
+import { ERAS, eraForYear } from "../data/eras";
+import { STORY_SCENES } from "../data/stories";
+import { tree, nodeById, yearToX, YEAR_START, YEAR_END } from "../lib/tree";
+
+const site = Astro.site ?? new URL("https://linux-tree.pages.dev");
+const years = Array.from(
+  { length: YEAR_END - YEAR_START + 1 },
+  (_, i) => YEAR_START + i,
+);
+const labelledYears = years.filter(
+  (year) => year === YEAR_START || year === YEAR_END || year % 5 === 0,
+);
+const eraById = new Map(ERAS.map((era) => [era.id, era]));
+const rootEra = eraForYear(1991);
+
+const edgePath = (fromId: string, toId: string) => {
+  const from = nodeById.get(fromId)!;
+  const to = nodeById.get(toId)!;
+  const x1 = from.x + from.r + 2;
+  const y1 = from.y;
+  const x2 = to.x - to.r - 2;
+  const y2 = to.y;
+  const dx = Math.max(42, (x2 - x1) * 0.48);
+  return `M ${x1.toFixed(2)} ${y1.toFixed(2)} C ${(x1 + dx).toFixed(2)} ${y1.toFixed(2)}, ${(x2 - dx).toFixed(2)} ${y2.toFixed(2)}, ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+};
+
+const payload = {
+  tree,
+  scenes: STORY_SCENES,
+};
+const payloadJson = JSON.stringify(payload).replace(/</g, "\\u003c");
+
+const title = "Árbol de Linux — el mapa interactivo de las distribuciones";
+const description =
+  "Explora 60 distribuciones de Linux en un mapa interactivo: de Debian y Red Hat a Arch, NixOS, Android y Nura. Arrastra, acerca y descubre su historia, su linaje y sus derivadas.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Árbol de Linux",
+    alternateName: "El árbol de Linux",
+    url: site.href,
+    description,
+    inLanguage: "es",
+    publisher: {
+      "@type": "Organization",
+      name: "Árbol de Linux",
+      url: site.href,
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Árbol de Linux",
+    url: site.href,
+    applicationCategory: "EducationalApplication",
+    operatingSystem: "Any",
+    browserRequirements: "Requires JavaScript",
+    inLanguage: "es",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    description,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Distribuciones y proyectos del árbol de Linux",
+    numberOfItems: tree.nodes.length,
+    itemListElement: tree.nodes.map((node, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: node.name,
+      url: new URL(`/distro/${node.id}/`, site).href,
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  bodyClass="map-page intro-open"
+  era={rootEra}
+  jsonLd={jsonLd}
+  canonicalPath="/"
+>
+  <!-- Portada / intro -->
+  <section class="intro" id="intro" aria-labelledby="intro-title">
+    <div class="intro__inner">
+      <div class="intro__visual" aria-hidden="true">
+        <svg class="intro__branch" viewBox="0 0 340 118" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="34" cy="60" r="27" stroke="#F2B45C" stroke-opacity=".12" />
+          <circle cx="34" cy="60" r="17" stroke="#F2B45C" stroke-opacity=".28" />
+          <path d="M43 60C66 60 70 92 88 92" stroke="#F2B45C" stroke-opacity=".62" stroke-width="1.4" />
+          <path d="M43 60C70 60 94 54 126 54" stroke="#FF7A86" stroke-opacity=".62" stroke-width="1.4" />
+          <path d="M43 60C80 60 108 82 166 82" stroke="#49D6E9" stroke-opacity=".6" stroke-width="1.4" />
+          <path d="M43 60C110 60 148 38 216 38" stroke="#A78BFA" stroke-opacity=".62" stroke-width="1.4" />
+          <path d="M43 60C132 60 208 62 286 62" stroke="#6EE7B7" stroke-opacity=".62" stroke-width="1.4" />
+          <circle cx="34" cy="60" r="9" fill="#F2B45C" />
+          <circle cx="34" cy="60" r="4" fill="#FFF7E3" fill-opacity=".7" />
+          <circle cx="92" cy="92" r="11" fill="#F2B45C" fill-opacity=".13" />
+          <circle cx="92" cy="92" r="4.6" fill="#F2B45C" />
+          <circle cx="131" cy="54" r="11" fill="#FF7A86" fill-opacity=".13" />
+          <circle cx="131" cy="54" r="4.6" fill="#FF7A86" />
+          <circle cx="171" cy="82" r="11" fill="#49D6E9" fill-opacity=".13" />
+          <circle cx="171" cy="82" r="4.6" fill="#49D6E9" />
+          <circle cx="221" cy="38" r="11" fill="#A78BFA" fill-opacity=".13" />
+          <circle cx="221" cy="38" r="4.6" fill="#A78BFA" />
+          <circle cx="291" cy="62" r="11" fill="#6EE7B7" fill-opacity=".13" />
+          <circle cx="291" cy="62" r="4.6" fill="#6EE7B7" />
+        </svg>
+        <div class="intro__visual-foot">
+          <span>1991</span>
+          <span>Un kernel · cinco etapas</span>
+          <span>2026</span>
+        </div>
+      </div>
+      <p class="eyebrow">
+        <span class="eyebrow__line"></span>
+        Mapa interactivo · 1991—2026
+      </p>
+      <h1 id="intro-title">Un kernel.<br /><span>Muchos mundos.</span></h1>
+      <p class="intro__lede">
+        Cómo una idea de Linus Torvalds se convirtió en un bosque de
+        distribuciones. Arrastra, acerca y sigue el hilo de cada rama.
+      </p>
+
+      <div class="journey-rail" aria-label="Cinco etapas del mapa">
+        {
+          ERAS.map((era) => (
+            <div class="journey-rail__item" style={`--c:${era.color}`}>
+              <span class="journey-rail__bar" aria-hidden="true" />
+              <span class="journey-rail__name">{era.name}</span>
+              <span class="journey-rail__range">{era.range}</span>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="intro__stats">
+        <div><strong>{stats.projects}</strong><span>proyectos</span></div>
+        <div><strong>{stats.families}</strong><span>familias</span></div>
+        <div><strong>{stats.years}</strong><span>años</span></div>
+      </div>
+
+      <div class="intro__actions">
+        <button class="btn btn--primary" id="intro-explore" type="button">
+          Explorar el árbol
+          <Icon name="arrow-right" size={17} />
+        </button>
+        <button class="btn btn--ghost" id="intro-story" type="button">
+          <Icon name="play" size={15} />
+          Hacer el recorrido
+        </button>
+      </div>
+
+      <p class="intro__hint">
+        <span class="intro__hint-mouse">Rueda para acercar <i>·</i> Arrastra <i>·</i> Pulsa un nodo</span>
+        <span class="intro__hint-touch">Pellizca para acercar <i>·</i> Arrastra <i>·</i> Toca un nodo</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Barra superior -->
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Árbol de Linux, inicio">
+      <span class="brand__mark" aria-hidden="true"><i></i></span>
+      linux<span class="brand__slash">/</span>tree
+    </a>
+
+    <div class="topbar__journey" id="journey-chip" aria-live="polite">
+      <span class="topbar__dot" aria-hidden="true"></span>
+      <span id="journey-label">{rootEra.range} · {rootEra.name}</span>
+    </div>
+
+    <nav class="topbar__actions" aria-label="Controles principales">
+      <a class="icon-btn" href="/fuentes/" aria-label="Fuentes y método" title="Fuentes y método">
+        <Icon name="info" size={18} />
+      </a>
+      <button class="icon-btn" id="search-open" type="button" aria-label="Buscar proyecto" title="Buscar (/)">
+        <Icon name="search" size={18} />
+      </button>
+      <button
+        class="btn btn--accent btn--compact"
+        id="story-open"
+        type="button"
+        aria-pressed="false"
+        aria-label="Iniciar recorrido guiado"
+      >
+        <span class="btn__icon" id="story-open-icon" aria-hidden="true"><Icon name="play" size={13} /></span>
+        <span class="btn__label">Recorrido</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Escenario del mapa -->
+  <main class="stage" id="stage" aria-label="Mapa interactivo del árbol de Linux" inert>
+    <div class="world" id="world" style={`width:${tree.width}px;height:${tree.height}px`}>
+      {
+        tree.eras.map((era) => (
+          <div
+            class="era-band"
+            data-era-band={era.id}
+            style={`left:${era.start}px;width:${era.width}px;--c:${era.color};--c-rgb:${era.rgb}`}
+          >
+            <div class="era-band__head">
+              <span class="era-band__name">{era.name}</span>
+              <span class="era-band__range">{era.range}</span>
+            </div>
+          </div>
+        ))
+      }
+
+      {
+        tree.lanes.map((lane) => (
+          <div
+            class="lane-band"
+            data-family={lane.id}
+            style={`top:${lane.top}px;height:${lane.height}px`}
+          >
+            <div class="lane-band__head">
+              <span class="lane-band__name">{lane.name}</span>
+              <span class="lane-band__sub">{lane.sub}</span>
+              <span class="lane-band__count">
+                {lane.count} {lane.count === 1 ? "proyecto" : "proyectos"}
+              </span>
+            </div>
+          </div>
+        ))
+      }
+
+      {
+        years.map((year) => (
+          <span
+            class:list={["year-line", { "year-line--major": year % 5 === 0 }]}
+            style={`left:${yearToX(year)}px`}
+            aria-hidden="true"
+          />
+        ))
+      }
+
+      <div class="year-labels" aria-hidden="true">
+        {
+          labelledYears.map((year) => (
+            <span class="year-label" style={`left:${yearToX(year)}px`}>
+              {year}
+            </span>
+          ))
+        }
+      </div>
+
+      <svg
+        class="edges"
+        id="edges"
+        width={tree.width}
+        height={tree.height}
+        viewBox={`0 0 ${tree.width} ${tree.height}`}
+        aria-hidden="true"
+      >
+        {
+          tree.edges.map((edge) => (
+            <path
+              class={`edge edge--${edge.type}`}
+              id={`edge-${edge.from}--${edge.to}`}
+              data-from={edge.from}
+              data-to={edge.to}
+              d={edgePath(edge.from, edge.to)}
+              style={`--c:${edge.color};--c-rgb:${edge.rgb}`}
+            />
+          ))
+        }
+      </svg>
+
+      {
+        tree.nodes.map((node) => (
+          <button
+            type="button"
+            class:list={[
+              "node",
+              `node--${node.kind}`,
+              `node--era-${node.era}`,
+              {
+                "node--major": node.major,
+                "node--archived": node.status === "archived",
+                "node--root": node.family === "root",
+              },
+            ]}
+            id={`node-${node.id}`}
+            data-id={node.id}
+            data-era={node.era}
+            data-family={node.family}
+            aria-label={`${node.name}, ${node.born}. ${node.tagline}`}
+            style={`left:${node.x}px;top:${node.y}px;--c:${node.color};--c-rgb:${node.rgb};--r:${node.r}`}
+          >
+            <span class="node__dot" aria-hidden="true" />
+            <span class="node__label">
+              <strong>{node.label}</strong>
+              <em>{node.born}{node.family === "root" ? " · kernel" : ""}</em>
+            </span>
+          </button>
+        ))
+      }
+    </div>
+    <div class="stage__vignette" aria-hidden="true"></div>
+  </main>
+
+  <!-- Controles flotantes y minimapa -->
+  <div class="hud" id="hud" inert>
+    <div class="zoom" role="group" aria-label="Zoom del mapa">
+      <button class="hud-btn" id="zoom-out" type="button" aria-label="Alejar">
+        <Icon name="minus" size={18} />
+      </button>
+      <span class="zoom__readout" id="zoom-readout" aria-hidden="true">100%</span>
+      <button class="hud-btn" id="zoom-in" type="button" aria-label="Acercar">
+        <Icon name="plus" size={18} />
+      </button>
+      <span class="zoom__sep" aria-hidden="true"></span>
+      <button class="hud-btn hud-btn--wide" id="zoom-fit" type="button" aria-label="Ver el mapa completo" title="Ver todo (0)">
+        <Icon name="fit" size={16} />
+        <span>Todo</span>
+      </button>
+    </div>
+
+    <p class="hud__hint" aria-hidden="true">
+      <span class="hud__mouse">Arrastra · Rueda para acercar</span>
+      <span class="hud__touch">Arrastra · Pellizca para acercar</span>
+    </p>
+
+    <div class="minimap" id="minimap" aria-hidden="true">
+      <span class="minimap__label">Mapa</span>
+      <div class="minimap__canvas">
+        <div class="minimap__frame" id="minimap-frame">
+          <div class="minimap__view" id="minimap-view"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel de detalle -->
+  <aside class="detail" id="detail" aria-hidden="true" aria-labelledby="detail-title">
+    <span class="detail__grab" aria-hidden="true"></span>
+    <button class="icon-btn detail__close" id="detail-close" type="button" aria-label="Cerrar ficha">
+      <Icon name="close" size={18} />
+    </button>
+    <div class="detail__scroll" id="detail-scroll">
+      <div class="detail__head">
+        <p class="eyebrow" id="detail-eyebrow"></p>
+        <span class="chip chip--status" id="detail-status"></span>
+      </div>
+      <h2 id="detail-title"></h2>
+      <p class="detail__tagline" id="detail-tagline"></p>
+      <div class="detail__chips" id="detail-chips"></div>
+      <p class="detail__summary" id="detail-summary"></p>
+      <div class="detail__lineage">
+        <span class="lineage__label">Linaje</span>
+        <div class="lineage__chain" id="detail-lineage"></div>
+      </div>
+      <section class="detail__section">
+        <h3>Contexto</h3>
+        <p id="detail-history"></p>
+      </section>
+      <section class="detail__section">
+        <h3>Por qué importa</h3>
+        <p id="detail-why"></p>
+      </section>
+      <section class="detail__section" id="detail-children-section">
+        <h3>Derivadas directas</h3>
+        <div class="detail__children" id="detail-children"></div>
+      </section>
+      <div class="detail__actions" id="detail-actions"></div>
+      <aside class="ad-card" aria-label="Publicidad">
+        <span class="ad-card__label">Publicidad</span>
+        <p>
+          <strong>Espacio reservado.</strong>
+          Aquí va un patrocinador o una unidad de AdSense cuando el sitio reciba
+          tráfico.
+        </p>
+      </aside>
+      <p class="detail__foot">
+        <a id="detail-permalink" href="#">Ficha completa y enlaces <span aria-hidden="true">→</span></a>
+        <button id="detail-copy" type="button">Copiar enlace</button>
+      </p>
+    </div>
+  </aside>
+  <div class="detail-scrim" id="detail-scrim"></div>
+
+  <!-- Recorrido guiado -->
+  <section class="story" id="story" aria-hidden="true" aria-labelledby="story-title">
+    <div class="story__top">
+      <span class="story__kicker" id="story-kicker">Recorrido</span>
+      <button class="icon-btn story__close" id="story-close" type="button" aria-label="Salir del recorrido">
+        <Icon name="close" size={18} />
+      </button>
+    </div>
+    <div class="story__steps" id="story-steps" aria-hidden="true">
+      {
+        STORY_SCENES.map((scene) => (
+          <span
+            class="story__step"
+            style={`--step-c:${eraById.get(scene.era)?.color ?? "#F2B45C"}`}
+          />
+        ))
+      }
+    </div>
+    <span class="story__era" id="story-era"></span>
+    <h2 id="story-title"></h2>
+    <p id="story-body"></p>
+    <div class="story__actions">
+      <button class="story__prev" id="story-prev" type="button">
+        <Icon name="arrow-left" size={15} />
+        Anterior
+      </button>
+      <span class="story__count" id="story-count"></span>
+      <button class="btn btn--accent btn--compact" id="story-next" type="button">
+        Siguiente
+        <Icon name="arrow-right" size={15} />
+      </button>
+    </div>
+  </section>
+
+  <!-- Buscador -->
+  <dialog class="search" id="search" aria-labelledby="search-label">
+    <div class="search__box">
+      <label class="sr-only" id="search-label" for="search-input">Buscar proyecto</label>
+      <div class="search__bar">
+        <Icon name="search" size={18} />
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Busca Debian, gaming, 2004, Alpine…"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+        />
+        <kbd>esc</kbd>
+      </div>
+      <p class="search__meta" id="search-meta"></p>
+      <ul class="search__results" id="search-results"></ul>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <nav class="noscript-nav" aria-label="Directorio de distribuciones">
+      <h2>Directorio del árbol de Linux</h2>
+      <ul>
+        {
+          distros.map((distro) => (
+            <li><a href={`/distro/${distro.id}/`}>{distro.name} ({distro.born})</a></li>
+          ))
+        }
+      </ul>
+    </nav>
+  </noscript>
+
+  <script type="application/json" id="tree-data" set:html={payloadJson} />
+  <script>
+    import "../scripts/tree.ts";
+  </script>
+</BaseLayout>

@@ -1,0 +1,41 @@
+---
+interface Props {
+  variant?: "inline" | "panel";
+  slot?: string;
+}
+
+const { variant = "inline", slot } = Astro.props;
+const client = import.meta.env.PUBLIC_ADSENSE_CLIENT ?? "";
+const adSlot = slot ?? import.meta.env.PUBLIC_ADSENSE_SLOT ?? "";
+const live = Boolean(client && adSlot);
+---
+
+{
+  live ? (
+    <aside class:list={["ad", `ad--${variant}`, "ad--live"]} aria-label="Publicidad">
+      <span class="ad__label">Publicidad</span>
+      <ins
+        class="adsbygoogle"
+        style="display:block"
+        data-ad-client={client}
+        data-ad-slot={adSlot}
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      />
+      <script is:inline>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </aside>
+  ) : (
+    <aside class:list={["ad", `ad--${variant}`, "ad--placeholder"]} aria-label="Espacio publicitario">
+      <span class="ad__label">Publicidad</span>
+      <div class="ad__copy">
+        <strong>Este espacio está reservado.</strong>
+        <span>
+          Aquí va un patrocinador o una unidad de AdSense. El anuncio real se
+          activa al definir las variables de entorno del build.
+        </span>
+      </div>
+    </aside>
+  )
+}

@@ -1,0 +1,97 @@
+---
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/instrument-sans";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  image?: string;
+  bodyClass?: string;
+  era?: { color: string; rgb: string };
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+  ogType?: "website" | "article";
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  image = "/og.png",
+  bodyClass = "",
+  era = { color: "#F2B45C", rgb: "242,180,92" },
+  jsonLd,
+  noindex = false,
+  ogType = "website",
+} = Astro.props;
+
+const site = Astro.site ?? new URL("https://linux-tree.pages.dev");
+const canonical = new URL(canonicalPath ?? Astro.url.pathname, site).href;
+const ogImage = new URL(image, site).href;
+const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT ?? "";
+const verification = process.env.GOOGLE_SITE_VERIFICATION ?? "";
+const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large"} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#07090F" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    {verification && <meta name="google-site-verification" content={verification} />}
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Árbol de Linux" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Árbol de Linux: un mapa interactivo de las distribuciones de Linux" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {
+      adsenseClient && (
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
+          crossorigin="anonymous"
+        />
+      )
+    }
+
+    {
+      ld.map((item) => (
+        <script type="application/ld+json" set:html={JSON.stringify(item)} />
+      ))
+    }
+  </head>
+  <body
+    class={bodyClass}
+    data-era="e1"
+    style={`--era:${era.color};--era-rgb:${era.rgb}`}
+  >
+    <div class="ambient ambient--a is-active" id="ambient-a" aria-hidden="true" style={`--a-rgb:${era.rgb}`}></div>
+    <div class="ambient ambient--b" id="ambient-b" aria-hidden="true" style={`--a-rgb:${era.rgb}`}></div>
+    <div class="grain" aria-hidden="true"></div>
+    <slot />
+  </body>
+</html>

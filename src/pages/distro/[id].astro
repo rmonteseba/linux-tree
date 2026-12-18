@@ -1,0 +1,390 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../../components/Icon.astro";
+import AdSlot from "../../components/AdSlot.astro";
+import { distros } from "../../data/distros";
+import { FAMILY_BY_ID, eraForYear } from "../../data/eras";
+import { nodeById, relationLabel, tree } from "../../lib/tree";
+import type { Distro } from "../../lib/schema";
+import "../../styles/article.css";
+
+export function getStaticPaths() {
+  return distros.map((distro) => ({
+    params: { id: distro.id },
+    props: { distro },
+  }));
+}
+
+interface Props {
+  distro: Distro;
+}
+
+const { distro } = Astro.props;
+const node = nodeById.get(distro.id)!;
+const era = eraForYear(distro.born);
+const family = FAMILY_BY_ID[distro.family];
+const site = Astro.site ?? new URL("https://linux-tree.pages.dev");
+
+const truncate = (text: string, max: number) =>
+  text.length <= max
+    ? text
+    : `${text.slice(0, max - 1).replace(/\s+\S*$/, "")}…`;
+
+const description = truncate(
+  `${distro.name} (${distro.born}): ${distro.tagline} Contexto, linaje y derivadas en el mapa interactivo de Linux.`,
+  158,
+);
+const pageTitle = `${distro.name}: historia, origen y derivadas | Árbol de Linux`;
+const canonicalPath = `/distro/${distro.id}/`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: pageTitle,
+  description,
+  inLanguage: "es",
+  dateModified: "2026-12-17",
+  mainEntityOfPage: new URL(canonicalPath, site).href,
+  isPartOf: { "@type": "WebSite", name: "Árbol de Linux", url: site.href },
+  about: {
+    "@type": "SoftwareApplication",
+    name: distro.name,
+    applicationCategory: "OperatingSystem",
+    operatingSystem: "Linux",
+  },
+  keywords: [distro.name, "Linux", "distribución Linux", family.name, ...distro.tags].join(", "),
+  author: { "@type": "Organization", name: "Árbol de Linux", url: site.href },
+  publisher: { "@type": "Organization", name: "Árbol de Linux", url: site.href },
+};
+
+const distroMap = new Map(distros.map((d) => [d.id, d]));
+
+function mainChain(d: Distro): string[] {
+  const chain = [d.id];
+  const guard = new Set<string>([d.id]);
+  let current = d;
+  while (current.parents.length) {
+    const preferred =
+      current.parents.find((parent) => parent.type !== "legacy") ?? current.parents[0];
+    if (guard.has(preferred.id)) break;
+    const parent = nodeById.get(preferred.id);
+    if (!parent) break;
+    chain.unshift(parent.id);
+    guard.add(parent.id);
+    current = distroMap.get(parent.id)!;
+  }
+  return chain;
+}
+
+const chain = mainChain(distro).map((id) => nodeById.get(id)!).filter(Boolean);
+const parentsInfo = distro.parents.map((parent) => ({
+  node: nodeById.get(parent.id)!,
+  relation: relationLabel(parent.type),
+}));
+const childNodes = node.children.map((id) => nodeById.get(id)!).filter(Boolean);
+
+// Internal linking: direct children first, then parents, then the closest
+// neighbours in the same family.
+const relatedIds = new Set<string>();
+for (const id of node.children.slice(0, 3)) relatedIds.add(id);
+for (const parent of node.parents) {
+  if (relatedIds.size < 4) relatedIds.add(parent.id);
+}
+const neighbours = tree.nodes
+  .filter((n) => n.family === distro.family && n.id !== distro.id)
+  .sort(
+    (a, b) =>
+      Math.abs(a.born - distro.born) - Math.abs(b.born - distro.born) ||
+      a.born - b.born,
+  );
+for (const n of neighbours) {
+  if (relatedIds.size >= 4) break;
+  relatedIds.add(n.id);
+}
+const related = [...relatedIds]
+  .map((id) => nodeById.get(id))
+  .filter((n): n is NonNullable<typeof n> => Boolean(n))
+  .slice(0, 4);
+
+const kindText =
+  distro.kind === "kernel"
+    ? "Núcleo"
+    : distro.kind === "platform"
+      ? "Plataforma"
+      : distro.kind === "project"
+        ? "Proyecto"
+        : "Distribución";
+const statusText = distro.status === "archived" ? "Descontinuado" : "Activo";
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={description}
+  canonicalPath={canonicalPath}
+  bodyClass="article-page"
+  era={era}
+  jsonLd={jsonLd}
+  ogType="article"
+>
+  <div class="site-shell">
+    <header class="site-head">
+      <a class="brand" href="/" aria-label="Árbol de Linux, inicio">
+        <span class="brand__mark" aria-hidden="true"><i></i></span>
+        linux<span class="brand__slash">/</span>tree
+      </a>
+      <nav class="site-head__nav" aria-label="Navegación del sitio">
+        <a href="/">Mapa</a>
+        <a href="/fuentes/">Fuentes</a>
+        <a class="btn btn--primary btn--compact" href={`/?node=${distro.id}`}>
+          Ver en el árbol
+          <Icon name="arrow-right" size={15} />
+        </a>
+      </nav>
+    </header>
+
+    <main class="article">
+      <nav class="crumbs" aria-label="Miga de pan">
+        <a href="/">Árbol de Linux</a>
+        <span aria-hidden="true">/</span>
+        <span>{family.name}</span>
+        <span aria-hidden="true">/</span>
+        <span>{distro.label ?? distro.name}</span>
+      </nav>
+
+      <header class="article__hero">
+        <p class="eyebrow">
+          <span class="eyebrow__line"></span>
+          Era {era.range} · {era.name}
+        </p>
+        <h1>{distro.name}</h1>
+        <p class="article__tagline">{distro.tagline}</p>
+        <p class="article__lede">{distro.summary}</p>
+
+        <dl class="article__meta">
+          <div><dt>Año</dt><dd>{distro.born}</dd></div>
+          <div><dt>Familia</dt><dd>{family.name}</dd></div>
+          <div><dt>Tipo</dt><dd>{kindText}</dd></div>
+          <div><dt>Estado</dt><dd>{statusText}</dd></div>
+        </dl>
+      </header>
+
+      <div class="article__layout">
+        <article class="prose">
+          <section>
+            <h2>Contexto</h2>
+            <p>{distro.history}</p>
+          </section>
+
+          <section>
+            <h2>Por qué importa</h2>
+            <p>{distro.why}</p>
+          </section>
+
+          <section>
+            <h2>Linaje</h2>
+            {
+              distro.parents.length === 0 ? (
+                <p>
+                  No tiene padre en este mapa: es el punto de partida del que
+                  salen todas las ramas.
+                </p>
+              ) : (
+                <>
+                  <p>
+                    Esta es la ruta principal desde el kernel hasta {distro.label ?? distro.name}.
+                    Las líneas discontinuas del mapa señalan bases tecnológicas,
+                    orígenes históricos o legados; el resto son derivaciones directas.
+                  </p>
+                  <div class="chain" aria-label="Cadena de linaje">
+                    {chain.map((item, index) => (
+                      <>
+                        {index > 0 && <span class="chain__sep" aria-hidden="true">→</span>}
+                        {item.id === distro.id ? (
+                          <strong class="chain__current">{item.label}</strong>
+                        ) : (
+                          <a class="chain__link" href={`/distro/${item.id}/`}>{item.label}</a>
+                        )}
+                      </>
+                    ))}
+                  </div>
+                  <ul class="lineage-notes">
+                    {parentsInfo.map(({ node: parent, relation }) => (
+                      <li>
+                        <span>Base directa</span>
+                        <a href={`/distro/${parent.id}/`}>{parent.name}</a>
+                        <em>{relation}</em>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )
+            }
+          </section>
+
+          {
+            childNodes.length > 0 && (
+              <section>
+                <h2>Derivadas directas</h2>
+                <p>
+                  Proyectos que declaran a {distro.label ?? distro.name} como base,
+                  continuación o bifurcación en este mapa.
+                </p>
+                <div class="related-list">
+                  {childNodes.map((child) => (
+                    <a class="related-chip" href={`/distro/${child.id}/`} style={`--c:${child.color}`}>
+                      <i style={`background:${child.color}`} aria-hidden="true"></i>
+                      {child.label}
+                      <em>{child.born}</em>
+                    </a>
+                  ))}
+                </div>
+              </section>
+            )
+          }
+
+          <div class="article__cta">
+            <a class="btn btn--primary" href={`/?node=${distro.id}`}>
+              Abrir en el mapa interactivo
+              <Icon name="arrow-right" size={16} />
+            </a>
+            <span>Arrastra, acerca y sigue el hilo de sus derivadas.</span>
+          </div>
+
+          <AdSlot variant="inline" />
+
+          <section class="article__sources">
+            <h2>Fuentes y enlaces</h2>
+            <ul>
+              {
+                distro.official && (
+                  <li>
+                    <a href={distro.official} target="_blank" rel="noopener noreferrer">
+                      Sitio oficial ↗
+                    </a>
+                  </li>
+                )
+              }
+              <li>
+                <a href={distro.wikipedia} target="_blank" rel="noopener noreferrer">
+                  Wikipedia ↗
+                </a>
+              </li>
+              <li><a href="/fuentes/">Metodología y fuentes del mapa</a></li>
+            </ul>
+            <p class="article__updated">
+              Ficha revisada en diciembre de 2026. El mapa es una selección
+              curada: si echas algo en falta, la metodología explica el criterio.
+            </p>
+          </section>
+        </article>
+
+        <aside class="article__aside" aria-label="Resumen y atajos">
+          <div class="aside-card aside-card--tree">
+            <span class="eyebrow">En el árbol</span>
+            <p>
+              Mira a <strong>{distro.label ?? distro.name}</strong> en su
+              época, con su linaje y sus derivadas iluminados.
+            </p>
+            <a class="btn btn--accent" href={`/?node=${distro.id}`}>
+              Abrir el mapa
+              <Icon name="arrow-right" size={15} />
+            </a>
+            <div class="aside-path">
+              {
+                chain.map((item, index) => (
+                  <>
+                    {index > 0 && <span aria-hidden="true">→</span>}
+                    {item.id === distro.id ? (
+                      <strong>{item.label}</strong>
+                    ) : (
+                      <a href={`/distro/${item.id}/`}>{item.label}</a>
+                    )}
+                  </>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="aside-card">
+            <span class="aside-card__label">Ficha</span>
+            <dl class="aside-dl">
+              <dt>Familia</dt>
+              <dd>{family.name}</dd>
+              <dt>Etapa</dt>
+              <dd>{era.name} <span>({era.range})</span></dd>
+              <dt>Tipo</dt>
+              <dd>{kindText}</dd>
+              <dt>Estado</dt>
+              <dd>{statusText}</dd>
+              {
+                distro.official && (
+                  <>
+                    <dt>Oficial</dt>
+                    <dd>
+                      <a href={distro.official} target="_blank" rel="noopener noreferrer">
+                        {new URL(distro.official).hostname.replace(/^www\./, "")} ↗
+                      </a>
+                    </dd>
+                  </>
+                )
+              }
+              <dt>Wikipedia</dt>
+              <dd>
+                <a href={distro.wikipedia} target="_blank" rel="noopener noreferrer">
+                  Artículo ↗
+                </a>
+              </dd>
+            </dl>
+          </div>
+
+          <div class="aside-card">
+            <span class="aside-card__label">Etiquetas</span>
+            <div class="tag-cloud">
+              {distro.tags.map((tag) => <span class="chip">{tag}</span>)}
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      {
+        related.length > 0 && (
+          <section class="more-branches" aria-labelledby="related-title">
+            <h2 id="related-title">Otras ramas cerca de {distro.label ?? distro.name}</h2>
+            <div class="branch-grid">
+              {related.map((item) => (
+                <a
+                  class="branch-card"
+                  href={`/distro/${item.id}/`}
+                  style={`--c:${item.color};--c-rgb:${item.rgb}`}
+                >
+                  <span class="branch-card__top">
+                    <i class="branch-card__dot" aria-hidden="true"></i>
+                    <span class="branch-card__year">{item.born}</span>
+                  </span>
+                  <h3>{item.name}</h3>
+                  <p>{item.tagline}</p>
+                  <span class="branch-card__more">Ver ficha →</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )
+      }
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <a class="brand brand--small" href="/">
+          <span class="brand__mark" aria-hidden="true"><i></i></span>
+          linux<span class="brand__slash">/</span>tree
+        </a>
+        <p>Un mapa curado de 60 proyectos y 8 familias. Actualizado en diciembre de 2026.</p>
+      </div>
+      <nav aria-label="Enlaces del pie">
+        <a href="/">Mapa interactivo</a>
+        <a href="/fuentes/">Fuentes y método</a>
+        <a href="/privacidad/">Privacidad</a>
+      </nav>
+    </footer>
+  </div>
+</BaseLayout>
