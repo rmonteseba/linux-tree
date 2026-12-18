@@ -23,7 +23,7 @@ const { distro } = Astro.props;
 const node = nodeById.get(distro.id)!;
 const era = eraForYear(distro.born);
 const family = FAMILY_BY_ID[distro.family];
-const site = Astro.site ?? new URL("https://linux-tree.pages.dev");
+const site = Astro.site ?? new URL("https://arboldelinux.pages.dev");
 
 const truncate = (text: string, max: number) =>
   text.length <= max

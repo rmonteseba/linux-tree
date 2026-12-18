@@ -1,7 +1,7 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
-const site = process.env.SITE_URL ?? "https://linux-tree.pages.dev";
+const site = process.env.SITE_URL ?? "https://arboldelinux.pages.dev";
 
 export default defineConfig({
   site,

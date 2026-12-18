@@ -7,8 +7,8 @@ and take a seven-chapter guided tour whose accent colour changes with each era.
 
 The site copy and dataset are in Spanish; code, comments and docs are in English.
 
-- **Live (production, after approval):** <https://linux-tree.pages.dev>
-- **Prototype preview:** <https://prototype.linux-tree.pages.dev>
+- **Live (production, after approval):** <https://arboldelinux.pages.dev>
+- **Prototype preview:** <https://prototype.arboldelinux.pages.dev>
 - **Repo:** <https://github.com/rmonteseba/linux-tree>
 
 > Prototype status (v0.1, December 2026). The data is a curated selection of 60
@@ -119,7 +119,7 @@ but do not commit `.env`.
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `SITE_URL` | no (defaults to `https://linux-tree.pages.dev`) | Canonical origin used by Astro, sitemap and JSON-LD. Set it when deploying to a different domain. |
+| `SITE_URL` | no (defaults to `https://arboldelinux.pages.dev`) | Canonical origin used by Astro, sitemap and JSON-LD. Set it when deploying to a different domain. |
 | `PUBLIC_ADSENSE_CLIENT` | no | AdSense publisher ID (`ca-pub-…`). When set, the AdSense script is added site-wide. |
 | `PUBLIC_ADSENSE_SLOT` | no | Responsive ad unit slot. A real unit renders only when **both** AdSense values are present; otherwise `AdSlot.astro` shows an inert "espacio reservado" placeholder. |
 | `GOOGLE_SITE_VERIFICATION` | no | Google Search Console HTML-tag token; adds `<meta name="google-site-verification">` at build time. |
@@ -133,7 +133,7 @@ Ad slots are prepared but **inert by default**: without both AdSense variables
 the site loads no Google scripts and shows labelled placeholders (the sticker
 explains they are reserved, so users are not misled). Before turning ads on:
 
-1. Get AdSense approval for `linux-tree.pages.dev` (or the custom domain) and
+1. Get AdSense approval for `arboldelinux.pages.dev` (or the custom domain) and
    create a responsive display unit.
 2. Set `PUBLIC_ADSENSE_CLIENT` and `PUBLIC_ADSENSE_SLOT` at build/deploy time
    (Cloudflare Pages env vars or `.env` locally) and rebuild.
@@ -156,11 +156,11 @@ descriptions, Open Graph/Twitter image (`/og.png`, 1200×630), JSON-LD
 
 After the production deploy is approved:
 
-1. Verify the property `https://linux-tree.pages.dev` in Search Console using
+1. Verify the property `https://arboldelinux.pages.dev` in Search Console using
    the HTML-tag method; put the token in `GOOGLE_SITE_VERIFICATION` and rebuild
    and redeploy so the meta tag is in the HTML. (DNS verification is an
    alternative if a custom domain is attached later.)
-2. Submit `https://linux-tree.pages.dev/sitemap-index.xml`.
+2. Submit `https://arboldelinux.pages.dev/sitemap-index.xml`.
 3. Request indexing for `/` and `/fuentes/`; check Coverage for the 61 ficha
    URLs and `/privacidad/`.
 4. Use URL Inspection before sharing; preview deployments (`*--*.pages.dev` and
@@ -178,18 +178,19 @@ production behind explicit approval (bank rule). CI runs on every PR and on
 
 Requirements: `CLOUDFLARE_API_TOKEN` with Pages edit permission and
 `CLOUDFLARE_ACCOUNT_ID` in the environment; Cloudflare Pages project named
-`linux-tree` (direct upload).
+`arboldelinux` (direct upload; the `linux-tree` Pages subdomain is already taken
+globally, so the repo keeps the name and the site uses `arboldelinux.pages.dev`).
 
 ```bash
 npm ci
 npm run check
 npm run build
-npx --yes wrangler@4 pages deploy dist --project-name linux-tree --branch main
+npx --yes wrangler@4 pages deploy dist --project-name arboldelinux --branch main
 ```
 
-- Production URL: `https://linux-tree.pages.dev` (branch `main`).
+- Production URL: `https://arboldelinux.pages.dev` (branch `main`).
 - Preview of a branch/PR: deploy the same `dist/` with
-  `--branch <branch>` (for example `prototype`) → `https://prototype.linux-tree.pages.dev`.
+  `--branch <branch>` (for example `prototype`) → `https://prototype.arboldelinux.pages.dev`.
   Preview deployments are for review; do not submit them to Search Console.
 - Verify a deploy by probing the deployed HTML, `/sitemap-index.xml`, `/og.png`,
   `/robots.txt` and one `/distro/<id>/` page, and confirming the deployed asset

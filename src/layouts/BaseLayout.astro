@@ -29,7 +29,7 @@ const {
   ogType = "website",
 } = Astro.props;
 
-const site = Astro.site ?? new URL("https://linux-tree.pages.dev");
+const site = Astro.site ?? new URL("https://arboldelinux.pages.dev");
 const canonical = new URL(canonicalPath ?? Astro.url.pathname, site).href;
 const ogImage = new URL(image, site).href;
 const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT ?? "";
