@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import "../styles/article.css";
+---
+
+<BaseLayout
+  title="Página no encontrada — Árbol de Linux"
+  description="La página que buscas no existe. Vuelve al mapa interactivo del árbol de Linux."
+  canonicalPath="/404/"
+  bodyClass="article-page not-found-page"
+  noindex
+>
+  <div class="site-shell">
+    <header class="site-head">
+      <a class="brand" href="/" aria-label="Árbol de Linux, inicio">
+        <span class="brand__mark" aria-hidden="true"><i></i></span>
+        linux<span class="brand__slash">/</span>tree
+      </a>
+      <nav class="site-head__nav" aria-label="Navegación del sitio">
+        <a href="/">Mapa</a>
+        <a href="/fuentes/">Fuentes</a>
+      </nav>
+    </header>
+    <main class="not-found">
+      <p class="eyebrow"><span class="eyebrow__line"></span> Error 404</p>
+      <h1>Esta rama<br />no existe.</h1>
+      <p>
+        El enlace que seguiste no apunta a ninguna ficha del árbol. Puede que
+        el proyecto haya cambiado de nombre o que la dirección esté incompleta.
+      </p>
+      <div class="not-found__actions">
+        <a class="btn btn--primary" href="/">
+          Volver al mapa
+          <Icon name="arrow-right" size={16} />
+        </a>
+        <a class="btn btn--ghost" href="/fuentes/">Ver fuentes y método</a>
+      </div>
+    </main>
+  </div>
+</BaseLayout>

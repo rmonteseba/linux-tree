@@ -1,0 +1,167 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import "../styles/article.css";
+
+const site = Astro.site ?? new URL("https://arboldelinux.pages.dev");
+const title = "Privacidad — Árbol de Linux";
+const description =
+  "Privacidad del Árbol de Linux: sitio estático sin cuentas ni formularios, publicidad de Google AdSense solo si se activa y cómo se gestionan las cookies.";
+const updated = "18 de diciembre de 2026";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: title,
+  url: new URL("/privacidad/", site).href,
+  inLanguage: "es",
+  dateModified: "2026-12-18",
+  isPartOf: { "@type": "WebSite", name: "Árbol de Linux", url: site.href },
+  description,
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/privacidad/"
+  bodyClass="article-page sources-page"
+  era={{ color: "#49D6E9", rgb: "73,214,233" }}
+  jsonLd={jsonLd}
+>
+  <div class="site-shell">
+    <header class="site-head">
+      <a class="brand" href="/" aria-label="Árbol de Linux, inicio">
+        <span class="brand__mark" aria-hidden="true"><i></i></span>
+        linux<span class="brand__slash">/</span>tree
+      </a>
+      <nav class="site-head__nav" aria-label="Navegación del sitio">
+        <a href="/">Mapa</a>
+        <a href="/fuentes/">Fuentes</a>
+        <a class="btn btn--primary btn--compact" href="/">
+          Abrir el árbol
+          <Icon name="arrow-right" size={15} />
+        </a>
+      </nav>
+    </header>
+
+    <main class="article sources">
+      <nav class="crumbs" aria-label="Miga de pan">
+        <a href="/">Árbol de Linux</a>
+        <span aria-hidden="true">/</span>
+        <span>Privacidad</span>
+      </nav>
+
+      <header class="article__hero">
+        <p class="eyebrow">
+          <span class="eyebrow__line"></span>
+          Transparencia · actualizado el {updated}
+        </p>
+        <h1>Privacidad,<br />sin letra pequeña.</h1>
+        <p class="article__lede">
+          El Árbol de Linux es un sitio estático, gratuito y de solo lectura.
+          No tiene cuentas, formularios, comentarios ni boletines: para
+          recorrerlo no necesitas entregar ningún dato personal.
+        </p>
+      </header>
+
+      <div class="sources-grid">
+        <section>
+          <h2>Qué datos maneja el sitio</h2>
+          <p>
+            El sitio no usa cookies propias, analítica ni píxeles de seguimiento.
+            El único almacenamiento local es técnico: el navegador puede guardar
+            el parámetro <code>?node=</code> en la URL y el historial de
+            navegación para que puedas compartir un enlace directo a una ficha;
+            esa información se queda en tu dispositivo.
+          </p>
+          <p>
+            El alojamiento en Cloudflare Pages registra datos técnicos de la
+            conexión —como la dirección IP, el agente de usuario y la página
+            solicitada— en sus registros de seguridad y rendimiento. Ese
+            tratamiento lo hace Cloudflare según su propia
+            <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer">política de privacidad</a>.
+          </p>
+
+          <h2>Publicidad</h2>
+          <p>
+            El prototipo reserva espacios publicitarios, pero todavía no carga
+            anuncios ni scripts de terceros. Si el proyecto activa Google
+            AdSense, Google y sus socios podrán usar cookies o identificadores
+            del dispositivo para mostrar anuncios, limitar su frecuencia y
+            medir su rendimiento. En ese momento se pedirá tu consentimiento
+            cuando la normativa lo exija (por ejemplo, en el Espacio Económico
+            Europeo y el Reino Unido) y podrás cambiar tu elección desde el
+            enlace de preferencias de cookies.
+          </p>
+          <p>
+            Puedes consultar cómo usa Google las cookies en
+            <a href="https://policies.google.com/technologies/ads?hl=es" rel="noopener noreferrer">Publicidad de Google</a>
+            y gestionar tus preferencias en
+            <a href="https://myadcenter.google.com/?hl=es" rel="noopener noreferrer">Mi Centro de Anuncios</a>.
+            Los patrocinadores editoriales, si los hubiera, se identificarán de
+            forma clara como publicidad y no influirán en el contenido del mapa.
+          </p>
+
+          <h2>Enlaces externos</h2>
+          <p>
+            Las fichas enlazan a sitios oficiales y a Wikipedia. Al salir del
+            Árbol de Linux entras a sitios de terceros con sus propias políticas
+            de privacidad y cookies; este sitio no controla esos destinos.
+          </p>
+
+          <h2>Contacto</h2>
+          <p>
+            ¿Detectaste un error en una fecha, una fuente o esta política? Puedes
+            abrir un reporte en el
+            <a href="https://github.com/rmonteseba/linux-tree/issues" rel="noopener noreferrer">repositorio del proyecto</a>.
+            El código y el contenido se revisan públicamente antes de publicarse.
+          </p>
+          <p>
+            Este aviso se actualizará cuando cambie el tratamiento de datos —por
+            ejemplo, al activar la publicidad o una herramienta de analítica— y
+            la fecha de la parte superior reflejará el último cambio.
+          </p>
+        </section>
+
+        <section>
+          <h2>Resumen para leer en diez segundos</h2>
+          <p>
+            <strong>Sin cuentas.</strong> No hay registro ni inicio de sesión.<br />
+            <strong>Sin formularios.</strong> No recopilamos correos ni nombres.<br />
+            <strong>Sin rastreo propio.</strong> Cero analítica y cero cookies
+            propias.<br />
+            <strong>Publicidad futura.</strong> Solo si se activa AdSense, con
+            consentimiento donde corresponda.
+          </p>
+        </section>
+      </div>
+
+      <div class="sources-cta">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__line"></span>Volver al mapa</p>
+          <h2>La mejor forma de entenderlo es recorrerlo.</h2>
+        </div>
+        <a class="btn btn--primary" href="/">
+          Abrir el árbol interactivo
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <a class="brand brand--small" href="/">
+          <span class="brand__mark" aria-hidden="true"><i></i></span>
+          linux<span class="brand__slash">/</span>tree
+        </a>
+        <p>Un mapa curado de 60 proyectos y 8 familias. Diciembre de 2026.</p>
+      </div>
+      <nav aria-label="Enlaces del pie">
+        <a href="/">Mapa interactivo</a>
+        <a href="/fuentes/">Fuentes y método</a>
+        <a href="/privacidad/" aria-current="page">Privacidad</a>
+      </nav>
+    </footer>
+  </div>
+</BaseLayout>

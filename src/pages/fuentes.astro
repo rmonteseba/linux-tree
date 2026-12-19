@@ -1,0 +1,282 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import AdSlot from "../components/AdSlot.astro";
+import { stats } from "../data/distros";
+import { tree } from "../lib/tree";
+import "../styles/article.css";
+
+const site = Astro.site ?? new URL("https://arboldelinux.pages.dev");
+const title = "Fuentes y método — Árbol de Linux";
+const description =
+  "Cómo se construyó el mapa interactivo del árbol de Linux: criterios de selección, fechas, tipos de linaje, fuentes, publicidad y verificación para buscadores.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  name: title,
+  url: new URL("/fuentes/", site).href,
+  inLanguage: "es",
+  dateModified: "2026-12-17",
+  isPartOf: { "@type": "WebSite", name: "Árbol de Linux", url: site.href },
+  description,
+};
+
+const edgesCount = tree.edges.length;
+const archivedCount = stats.archived;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/fuentes/"
+  bodyClass="article-page sources-page"
+  era={{ color: "#49D6E9", rgb: "73,214,233" }}
+  jsonLd={jsonLd}
+>
+  <div class="site-shell">
+    <header class="site-head">
+      <a class="brand" href="/" aria-label="Árbol de Linux, inicio">
+        <span class="brand__mark" aria-hidden="true"><i></i></span>
+        linux<span class="brand__slash">/</span>tree
+      </a>
+      <nav class="site-head__nav" aria-label="Navegación del sitio">
+        <a href="/">Mapa</a>
+        <a href="/fuentes/" aria-current="page">Fuentes</a>
+        <a class="btn btn--primary btn--compact" href="/">
+          Abrir el árbol
+          <Icon name="arrow-right" size={15} />
+        </a>
+      </nav>
+    </header>
+
+    <main class="article sources">
+      <nav class="crumbs" aria-label="Miga de pan">
+        <a href="/">Árbol de Linux</a>
+        <span aria-hidden="true">/</span>
+        <span>Fuentes y método</span>
+      </nav>
+
+      <header class="article__hero">
+        <p class="eyebrow">
+          <span class="eyebrow__line"></span>
+          Método · versión 0.1
+        </p>
+        <h1>Un mapa curado,<br />no un censo.</h1>
+        <p class="article__lede">
+          El árbol reúne {stats.projects} proyectos y {stats.families} familias
+          para contar cómo se diversificó Linux desde 1991. No están todas las
+          distribuciones que existen —serían cientos o miles—, sino las que
+          explican mejor las ramas, los cambios de base y las ideas que se
+          repitieron.
+        </p>
+      </header>
+
+      <div class="sources-grid">
+        <section>
+          <span class="sources__num">01</span>
+          <h2>Qué entra y qué no</h2>
+          <p>
+            Hay una raíz (el kernel), ocho familias y {stats.projects} proyectos.
+            El criterio es de <strong>influencia estructural</strong>: que un
+            proyecto haya creado una rama grande, inaugurado una forma de
+            trabajar o cambiado de base de manera significativa. Por eso
+            conviven distribuciones masivas como Ubuntu con proyectos pequeños
+            como LFS, y por eso una misma familia incluye ediciones comerciales,
+            comunitarias y plataformas.
+          </p>
+          <p>
+            El mapa incluye {archivedCount} proyectos descontinuados porque su
+            historia explica el presente: sin el CentOS clásico no se entienden
+            Rocky y AlmaLinux; sin el primer SteamOS no se entiende SteamOS 3.
+            Las distribuciones que son sólo un sabor de escritorio de otra
+            (Kubuntu, Xubuntu y compañía) se mencionan en su ficha cuando
+            ayuda, pero no se dibujan como nodos separados.
+          </p>
+        </section>
+
+        <section>
+          <span class="sources__num">02</span>
+          <h2>Cómo leer los signos</h2>
+          <dl class="legend">
+            <div>
+              <dt><span class="legend__line legend__line--solid"></span> Línea continua</dt>
+              <dd>Derivación directa, bifurcación, continuación o reconstrucción binaria.</dd>
+            </div>
+            <div>
+              <dt><span class="legend__line legend__line--dashed"></span> Línea discontinua</dt>
+              <dd>Base tecnológica (SUSE nació de Slackware), origen histórico (Slax cambió de base en 2017) o legado (EndeavourOS recogió la comunidad de Antergos).</dd>
+            </div>
+            <div>
+              <dt><span class="legend__line legend__line--dotted"></span> Línea punteada</dt>
+              <dd>Enlace con el kernel. No implica que el proyecto derive de otra distribución.</dd>
+            </div>
+            <div>
+              <dt><span class="legend__dot"></span> Color</dt>
+              <dd>La etapa de origen: ámbar (1991—1994), coral (1995—2003), cian (2004—2009), violeta (2010—2016) y menta (2017—2026).</dd>
+            </div>
+            <div>
+              <dt><span class="legend__shape legend__shape--square"></span> Forma</dt>
+              <dd>Círculo: distribución. Cuadrado redondeado: plataforma. Rombo: proyecto educativo. Anillo: descontinuado. El tamaño relativo indica cuántas derivadas directas tiene dentro del mapa, no su popularidad.</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section>
+          <span class="sources__num">03</span>
+          <h2>Fechas y relaciones</h2>
+          <p>
+            El año de un nodo es el de su <strong>origen o primer lanzamiento
+            público</strong>, según el caso: el proyecto pudo empezar antes y
+            madurar después. Por eso Gentoo figura en 2000 (Enoch nació en 1999
+            y Gentoo 1.0 llegó en 2002) y NixOS en 2006 (Nix existe desde 2003).
+            Cuando la fecha de origen y la primera estable difieren mucho, la
+            ficha lo explica.
+          </p>
+          <p>
+            Las relaciones también son una simplificación deliberada. Un
+            proyecto puede tener dos bases —MX Linux bebe de antiX y Debian— y
+            una misma distribución puede cambiar de familia con los años:
+            SteamOS clásico (2013, Debian) y SteamOS 3 (2022, Arch) son dos
+            nodos porque son dos decisiones técnicas distintas. Qubes OS usa
+            Fedora como plantilla principal, y ChromeOS usa herramientas de
+            Gentoo: se dibujan como derivaciones porque esa es la base que
+            declaran, aunque su espacio de usuario sea propio.
+          </p>
+        </section>
+
+        <section>
+          <span class="sources__num">04</span>
+          <h2>Datos, validación y límites</h2>
+          <p>
+            Todo el contenido vive en un único archivo de datos
+            (<code>src/data/distros.ts</code>) que se valida con Zod durante el
+            build. Un campo vacío, un enlace inválido o un identificador
+            repetido rompen la compilación. El mapa tiene {tree.nodes.length}{" "}
+            nodos y {edgesCount} relaciones; los enlaces externos apuntan al
+            sitio oficial y a Wikipedia, y las fuentes de las fechas o cambios
+            más discutidos están abajo.
+          </p>
+          <p>
+            Límites honestos: no es un inventario exhaustivo, algunas fechas
+            tienen discrepancias entre fuentes y ciertas relaciones son
+            discutibles. Si encuentras un error, la ficha y el archivo de datos
+            son el lugar para corregirlo.
+          </p>
+        </section>
+
+        <section>
+          <span class="sources__num">05</span>
+          <h2>Publicidad y monetización</h2>
+          <p>
+            El prototipo reserva espacios publicitarios visibles en el panel de
+            detalle y en las fichas, pero <strong>todavía no muestra anuncios
+            reales</strong>. Cuando exista una cuenta de AdSense aprobada (o un
+            patrocinador), las variables <code>PUBLIC_ADSENSE_CLIENT</code> y{" "}
+            <code>PUBLIC_ADSENSE_SLOT</code> activan el script y las unidades
+            sin cambiar el diseño. Los espacios están etiquetados como
+            «Publicidad» para no confundirlos con contenido.
+          </p>
+          <p>
+            La hipótesis de negocio es sencilla: tráfico orgánico de personas
+            que buscan «árbol genealógico de Linux», «historia de Debian» o
+            «distribuciones basadas en Arch», más enlaces de afiliado o
+            patrocinio de proyectos open source si el tráfico lo justifica. No
+            hay analítica instalada en este prototipo.
+          </p>
+        </section>
+
+        <section>
+          <span class="sources__num">06</span>
+          <h2>Buscadores e indexación</h2>
+          <p>
+            El mapa es una aplicación, pero cada nodo tiene una ficha estática
+            en <code>/distro/&lt;id&gt;/</code> con su texto completo, enlaces
+            internos y datos estructurados. El sitio publica{" "}
+            <code>robots.txt</code>, un sitemap y metadatos Open Graph, además
+            de canónicas absolutas. Para conectar Google Search Console sólo
+            falta verificar la propiedad: el token se pasa en{" "}
+            <code>GOOGLE_SITE_VERIFICATION</code> al construir.
+          </p>
+          <p>
+            El objetivo de esta arquitectura es que un buscador pueda indexar
+            las fichas sin ejecutar JavaScript y que la experiencia interactiva
+            sea una mejora, no el único camino al contenido.
+          </p>
+        </section>
+      </div>
+
+      <section class="sources-refs" aria-labelledby="refs-title">
+        <span class="eyebrow">Referencias clave</span>
+        <h2 id="refs-title">Fuentes que resolvieron fechas y relaciones</h2>
+        <ul>
+          <li>
+            <a href="https://www.kernel.org/" target="_blank" rel="noopener noreferrer">Linux Kernel Archives</a>
+            <span>Historial de versiones del kernel.</span>
+          </li>
+          <li>
+            <a href="https://www.debian.org/intro/about" target="_blank" rel="noopener noreferrer">Debian — About Debian</a>
+            <span>Origen, gobernanza y filosofía del proyecto.</span>
+          </li>
+          <li>
+            <a href="https://fedoraproject.org/wiki/History_of_Red_Hat_Linux" target="_blank" rel="noopener noreferrer">Fedora Wiki — History of Red Hat Linux</a>
+            <span>Fechas de RHEL y la transición a Fedora.</span>
+          </li>
+          <li>
+            <a href="https://www.suse.com/blog/how-suse-builds-its-enterprise-linux-distribution-part-1" target="_blank" rel="noopener noreferrer">SUSE — How SUSE builds its Enterprise Linux distribution</a>
+            <span>La base Slackware de 1994 y el salto a Jurix en 1996.</span>
+          </li>
+          <li>
+            <a href="https://proxmox.com/en/about/company-details/press-releases/proxmox-ve-turns-10" target="_blank" rel="noopener noreferrer">Proxmox — 10-year anniversary</a>
+            <span>Primera versión pública de Proxmox VE en abril de 2008.</span>
+          </li>
+          <li>
+            <a href="https://nura.eco/blog/2026/09/27/nura-rename/" target="_blank" rel="noopener noreferrer">Nura — Project rebrand: Nura</a>
+            <span>El cambio de nombre de postmarketOS en septiembre de 2026.</span>
+          </li>
+          <li>
+            <a href="https://community.clearlinux.org/t/all-good-things-come-to-an-end-shutting-down-clear-linux-os/10716" target="_blank" rel="noopener noreferrer">Clear Linux — End of life notice</a>
+            <span>Cierre del proyecto el 18 de julio de 2025.</span>
+          </li>
+          <li>
+            <a href="https://universal-blue.discourse.group/t/bazzite-1-0-announcement/49" target="_blank" rel="noopener noreferrer">Bazzite — 1.0 announcement</a>
+            <span>Primera versión estable, agosto de 2023.</span>
+          </li>
+        </ul>
+        <p class="sources-note">
+          Cada ficha enlaza además a su artículo de Wikipedia en inglés, que se
+          usó como referencia enciclopédica de contraste. Los datos se revisaron
+          en diciembre de 2026.
+        </p>
+      </section>
+
+      <AdSlot variant="inline" />
+
+      <div class="sources-cta">
+        <div>
+          <span class="eyebrow">Volver al mapa</span>
+          <h2>La mejor forma de entenderlo es recorrerlo.</h2>
+        </div>
+        <a class="btn btn--primary" href="/">
+          Abrir el árbol interactivo
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <a class="brand brand--small" href="/">
+          <span class="brand__mark" aria-hidden="true"><i></i></span>
+          linux<span class="brand__slash">/</span>tree
+        </a>
+        <p>Un mapa curado de {stats.projects} proyectos y {stats.families} familias. Diciembre de 2026.</p>
+      </div>
+      <nav aria-label="Enlaces del pie">
+        <a href="/">Mapa interactivo</a>
+        <a href="/fuentes/">Fuentes y método</a>
+        <a href="/privacidad/">Privacidad</a>
+      </nav>
+    </footer>
+  </div>
+</BaseLayout>
