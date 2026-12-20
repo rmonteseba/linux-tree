@@ -235,10 +235,11 @@ card. Built with Three.js, loaded only on those routes, respects
 or the registry is unavailable. The 2D map keeps its `✦ Cielo 3D` shortcut in
 the HUD. The 3D page is bilingual ES/EN with `hreflang` alternates.
 
-Logos live in `public/logos/<id>.png` (128×128 PNG from official sites or
-favicon services; 58 real logos and 3 monogram fallbacks for Antergos, Sabayon
-and Clear Linux). Provenance and fallback flags are in
-`public/logos/manifest.json`; trademarks belong to their projects.
+Logos live in `public/logos/<id>.png` (61 normalized 128×128 PNGs, one per node,
+sourced from official sites, Wikimedia/Wikipedia marks or official project
+avatars; provenance and source URLs are in `public/logos/manifest.json`;
+trademarks belong to their projects). The star renderer still falls back to a
+two-letter monogram if a future node has no logo file.
 
 ## Registry and scalability
 

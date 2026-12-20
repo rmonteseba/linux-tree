@@ -2,29 +2,29 @@
   {
     "id": "linux",
     "domain": "www.kernel.org",
-    "source_url": "https://www.kernel.org/theme/images/logos/favicon.png",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Tux.svg/960px-Tux.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "fallback": false,
     "width": 128,
     "height": 128,
-    "bytes": 15047
+    "bytes": 13204
   },
   {
     "id": "debian",
     "domain": "www.debian.org",
-    "source_url": "https://www.debian.org/favicon.ico",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Debian_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "fallback": false,
     "width": 128,
     "height": 128,
-    "bytes": 8277
+    "bytes": 13453
   },
   {
     "id": "knoppix",
     "domain": "www.knopper.net",
-    "source_url": "https://www.knopper.net/favicon.ico",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Knoppix_logo.svg/960px-Knoppix_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "fallback": false,
     "width": 128,
     "height": 128,
-    "bytes": 10646
+    "bytes": 22411
   },
   {
     "id": "proxmox",
@@ -47,11 +47,11 @@
   {
     "id": "mint",
     "domain": "linuxmint.com",
-    "source_url": "https://linuxmint.com/web/img/favicon.ico",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/New_Linux_Mint_logo.svg/960px-New_Linux_Mint_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "fallback": false,
     "width": 128,
     "height": 128,
-    "bytes": 15114
+    "bytes": 9885
   },
   {
     "id": "zorin",
@@ -83,11 +83,11 @@
   {
     "id": "pop-os",
     "domain": "pop.system76.com",
-    "source_url": "https://cdn11.bigcommerce.com/s-pywjnxrcr2/product_images/system76_logo-fav-32x32.png?t&#x3D;1711381758",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Pop%21_OS_Icon.svg/960px-Pop%21_OS_Icon.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "fallback": false,
     "width": 128,
     "height": 128,
-    "bytes": 22556
+    "bytes": 9983
   },
   {
     "id": "kali",
@@ -119,20 +119,20 @@
   {
     "id": "mxlinux",
     "domain": "mxlinux.org",
-    "source_url": "https://www.google.com/s2/favicons?domain=mxlinux.org&sz=128",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/MX_Linux_logo.svg/960px-MX_Linux_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "fallback": false,
     "width": 128,
     "height": 128,
-    "bytes": 2756
+    "bytes": 4145
   },
   {
     "id": "tails",
     "domain": "tails.net",
-    "source_url": "https://tails.net/favicon.ico",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Tails-logo-flat-inverted.svg/960px-Tails-logo-flat-inverted.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "fallback": false,
     "width": 128,
     "height": 128,
-    "bytes": 16332
+    "bytes": 8310
   },
   {
     "id": "raspios",
@@ -164,29 +164,29 @@
   {
     "id": "redhat-linux",
     "domain": "www.redhat.com",
-    "source_url": "https://www.redhat.com/favicon.ico",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Red_Hat_logo.svg/960px-Red_Hat_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "fallback": false,
     "width": 128,
     "height": 128,
-    "bytes": 9036
+    "bytes": 5414
   },
   {
     "id": "rhel",
     "domain": "www.redhat.com",
-    "source_url": "https://www.redhat.com/favicon.ico",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Red_Hat_logo.svg/960px-Red_Hat_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "fallback": false,
     "width": 128,
     "height": 128,
-    "bytes": 9036
+    "bytes": 5414
   },
   {
     "id": "fedora",
     "domain": "fedoraproject.org",
-    "source_url": "https://fedoraproject.org/favicon.ico",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Fedora_logo.svg/960px-Fedora_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "fallback": false,
     "width": 128,
     "height": 128,
-    "bytes": 14002
+    "bytes": 10227
   },
   {
     "id": "centos",
@@ -218,20 +218,20 @@
   {
     "id": "rocky",
     "domain": "rockylinux.org",
-    "source_url": "https://rockylinux.org/favicon.png",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Rocky_Linux_logo.svg/960px-Rocky_Linux_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "fallback": false,
     "width": 128,
     "height": 128,
-    "bytes": 16611
+    "bytes": 5253
   },
   {
     "id": "alma",
     "domain": "almalinux.org",
-    "source_url": "https://www.google.com/s2/favicons?domain=almalinux.org&sz=128",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/AlmaLinux_Icon_Logo.svg/960px-AlmaLinux_Icon_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "fallback": false,
     "width": 128,
     "height": 128,
-    "bytes": 5530
+    "bytes": 13997
   },
   {
     "id": "nobara",
@@ -263,38 +263,38 @@
   {
     "id": "suse",
     "domain": "www.suse.com",
-    "source_url": "https://www.suse.com/contentassets/17623a922114433cb00cd7bcb7cc6038/favicon.ico",
+    "source_url": "https://www.suse.com/contentassets/0930538af48946f1b5d336ea20d7523d/suse-white-logo-green.svg?rmode=max",
     "fallback": false,
     "width": 128,
     "height": 128,
-    "bytes": 12645
+    "bytes": 8407
   },
   {
     "id": "sles",
     "domain": "www.suse.com",
-    "source_url": "https://www.suse.com/contentassets/17623a922114433cb00cd7bcb7cc6038/favicon.ico",
+    "source_url": "https://www.suse.com/contentassets/0930538af48946f1b5d336ea20d7523d/suse-white-logo-green.svg?rmode=max",
     "fallback": false,
     "width": 128,
     "height": 128,
-    "bytes": 12645
+    "bytes": 8407
   },
   {
     "id": "opensuse",
     "domain": "www.opensuse.org",
-    "source_url": "https://www.opensuse.org/assets/img/favicon-for-light-192.png",
+    "source_url": "https://www.opensuse.org/assets/img/favicon-for-dark-192.png",
     "fallback": false,
     "width": 128,
     "height": 128,
-    "bytes": 10355
+    "bytes": 12407
   },
   {
     "id": "slackware",
     "domain": "www.slackware.com",
-    "source_url": "http://www.slackware.com/favicon.ico",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Slackware_logo.svg/960px-Slackware_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "fallback": false,
     "width": 128,
     "height": 128,
-    "bytes": 14587
+    "bytes": 17632
   },
   {
     "id": "slax",
@@ -326,38 +326,38 @@
   {
     "id": "manjaro",
     "domain": "manjaro.org",
-    "source_url": "https://manjaro.org/favicon.ico",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Manjaro-logo.svg/960px-Manjaro-logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "fallback": false,
     "width": 128,
     "height": 128,
-    "bytes": 3061
+    "bytes": 683
   },
   {
     "id": "antergos",
     "domain": "antergos.com",
-    "source_url": "generated:monogram",
-    "fallback": true,
+    "source_url": "https://avatars.githubusercontent.com/u/4215718?v=4",
+    "fallback": false,
     "width": 128,
     "height": 128,
-    "bytes": 9293
+    "bytes": 11543
   },
   {
     "id": "endeavouros",
     "domain": "endeavouros.com",
-    "source_url": "https://www.google.com/s2/favicons?domain=endeavouros.com&sz=128",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/EndeavourOS_Logo.svg/960px-EndeavourOS_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "fallback": false,
     "width": 128,
     "height": 128,
-    "bytes": 2876
+    "bytes": 6553
   },
   {
     "id": "cachyos",
     "domain": "cachyos.org",
-    "source_url": "https://www.google.com/s2/favicons?domain=cachyos.org&sz=128",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/CachyOS_Logo.svg/960px-CachyOS_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "fallback": false,
     "width": 128,
     "height": 128,
-    "bytes": 18982
+    "bytes": 9151
   },
   {
     "id": "garuda",
@@ -389,11 +389,11 @@
   {
     "id": "blackarch",
     "domain": "blackarch.org",
-    "source_url": "https://www.blackarch.org/images/favicon.ico",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/BlackArch_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "fallback": false,
     "width": 128,
     "height": 128,
-    "bytes": 9142
+    "bytes": 4767
   },
   {
     "id": "gentoo",
@@ -407,11 +407,11 @@
   {
     "id": "sabayon",
     "domain": "www.sabayon.org",
-    "source_url": "generated:monogram",
-    "fallback": true,
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Sabayon_5.4_logo.svg/960px-Sabayon_5.4_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "fallback": false,
     "width": 128,
     "height": 128,
-    "bytes": 10511
+    "bytes": 12873
   },
   {
     "id": "calculate",
@@ -425,20 +425,20 @@
   {
     "id": "chromeos",
     "domain": "www.google.com",
-    "source_url": "https://www.google.com/s2/favicons?domain=www.google.com&sz=128",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/ChromeOS_Logo.svg/960px-ChromeOS_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "fallback": false,
     "width": 128,
     "height": 128,
-    "bytes": 11359
+    "bytes": 13085
   },
   {
     "id": "lfs",
     "domain": "www.linuxfromscratch.org",
-    "source_url": "https://www.linuxfromscratch.org/favicon.ico",
+    "source_url": "https://www.linuxfromscratch.org/images/linux-from-scratch-logo-only.png",
     "fallback": false,
     "width": 128,
     "height": 128,
-    "bytes": 26524
+    "bytes": 15428
   },
   {
     "id": "nixos",
@@ -497,20 +497,20 @@
   {
     "id": "clear-linux",
     "domain": "www.clearlinux.org",
-    "source_url": "generated:monogram",
-    "fallback": true,
+    "source_url": "https://avatars.githubusercontent.com/u/12545216?v=4",
+    "fallback": false,
     "width": 128,
     "height": 128,
-    "bytes": 8599
+    "bytes": 11473
   },
   {
     "id": "openwrt",
     "domain": "openwrt.org",
-    "source_url": "https://www.google.com/s2/favicons?domain=openwrt.org&sz=128",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/OpenWrt_Logo.svg/960px-OpenWrt_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "fallback": false,
     "width": 128,
     "height": 128,
-    "bytes": 30093
+    "bytes": 11914
   },
   {
     "id": "ddwrt",
@@ -524,11 +524,11 @@
   {
     "id": "android",
     "domain": "www.android.com",
-    "source_url": "https://www.gstatic.com/marketing-cms/assets/images/ac/18/a88f0b954e5ab0ab9a1f4f6da1dc/32.png=s180",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Android_robot.svg/960px-Android_robot.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "fallback": false,
     "width": 128,
     "height": 128,
-    "bytes": 16172
+    "bytes": 6603
   },
   {
     "id": "ubuntu-touch",
@@ -542,10 +542,10 @@
   {
     "id": "nura",
     "domain": "nura.eco",
-    "source_url": "https://nura.eco/static/img/favicon.ico",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Nura_logo.svg/960px-Nura_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "fallback": false,
     "width": 128,
     "height": 128,
-    "bytes": 12021
+    "bytes": 6412
   }
 ]

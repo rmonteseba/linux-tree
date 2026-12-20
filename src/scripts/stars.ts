@@ -229,6 +229,37 @@ async function boot(root: HTMLElement): Promise<void> {
     glowTextures.set(era.hex, texture);
     return texture;
   };
+  interface LogoStats {
+    luminance: number;
+    coverage: number;
+    aspect: number;
+  }
+  const logoStatsCache = new WeakMap<HTMLImageElement, LogoStats>();
+  const logoStats = (image: HTMLImageElement): LogoStats => {
+    const cached = logoStatsCache.get(image);
+    if (cached) return cached;
+    const { canvas, ctx } = makeCanvas(24);
+    ctx.drawImage(image, 0, 0, 24, 24);
+    const data = ctx.getImageData(0, 0, 24, 24).data;
+    let sum = 0;
+    let weight = 0;
+    let covered = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      const alpha = data[i + 3] / 255;
+      if (alpha < 0.1) continue;
+      const lum = 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2];
+      sum += lum * alpha;
+      weight += alpha;
+      if (alpha > 0.5) covered += 1;
+    }
+    const stats: LogoStats = {
+      luminance: weight > 0 ? sum / weight : 0,
+      coverage: covered / (24 * 24),
+      aspect: image.naturalWidth / Math.max(1, image.naturalHeight),
+    };
+    logoStatsCache.set(image, stats);
+    return stats;
+  };
   const discTexture = (node: RegistryNode, era: EraDef, logo: HTMLImageElement | null): THREE.CanvasTexture => {
     const { canvas, ctx } = makeCanvas(192);
     ctx.clearRect(0, 0, 192, 192);
@@ -261,10 +292,29 @@ async function boot(root: HTMLElement): Promise<void> {
     ctx.fillStyle = halo;
     ctx.fillRect(28, 28, 136, 136);
     if (logo && logo.naturalWidth > 0 && logo.naturalHeight > 0) {
-      const maxSide = 98;
-      const scale = Math.min(maxSide / logo.naturalWidth, maxSide / logo.naturalHeight);
+      const stats = logoStats(logo);
+      // Dark or very sparse transparent marks disappear on the dark disc, so
+      // they get a warm badge behind them (e.g. Devuan, DD-WRT).
+      const needsBadge = stats.luminance < 46 || stats.coverage < 0.08;
+      const wide = stats.aspect > 2.1;
+      if (needsBadge) {
+        ctx.fillStyle = "rgba(245,242,234,0.95)";
+        if (wide) {
+          ctx.beginPath();
+          ctx.roundRect(28, 68, 136, 56, 18);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(96, 96, 47, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      const maxW = needsBadge ? (wide ? 124 : 86) : 112;
+      const maxH = needsBadge ? (wide ? 42 : 86) : 100;
+      const scale = Math.min(maxW / logo.naturalWidth, maxH / logo.naturalHeight);
       const w = logo.naturalWidth * scale;
       const h = logo.naturalHeight * scale;
+      ctx.imageSmoothingQuality = "high";
       ctx.drawImage(logo, 96 - w / 2, 96 - h / 2, w, h);
     } else {
       ctx.fillStyle = "#F5F2EA";
