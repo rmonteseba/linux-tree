@@ -48,6 +48,8 @@ const storyOpenLabel = storyOpenBtn.querySelector<HTMLElement>(".btn__label");
 const storyOpenIcon = must<HTMLElement>("story-open-icon");
 const journeyLabel = must<HTMLElement>("journey-label");
 const zoomReadout = must<HTMLElement>("zoom-readout");
+const zoomInBtn = must<HTMLButtonElement>("zoom-in");
+const zoomOutBtn = must<HTMLButtonElement>("zoom-out");
 const minimapFrame = must<HTMLElement>("minimap-frame");
 const minimapView = must<HTMLElement>("minimap-view");
 const ambientA = must<HTMLElement>("ambient-a");
@@ -229,8 +231,20 @@ function safeRect(): SafeRect {
   };
 }
 
+// Absolute floor for intentional fits ("Todo", final tour scene, deep focus).
 const minZoom = (): number =>
   vw <= 860 ? 0.03 : Math.min(0.16, Math.max(0.04, (vw - 32) / tree.width));
+
+// Manual zooming (wheel, pinch, +/- buttons) stops at the panorama: the point
+// where every lane is already framed and further zoom-out would only shrink
+// the whole map into a tiny box. "Todo" remains the explicit full-map fit.
+const panoramaMinZoom = (): number => {
+  const narrow = vw <= 860;
+  const freeH = vh - (narrow ? 102 : 122);
+  const fitH = freeH / tree.height;
+  if (narrow) return clamp(Math.max(fitH, 0.3), 0.3, 0.9);
+  return clamp(Math.max(Math.min((vw - 24) / 4330, fitH), 0.26), 0.26, 0.9);
+};
 
 const clampCam = (cam: Cam): Cam => ({
   x: clamp(cam.x, 0, tree.width),
@@ -249,6 +263,8 @@ function applyCamera(): void {
   stage.classList.toggle("is-far", state.cam.k < 0.86);
   stage.classList.toggle("is-voyager", state.cam.k < 0.255);
   zoomReadout.textContent = `${Math.round(state.cam.k * 100)}%`;
+  zoomOutBtn.disabled = state.cam.k <= panoramaMinZoom() + 0.002;
+  zoomInBtn.disabled = state.cam.k >= 1.649;
   updateMinimap();
 
   if (!state.introOpen && !state.storyOpen) {
@@ -387,7 +403,9 @@ function goHomeView(duration = 750): void {
 function zoomAt(clientX: number, clientY: number, desiredK: number): void {
   stopAnim();
   const rect = safeRect();
-  const nextK = clamp(desiredK, minZoom(), 1.65);
+  // Any manual zoom leaves the "Todo" full-map fit and lands at the panorama
+  // floor or closer, so zoom-out can never strand the map in a tiny box.
+  const nextK = clamp(desiredK, panoramaMinZoom(), 1.65);
   const wx = state.cam.x + (clientX - rect.cx) / state.cam.k;
   const wy = state.cam.y + (clientY - rect.cy) / state.cam.k;
   state.cam = clampCam({
@@ -1101,8 +1119,8 @@ storyOpenBtn.addEventListener("click", () => {
 });
 
 // HUD.
-must<HTMLButtonElement>("zoom-in").addEventListener("click", () => zoomAtCenter(1.3));
-must<HTMLButtonElement>("zoom-out").addEventListener("click", () => zoomAtCenter(1 / 1.3));
+zoomInBtn.addEventListener("click", () => zoomAtCenter(1.3));
+zoomOutBtn.addEventListener("click", () => zoomAtCenter(1 / 1.3));
 must<HTMLButtonElement>("zoom-fit").addEventListener("click", () => {
   fitNodes(["__all__"], {
     duration: prefersReduced ? 0 : 800,
@@ -1257,7 +1275,7 @@ stage.addEventListener("pointermove", (event) => {
     const pts = [...pointers.values()];
     const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
     if (pinchStart.dist <= 0) return;
-    const nextK = clamp(pinchStart.cam.k * (dist / pinchStart.dist), minZoom(), 1.65);
+    const nextK = clamp(pinchStart.cam.k * (dist / pinchStart.dist), panoramaMinZoom(), 1.65);
     const mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
     const rect = safeRect();
     const wx = pinchStart.cam.x + (pinchStart.mid.x - rect.cx) / pinchStart.cam.k;

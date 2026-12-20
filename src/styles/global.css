@@ -1217,8 +1217,13 @@ body.is-panorama .minimap {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.hud-btn:hover {
+.hud-btn:hover:not(:disabled) {
   background: rgba(255, 255, 255, 0.08);
+}
+
+.hud-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
 }
 
 .hud-btn:focus-visible {

@@ -31,8 +31,11 @@ at the left edge and show the first decades across all lanes; phones centre on
 the densest branching window (around 2006) and keep the era timeline visible.
 In panorama mode lane headers, year ticks and the minimap step aside; any zoom
 or pan brings them back (semantic zoom). At far zoom only major projects keep
-labels; labels scale inversely so they stay readable. `prefers-reduced-motion`
-is respected.
+labels; labels scale inversely so they stay readable. Manual zooming (wheel,
+pinch, +/- buttons) stops at the panorama and the minus button disables there,
+so the map never collapses into a tiny box; `Todo` and the final tour scene
+remain the explicit full-map fits, and any manual zoom from `Todo` returns to
+the panorama. `prefers-reduced-motion` is respected.
 
 Mobile-first details: 44 px minimum touch targets, full-width stacked CTAs,
 touch-specific hint copy, bottom-sheet detail panel, drag-to-pan and
@@ -202,13 +205,14 @@ npx --yes wrangler@4 pages deploy dist --project-name arboldelinux --branch main
 
 - `npm run check` — passes with no errors.
 - `npm run build` — `65 page(s) built`, static + sitemap generated.
-- Local browser QA (Playwright/Chromium, not committed): **342/342 checks
+- Local browser QA (Playwright/Chromium, not committed): **355/355 checks
   passed, 0 runtime errors** across desktop flow and 13 viewports, including
   intro fit/CTA visibility, journey legend fit, 44 px touch targets, accessible
   names, home panorama density/collisions, detail sheet, story scenes, search,
-  deep links, search empty/error states, article pages, 404, placeholder ads,
-  and clean console. The `/privacidad/` page passed a separate desktop/mobile
-  overflow and visibility check after it was added (65 pages in total).
+  deep links, manual zoom-out stopping at the panorama, `Todo` full fit, empty
+  search state, article pages, 404, placeholder ads, and clean console. The
+  `/privacidad/` page passed a separate desktop/mobile overflow and visibility
+  check after it was added (65 pages in total).
 - Visual review with screenshots; mobile cover uses an abstract branch diagram
   and solid background, two-row era legend and full-width CTAs.
 
