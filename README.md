@@ -216,6 +216,47 @@ npx --yes wrangler@4 pages deploy dist --project-name arboldelinux --branch main
 - Visual review with screenshots; mobile cover uses an abstract branch diagram
   and solid background, two-row era legend and full-width CTAs.
 
+## 3D star sky (`/estrellas/` and `/en/stars/`)
+
+A second, explorable view reads `/data/registry.json` at runtime and paints one
+glowing star per node with **its distro logo at the centre**, coloured halos by
+era, thin curved lineage filaments, floating labels (major nodes at rest, any
+node on hover/selection), a starfield and nebula backdrop. Drag/one-finger to
+orbit, wheel/pinch to zoom, tap/click a star to open a HUD card (name, year,
+family, status, tagline and a link to its ficha) and Esc/close to dismiss it.
+It is built with Three.js, loaded only on those routes, respects
+`prefers-reduced-motion` and falls back to a message with a 2D link when WebGL
+or the registry is unavailable. The 2D map keeps its `✦ Cielo 3D` shortcut in
+the HUD. The 3D page is bilingual ES/EN with `hreflang` alternates.
+
+Logos live in `public/logos/<id>.png` (128×128 PNG from official sites or
+favicon services; 58 real logos and 3 monogram fallbacks for Antergos, Sabayon
+and Clear Linux). Provenance and fallback flags are in
+`public/logos/manifest.json`; trademarks belong to their projects.
+
+## Registry and scalability
+
+`src/data/registry.json` is the bilingual reference registry (`version 1.0.0`,
+61 nodes, Spanish + English prose for all records). It is downloadable at
+`/data/registry.json` (static endpoint built from the same source) and is the
+only input of the 3D sky: **adding a node + its logo makes it render with no
+code changes** (position, era colour, constellation edges, label and card are
+derived). See [`docs/registry.md`](docs/registry.md) for the node shape, the
+checklist and the invariants to respect when the future discovery engine writes
+to it (stable IDs, parent integrity, required provenance links, localized
+fields, no hard-coded counts). The 2D site still reads its original TypeScript
+dataset; migrating it to the same registry is the next i18n/registry step.
+
+## Internationalization status
+
+- **Done:** bilingual registry (ES/EN for all 61 tagline/summary/history/why
+  fields), bilingual 3D star sky routes with `hreflang` alternates and language
+  switch.
+- **Pending (next PR):** static English routes for the 2D map, fichas,
+  sources/privacy and 404 (`/en/`, `/en/distro/<id>/`, `/en/sources/`,
+  `/en/privacy/`), plus the 2D UI/story strings. The translated prose is already
+  in the registry, so this is routing/component work rather than new copy.
+
 ## Known limitations / next steps
 
 - **Data is curated, not exhaustive.** ~60 projects out of thousands; some
