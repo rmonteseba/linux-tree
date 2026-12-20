@@ -26,6 +26,12 @@ const copy = {
     h1b: "Un cielo de estrellas.",
     lede: "Cada distribución es una estrella con su logo en el centro; cada línea, una constelación de linaje. Arrastra, acerca y toca una estrella para abrir su ficha.",
     canvasAria: "Cielo de estrellas 3D interactivo con las distribuciones de Linux",
+    tree: "Árbol",
+    treeAria: "Abrir o cerrar el árbol de linaje",
+    treeTitle: "Árbol de linaje",
+    treeSub: "Tu ubicación y saltos",
+    treeRoot: "Volver al kernel",
+    treeClose: "Cerrar árbol",
     hint: "Arrastra para orbitar · Pellizca para acercar · Toca una estrella",
     loading: "Encendiendo el cielo…",
     errorTitle: "No se pudo iniciar el cielo 3D.",
@@ -62,6 +68,12 @@ const copy = {
     h1b: "A sky of stars.",
     lede: "Every distribution is a star with its logo at the centre; every line is a lineage constellation. Drag, zoom and tap a star to open its card.",
     canvasAria: "Interactive 3D star sky of Linux distributions",
+    tree: "Tree",
+    treeAria: "Open or close the lineage tree",
+    treeTitle: "Lineage tree",
+    treeSub: "Your location and jumps",
+    treeRoot: "Back to kernel",
+    treeClose: "Close tree",
     hint: "Drag to orbit · Pinch to zoom · Tap a star",
     loading: "Lighting up the sky…",
     errorTitle: "The 3D sky could not start.",
@@ -135,10 +147,13 @@ const jsonLd = {
         linux<b>/</b>tree
       </a>
       <nav class="star-top__actions" aria-label="Navegación">
+        <button class="s-pill s-pill--tree" id="star-tree-toggle" type="button" aria-expanded="false" aria-controls="star-tree" aria-label={copy.treeAria}>
+          <span aria-hidden="true">☰</span><span class="s-pill__label">{copy.tree}</span>
+        </button>
         <a class="s-pill" href={copy.alt} hreflang={lang === "es" ? "en" : "es"} aria-label={copy.altAria}>
           {copy.altLabel}
         </a>
-        <a class="s-pill s-pill--accent" href="/">
+        <a class="s-pill" href="/">
           {copy.back}
         </a>
       </nav>
@@ -151,6 +166,19 @@ const jsonLd = {
     </header>
 
     <div class="star-labels" id="star-labels" aria-hidden="true"></div>
+
+    <aside class="star-tree" id="star-tree" aria-label={copy.treeTitle}>
+      <div class="star-tree__head">
+        <div>
+          <strong>{copy.treeTitle}</strong>
+          <span>{copy.treeSub}</span>
+        </div>
+        <button class="star-tree__close" id="star-tree-close" type="button" aria-label={copy.treeClose}>×</button>
+      </div>
+      <button class="star-tree__root" id="star-tree-root" type="button">{copy.treeRoot}</button>
+      <div class="star-tree__list" id="star-tree-list"></div>
+    </aside>
+    <div class="star-tree-backdrop" id="star-tree-backdrop"></div>
 
     <div class="star-legend" aria-hidden="true">
       {eras.map((era) => (

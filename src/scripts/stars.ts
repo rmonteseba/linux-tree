@@ -21,8 +21,6 @@ interface RegistryNode {
   history: Loc;
   why: Loc;
   parents: { id: string; type: string }[];
-  official?: string | null;
-  wikipedia?: string | null;
 }
 interface Registry {
   version: string;
@@ -37,18 +35,39 @@ interface EraDef {
   hex: string;
   color: THREE.Color;
 }
+type LabelMode = "focus" | "child" | "grand" | "none";
 interface StarObj {
   node: RegistryNode;
-  pos: THREE.Vector3;
   disc: THREE.Sprite;
   halo: THREE.Sprite;
   label: HTMLElement;
-  baseDisc: number;
-  baseHalo: number;
   era: EraDef;
+  curPos: THREE.Vector3;
+  curScale: number;
+  curHaloScale: number;
+  curDiscOpacity: number;
+  curHaloOpacity: number;
+  targetPos: THREE.Vector3;
+  targetScale: number;
+  targetHaloScale: number;
+  targetDiscOpacity: number;
+  targetHaloOpacity: number;
+  relDepth: number | null;
+  labelMode: LabelMode;
+  pickable: boolean;
   sx: number;
   sy: number;
   front: boolean;
+}
+interface EdgeLine {
+  from: string;
+  to: string;
+  line: THREE.Line;
+  material: THREE.LineBasicMaterial;
+  positions: Float32Array;
+  geometry: THREE.BufferGeometry;
+  seed: number;
+  curOpacity: number;
 }
 
 const app = document.getElementById("star-app");
@@ -64,7 +83,13 @@ async function boot(root: HTMLElement): Promise<void> {
   const labelsEl = document.getElementById("star-labels");
   const cardEl = document.getElementById("star-card");
   const closeBtn = document.getElementById("star-card-close");
-  if (!canvasHost || !labelsEl || !cardEl || !closeBtn) return;
+  const treeEl = document.getElementById("star-tree");
+  const treeList = document.getElementById("star-tree-list");
+  const treeToggle = document.getElementById("star-tree-toggle");
+  const treeClose = document.getElementById("star-tree-close");
+  const treeRoot = document.getElementById("star-tree-root");
+  const treeBackdrop = document.getElementById("star-tree-backdrop");
+  if (!canvasHost || !labelsEl || !cardEl || !closeBtn || !treeEl || !treeList || !treeToggle) return;
 
   const fail = (): void => {
     loadingEl?.classList.add("is-done");
@@ -89,9 +114,7 @@ async function boot(root: HTMLElement): Promise<void> {
     independent: { es: "Independientes", en: "Independents" },
     embedded: { es: "Embebidos y móviles", en: "Embedded & mobile" },
   };
-  const FAMILY_ORDER = ["debian", "redhat", "suse", "slackware", "arch", "gentoo", "independent", "embedded"];
-  const eraFor = (year: number): EraDef =>
-    ERAS.find((era) => year >= era.from && year <= era.to) ?? ERAS[ERAS.length - 1];
+  const eraFor = (year: number): EraDef => ERAS.find((era) => year >= era.from && year <= era.to) ?? ERAS[ERAS.length - 1];
   const loc = (value: Loc | undefined): string => (value ? value[lang] || value.es : "");
   const shortName = (node: RegistryNode): string => node.label ?? node.name;
   const kindLabel = (kind: string): string =>
@@ -109,6 +132,45 @@ async function boot(root: HTMLElement): Promise<void> {
     return;
   }
   const nodes = registry.nodes;
+  const byId = new Map(nodes.map((node) => [node.id, node]));
+  const rootNode = nodes.find((node) => node.family === "root") ?? nodes[0];
+
+  // Primary-parent tree powers the depth stage and the sidebar. Unreachable
+  // nodes (possible after discovery-engine imports) are attached to the root.
+  const childrenMap = new Map<string, string[]>();
+  nodes.forEach((node) => childrenMap.set(node.id, []));
+  const primaryParent = new Map<string, string | null>();
+  const reachable = new Set<string>([rootNode.id]);
+  const walk = (id: string): void => {
+    for (const child of childrenMap.get(id) ?? []) {
+      if (reachable.has(child)) continue;
+      reachable.add(child);
+      walk(child);
+    }
+  };
+  for (const node of nodes) {
+    if (node.id === rootNode.id) {
+      primaryParent.set(node.id, null);
+      continue;
+    }
+    const parent = node.parents[0]?.id;
+    const safeParent = parent && byId.has(parent) && parent !== node.id ? parent : rootNode.id;
+    primaryParent.set(node.id, safeParent);
+    childrenMap.get(safeParent)?.push(node.id);
+  }
+  walk(rootNode.id);
+  for (const node of nodes) {
+    if (reachable.has(node.id)) continue;
+    primaryParent.set(node.id, rootNode.id);
+    childrenMap.get(rootNode.id)?.push(node.id);
+    reachable.add(node.id);
+  }
+  const byBorn = (a: string, b: string): number => {
+    const na = byId.get(a);
+    const nb = byId.get(b);
+    return (na?.born ?? 0) - (nb?.born ?? 0) || (na?.name ?? "").localeCompare(nb?.name ?? "");
+  };
+  childrenMap.forEach((list) => list.sort(byBorn));
 
   let renderer: THREE.WebGLRenderer;
   try {
@@ -124,79 +186,26 @@ async function boot(root: HTMLElement): Promise<void> {
   canvasHost.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x03050b, 0.0115);
-  const camera = new THREE.PerspectiveCamera(52, 1, 0.1, 500);
-  const HOME_POS = new THREE.Vector3(-4, 8.5, 52);
-  const INTRO_POS = new THREE.Vector3(-4, 24, 96);
-  camera.position.copy(reduced ? HOME_POS : INTRO_POS);
-
+  const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 500);
+  const FRONT_POS = new THREE.Vector3(0, 5.1, 35);
+  const FRONT_TARGET = new THREE.Vector3(0, 1.2, -2);
+  camera.position.copy(FRONT_POS);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = !reduced;
   controls.dampingFactor = 0.07;
   controls.rotateSpeed = 0.55;
   controls.zoomSpeed = 0.75;
-  controls.panSpeed = 0.7;
-  controls.minDistance = 4.5;
-  controls.maxDistance = 82;
-  controls.target.set(-4, 0.5, 0);
+  controls.panSpeed = 0.6;
+  controls.minDistance = 6;
+  controls.maxDistance = 72;
+  controls.target.copy(FRONT_TARGET);
   controls.update();
 
-  /* ---------------------------------------------------------------- layout */
-  const posById = new Map<string, THREE.Vector3>();
-  const rootNode = nodes.find((node) => node.family === "root") ?? nodes[0];
-  const depths = new Map<string, number>([[rootNode.id, 0]]);
-  for (let pass = 0; pass < nodes.length; pass += 1) {
-    let changed = false;
-    for (const node of nodes) {
-      for (const parent of node.parents) {
-        const d = depths.get(parent.id);
-        if (d === undefined) continue;
-        const current = depths.get(node.id);
-        if (current === undefined || d + 1 < current) {
-          depths.set(node.id, d + 1);
-          changed = true;
-        }
-      }
-    }
-    if (!changed) break;
-  }
-  const families = FAMILY_ORDER.filter((family) => nodes.some((node) => node.family === family));
-  // Families fan out in front of the camera (about 150 degrees) instead of a
-  // full ring, so far clusters never project on top of near ones.
-  const sector = (family: string): number => {
-    const index = Math.max(0, families.indexOf(family));
-    const t = families.length <= 1 ? 0.5 : index / (families.length - 1);
-    return -1.32 + t * 2.64;
-  };
-  const perFamilyIndex = new Map<string, number>();
-  const familyCounts = new Map<string, number>();
-  for (const node of nodes) familyCounts.set(node.family, (familyCounts.get(node.family) ?? 0) + 1);
-  for (const node of nodes) {
-    if (node.id === rootNode.id) {
-      posById.set(node.id, new THREE.Vector3(0, 0, 0));
-      continue;
-    }
-    const depth = depths.get(node.id) ?? 1;
-    const slot = perFamilyIndex.get(node.family) ?? 0;
-    perFamilyIndex.set(node.family, slot + 1);
-    const count = Math.max(1, familyCounts.get(node.family) ?? 1);
-    const age = ((node.born - 1991) / 35 - 0.5) * 0.64;
-    const spread = (slot / Math.max(1, count - 1) - 0.5) * 0.28;
-    const angle = sector(node.family) + age + spread + Math.sin(depth * 1.9 + slot) * 0.045;
-    const radius = 8.6 + depth * 3.15 + (node.born - 1991) * 0.085 + (slot % 3) * 0.7;
-    const y =
-      Math.sin((node.born - 1991) * 0.44 + slot * 1.35 + sector(node.family)) * (2.3 + depth * 0.62) +
-      (depth - 2) * 0.45;
-    posById.set(node.id, new THREE.Vector3(Math.sin(angle) * radius, y, Math.cos(angle) * radius));
-  }
-
-  /* --------------------------------------------------------------- textures */
   const makeCanvas = (size: number): { canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D } => {
     const canvas = document.createElement("canvas");
     canvas.width = size;
     canvas.height = size;
-    const ctx = canvas.getContext("2d") as CanvasRenderingContext2D;
-    return { canvas, ctx };
+    return { canvas, ctx: canvas.getContext("2d") as CanvasRenderingContext2D };
   };
   const rgba = (hex: string, alpha: number): string => {
     const c = new THREE.Color(hex);
@@ -226,43 +235,43 @@ async function boot(root: HTMLElement): Promise<void> {
     ctx.strokeStyle = "rgba(245,242,234,0.42)";
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.arc(96, 96, 86, 0, Math.PI * 2);
+    ctx.arc(96, 96, 88, 0, Math.PI * 2);
     ctx.stroke();
-    ctx.strokeStyle = "rgba(245,242,234,0.14)";
+    ctx.strokeStyle = rgba(era.hex, 0.5);
     ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.arc(96, 96, 76, 0, Math.PI * 2);
+    ctx.arc(96, 96, 78, 0, Math.PI * 2);
     ctx.stroke();
     ctx.fillStyle = "rgba(17,23,38,0.95)";
     ctx.beginPath();
-    ctx.arc(96, 96, 64, 0, Math.PI * 2);
+    ctx.arc(96, 96, 68, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = rgba(era.hex, 0.82);
+    ctx.strokeStyle = rgba(era.hex, 0.85);
     ctx.lineWidth = 2.5;
     ctx.beginPath();
-    ctx.arc(96, 96, 64, 0, Math.PI * 2);
+    ctx.arc(96, 96, 68, 0, Math.PI * 2);
     ctx.stroke();
     ctx.save();
     ctx.beginPath();
-    ctx.arc(96, 96, 58, 0, Math.PI * 2);
+    ctx.arc(96, 96, 62, 0, Math.PI * 2);
     ctx.clip();
-    const halo = ctx.createRadialGradient(96, 96, 8, 96, 96, 58);
+    const halo = ctx.createRadialGradient(96, 96, 8, 96, 96, 62);
     halo.addColorStop(0, rgba(era.hex, 0.16));
     halo.addColorStop(1, rgba(era.hex, 0));
     ctx.fillStyle = halo;
-    ctx.fillRect(30, 30, 132, 132);
+    ctx.fillRect(28, 28, 136, 136);
     if (logo && logo.naturalWidth > 0 && logo.naturalHeight > 0) {
-      const maxSide = 78;
+      const maxSide = 98;
       const scale = Math.min(maxSide / logo.naturalWidth, maxSide / logo.naturalHeight);
       const w = logo.naturalWidth * scale;
       const h = logo.naturalHeight * scale;
       ctx.drawImage(logo, 96 - w / 2, 96 - h / 2, w, h);
     } else {
       ctx.fillStyle = "#F5F2EA";
-      ctx.font = "600 42px 'Space Grotesk', sans-serif";
+      ctx.font = "600 46px 'Space Grotesk', sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(shortName(node).slice(0, 2).toUpperCase(), 96, 99);
+      ctx.fillText(shortName(node).slice(0, 2).toUpperCase(), 96, 100);
     }
     ctx.restore();
     const texture = new THREE.CanvasTexture(canvas);
@@ -270,7 +279,6 @@ async function boot(root: HTMLElement): Promise<void> {
     texture.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
     return texture;
   };
-
   const loadLogo = (src: string | undefined): Promise<HTMLImageElement | null> =>
     new Promise((resolve) => {
       if (!src) {
@@ -288,36 +296,18 @@ async function boot(root: HTMLElement): Promise<void> {
   const starGroup = new THREE.Group();
   scene.add(starGroup);
   const starObjs: StarObj[] = [];
+  const objById = new Map<string, StarObj>();
   nodes.forEach((node, index) => {
     const era = eraFor(node.born);
-    const pos = posById.get(node.id) ?? new THREE.Vector3(0, 0, 0);
-    const size = node.id === rootNode.id ? 4.1 : node.major ? 2.95 : node.status === "archived" ? 2.0 : 2.35;
     const halo = new THREE.Sprite(
-      new THREE.SpriteMaterial({
-        map: glowTexture(era),
-        color: 0xffffff,
-        transparent: true,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-        opacity: node.status === "archived" ? 0.45 : 0.72,
-      }),
+      new THREE.SpriteMaterial({ map: glowTexture(era), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0 }),
     );
-    halo.position.copy(pos);
-    halo.scale.setScalar(size * 2.45);
+    halo.scale.setScalar(2);
     halo.renderOrder = 1;
-    const disc = new THREE.Sprite(
-      new THREE.SpriteMaterial({
-        map: discTexture(node, era, logos[index] ?? null),
-        transparent: true,
-        depthWrite: false,
-        opacity: node.status === "archived" ? 0.72 : 1,
-      }),
-    );
-    disc.position.copy(pos);
-    disc.scale.setScalar(size);
+    const disc = new THREE.Sprite(new THREE.SpriteMaterial({ map: discTexture(node, era, logos[index] ?? null), transparent: true, depthWrite: false, opacity: 0 }));
+    disc.scale.setScalar(1);
     disc.renderOrder = 2;
     starGroup.add(halo, disc);
-
     const label = document.createElement("div");
     label.className = "star-label";
     label.style.setProperty("--c", era.hex);
@@ -327,64 +317,62 @@ async function boot(root: HTMLElement): Promise<void> {
     em.textContent = `${node.born}`;
     label.append(strong, em);
     labelsEl.appendChild(label);
-
-    starObjs.push({
+    const obj: StarObj = {
       node,
-      pos,
       disc,
       halo,
       label,
-      baseDisc: size,
-      baseHalo: size * 2.45,
       era,
+      curPos: new THREE.Vector3(0, 3.2, 8),
+      curScale: 0.01,
+      curHaloScale: 0.01,
+      curDiscOpacity: 0,
+      curHaloOpacity: 0,
+      targetPos: new THREE.Vector3(0, 3.2, 8),
+      targetScale: 0.01,
+      targetHaloScale: 0.01,
+      targetDiscOpacity: 0,
+      targetHaloOpacity: 0,
+      relDepth: null,
+      labelMode: "none",
+      pickable: false,
       sx: 0,
       sy: 0,
       front: false,
-    });
+    };
+    starObjs.push(obj);
+    objById.set(node.id, obj);
   });
 
-  /* ------------------------------------------------------------ edges + sky */
+  // Dynamic lineage lines, rewritten every frame from animated star positions.
   const edgeGroup = new THREE.Group();
-  const highlightGroup = new THREE.Group();
-  scene.add(edgeGroup, highlightGroup);
-  interface EdgeDef {
-    from: string;
-    to: string;
-    type: string;
-    points: THREE.Vector3[];
-  }
-  const edges: EdgeDef[] = [];
-  const buildEdgePoints = (a: THREE.Vector3, b: THREE.Vector3, seed: number): THREE.Vector3[] => {
-    const mid = a.clone().add(b).multiplyScalar(0.5);
-    const dist = a.distanceTo(b);
-    const control = mid
-      .clone()
-      .add(new THREE.Vector3(0, 0.9 + dist * 0.055 + ((seed % 5) - 2) * 0.22, 0))
-      .add(mid.clone().normalize().multiplyScalar(0.9));
-    const curve = new THREE.QuadraticBezierCurve3(a, control, b);
-    return curve.getPoints(16);
-  };
-  nodes.forEach((node, index) => {
+  scene.add(edgeGroup);
+  const SEGMENTS = 16;
+  const edgeLines: EdgeLine[] = [];
+  let edgeSeed = 0;
+  for (const node of nodes) {
     for (const parent of node.parents) {
-      const from = posById.get(parent.id);
-      const to = posById.get(node.id);
-      if (!from || !to) continue;
-      const points = buildEdgePoints(from, to, index);
-      edges.push({ from: parent.id, to: node.id, type: parent.type, points });
-      const era = eraFor(node.born);
-      const geometry = new THREE.BufferGeometry().setFromPoints(points);
+      if (!byId.has(parent.id)) continue;
+      edgeSeed += 1;
+      const positions = new Float32Array((SEGMENTS + 1) * 3);
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
       const material = new THREE.LineBasicMaterial({
-        color: era.color,
+        color: eraFor(node.born).color,
         transparent: true,
-        opacity: parent.type === "kernel" ? 0.2 : 0.38,
+        opacity: 0,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
       });
-      edgeGroup.add(new THREE.Line(geometry, material));
+      const line = new THREE.Line(geometry, material);
+      line.frustumCulled = false;
+      line.visible = false;
+      edgeGroup.add(line);
+      edgeLines.push({ from: parent.id, to: node.id, line, material, positions, geometry, seed: edgeSeed, curOpacity: 0 });
     }
-  });
+  }
 
-  // Distant background stars.
+  // Deep starfield background.
   const seeded = (seed: number): (() => number) => {
     let a = seed;
     return () => {
@@ -403,7 +391,7 @@ async function boot(root: HTMLElement): Promise<void> {
   for (let i = 0; i < bgCount; i += 1) {
     const theta = rand() * Math.PI * 2;
     const phi = Math.acos(2 * rand() - 1);
-    const r = 58 + rand() * 110;
+    const r = 62 + rand() * 115;
     bgPositions[i * 3] = Math.sin(phi) * Math.cos(theta) * r;
     bgPositions[i * 3 + 1] = Math.cos(phi) * r;
     bgPositions[i * 3 + 2] = Math.sin(phi) * Math.sin(theta) * r;
@@ -431,53 +419,92 @@ async function boot(root: HTMLElement): Promise<void> {
   );
   scene.add(bgStars);
 
-  /* --------------------------------------------------------------- selection */
-  let selected: StarObj | null = null;
-  let hovered: StarObj | null = null;
-  const selectedPath = new Set<string>();
-  const baseHaloOpacity = new Map<StarObj, number>();
-  const baseHaloScale = new Map<StarObj, number>();
-  starObjs.forEach((obj) => {
-    const mat = obj.halo.material as THREE.SpriteMaterial;
-    baseHaloOpacity.set(obj, mat.opacity);
-    baseHaloScale.set(obj, obj.baseHalo);
-  });
-
-  const closeCard = (): void => {
-    selected = null;
-    selectedPath.clear();
-    cardEl.classList.remove("is-open");
-    cardEl.setAttribute("aria-hidden", "true");
-    highlightGroup.clear();
-    for (const obj of starObjs) {
-      const mat = obj.halo.material as THREE.SpriteMaterial;
-      mat.opacity = baseHaloOpacity.get(obj) ?? 0.9;
-      obj.halo.scale.setScalar(baseHaloScale.get(obj) ?? obj.baseHalo);
-    }
+  let vw = 1;
+  let vh = 1;
+  const setSize = (): void => {
+    vw = Math.max(1, canvasHost.clientWidth);
+    vh = Math.max(1, canvasHost.clientHeight);
+    renderer.setSize(vw, vh, false);
+    camera.aspect = vw / vh;
+    camera.updateProjectionMatrix();
   };
-  closeBtn.addEventListener("click", closeCard);
+  setSize();
+  window.addEventListener("resize", setSize);
+  new ResizeObserver(setSize).observe(canvasHost);
 
-  let focusTween: {
-    start: number;
-    fromPos: THREE.Vector3;
-    toPos: THREE.Vector3;
-    fromTarget: THREE.Vector3;
-    toTarget: THREE.Vector3;
-  } | null = null;
+  /* --------------------------------------------------------------- focus UI */
+  const expanded = new Set<string>();
+  let focusId = rootNode.id;
+  let hovered: StarObj | null = null;
+  const treeRows = new Map<string, { row: HTMLElement; chev: HTMLButtonElement; group: HTMLUListElement | null }>();
+  let treeOpen = window.innerWidth > 860;
 
-  const focusOn = (pos: THREE.Vector3): void => {
-    const fromTarget = controls.target.clone();
-    const toTarget = pos.clone();
-    const delta = toTarget.clone().sub(fromTarget);
-    const fromPos = camera.position.clone();
-    const toPos = fromPos.clone().add(delta);
-    if (reduced) {
-      controls.target.copy(toTarget);
-      camera.position.copy(toPos);
-      controls.update();
-      return;
+  const setTreeOpen = (open: boolean): void => {
+    treeOpen = open;
+    treeEl.classList.toggle("is-closed", !open);
+    treeBackdrop?.classList.toggle("is-open", open && window.innerWidth <= 860);
+    treeToggle.setAttribute("aria-expanded", String(open));
+  };
+  treeToggle.addEventListener("click", () => setTreeOpen(!treeOpen));
+  treeClose?.addEventListener("click", () => setTreeOpen(false));
+  treeBackdrop?.addEventListener("click", () => setTreeOpen(false));
+  treeRoot?.addEventListener("click", () => focusNode(rootNode.id, true));
+  window.matchMedia("(max-width: 860px)").addEventListener("change", (event) => setTreeOpen(!event.matches));
+
+  const buildTree = (id: string): HTMLElement => {
+    const node = byId.get(id) ?? rootNode;
+    const era = eraFor(node.born);
+    const item = document.createElement("li");
+    const row = document.createElement("div");
+    row.className = "star-tree__row";
+    row.dataset.id = id;
+    const children = childrenMap.get(id) ?? [];
+    const chev = document.createElement("button");
+    chev.type = "button";
+    chev.className = "star-tree__chev";
+    chev.textContent = "▸";
+    chev.setAttribute("aria-label", `${ui.treeTitle}: ${shortName(node)}`);
+    if (children.length === 0) chev.classList.add("is-leaf");
+    const nodeBtn = document.createElement("button");
+    nodeBtn.type = "button";
+    nodeBtn.className = "star-tree__node";
+    const dot = document.createElement("i");
+    dot.style.setProperty("--c", era.hex);
+    const name = document.createElement("span");
+    name.textContent = shortName(node);
+    const year = document.createElement("em");
+    year.textContent = `${node.born}`;
+    nodeBtn.append(dot, name, year);
+    nodeBtn.addEventListener("click", () => focusNode(id, true));
+    row.append(chev, nodeBtn);
+    item.appendChild(row);
+    let group: HTMLUListElement | null = null;
+    if (children.length > 0) {
+      group = document.createElement("ul");
+      group.className = "star-tree__group";
+      for (const child of children) group.appendChild(buildTree(child));
+      item.appendChild(group);
+      chev.addEventListener("click", () => {
+        if (expanded.has(id)) expanded.delete(id);
+        else expanded.add(id);
+        renderTreeState();
+      });
     }
-    focusTween = { start: performance.now(), fromPos, toPos, fromTarget, toTarget };
+    treeRows.set(id, { row, chev, group });
+    return item;
+  };
+  const rootList = document.createElement("ul");
+  rootList.className = "star-tree__group";
+  rootList.appendChild(buildTree(rootNode.id));
+  treeList.appendChild(rootList);
+
+  const renderTreeState = (): void => {
+    for (const [id, entry] of treeRows) {
+      entry.row.classList.toggle("is-active", id === focusId);
+      const open = expanded.has(id);
+      entry.chev.classList.toggle("is-open", open);
+      entry.group?.classList.toggle("is-collapsed", !open);
+    }
   };
 
   const fillCard = (obj: StarObj): void => {
@@ -513,72 +540,143 @@ async function boot(root: HTMLElement): Promise<void> {
     linkEl.setAttribute("href", `/distro/${node.id}/`);
     linkLabel.textContent = ui.open ?? "";
   };
-
-  const selectNode = (obj: StarObj, moveCamera: boolean): void => {
-    selected = obj;
-    selectedPath.clear();
-    let cursor: RegistryNode | undefined = obj.node;
-    const seen = new Set<string>();
-    while (cursor && !seen.has(cursor.id)) {
-      seen.add(cursor.id);
-      selectedPath.add(cursor.id);
-      if (cursor.family === "root" || cursor.parents.length === 0) break;
-      cursor = nodes.find((candidate) => candidate.id === cursor?.parents[0]?.id);
-    }
-    highlightGroup.clear();
-    const pathSet = selectedPath;
-    edges.forEach((edge, index) => {
-      const isIncident = edge.to === obj.node.id || edge.from === obj.node.id;
-      const isPath = pathSet.has(edge.to) && pathSet.has(edge.from);
-      if (!isIncident && !isPath) return;
-      const geometry = new THREE.BufferGeometry().setFromPoints(edge.points);
-      const material = new THREE.LineBasicMaterial({
-        color: edge.to === obj.node.id ? obj.era.color : 0xf5f2ea,
-        transparent: true,
-        opacity: isPath ? 0.95 : 0.75,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-      });
-      const line = new THREE.Line(geometry, material);
-      line.userData.edgeIndex = index;
-      highlightGroup.add(line);
-    });
-    for (const star of starObjs) {
-      const mat = star.halo.material as THREE.SpriteMaterial;
-      const onPath = pathSet.has(star.node.id);
-      const base = baseHaloOpacity.get(star) ?? 0.9;
-      mat.opacity = onPath ? Math.min(1, base + 0.25) : base;
-      const scale = (baseHaloScale.get(star) ?? star.baseHalo) * (onPath ? 1.28 : 1);
-      star.halo.scale.setScalar(scale);
-    }
+  const openCard = (obj: StarObj): void => {
     fillCard(obj);
     cardEl.classList.add("is-open");
     cardEl.setAttribute("aria-hidden", "false");
-    if (moveCamera) focusOn(obj.pos);
+  };
+  const closeCard = (): void => {
+    cardEl.classList.remove("is-open");
+    cardEl.setAttribute("aria-hidden", "true");
+  };
+  closeBtn.addEventListener("click", closeCard);
+
+  /* --------------------------------------------------------- depth staging */
+  const FRONT = new THREE.Vector3(0, 4.8, 8);
+  const stageTargets = (id: string): void => {
+    const narrow = vw / vh < 0.82;
+    for (const obj of starObjs) {
+      obj.relDepth = null;
+      obj.labelMode = "none";
+      obj.pickable = false;
+      obj.targetDiscOpacity = 0;
+      obj.targetHaloOpacity = 0;
+      obj.targetScale = 0.2;
+      obj.targetHaloScale = 0.4;
+      obj.label.classList.remove("is-visible", "is-selected", "is-depth1", "is-depth2", "is-depth3");
+    }
+    const focus = objById.get(id);
+    if (!focus) return;
+    focus.relDepth = 0;
+    focus.targetPos.copy(FRONT);
+    focus.targetScale = narrow ? 4.8 : 5.8;
+    focus.targetHaloScale = focus.targetScale * 2.45;
+    focus.targetDiscOpacity = 1;
+    focus.targetHaloOpacity = 0.85;
+    focus.labelMode = "focus";
+    focus.pickable = true;
+
+    const groups = new Map<number, StarObj[]>();
+    const queue: { id: string; depth: number }[] = [{ id, depth: 0 }];
+    while (queue.length > 0) {
+      const current = queue.shift();
+      if (!current) break;
+      for (const childId of childrenMap.get(current.id) ?? []) {
+        const child = objById.get(childId);
+        if (!child) continue;
+        const depth = current.depth + 1;
+        if (depth > 4) continue;
+        child.relDepth = depth;
+        const list = groups.get(depth) ?? [];
+        list.push(child);
+        groups.set(depth, list);
+        queue.push({ id: childId, depth });
+      }
+    }
+    const specs: Record<number, { z: number; colsNarrow: number; colsWide: number; xStep: number; yTop: number; yStep: number; scale: number; disc: number; halo: number; label: LabelMode; pick: boolean }> = {
+      1: { z: -2.5, colsNarrow: 2, colsWide: 5, xStep: narrow ? 3.5 : 4.9, yTop: narrow ? 2.6 : 5.0, yStep: narrow ? 2.6 : 3.35, scale: narrow ? 2.25 : 2.6, disc: 0.84, halo: 0.46, label: "child", pick: true },
+      2: { z: -10, colsNarrow: 2, colsWide: 6, xStep: narrow ? 2.8 : 3.9, yTop: narrow ? -1.6 : 0.5, yStep: narrow ? 2.1 : 2.8, scale: narrow ? 1.65 : 1.85, disc: 0.64, halo: 0.3, label: "grand", pick: true },
+      3: { z: -17, colsNarrow: 2, colsWide: 5, xStep: narrow ? 2.3 : 3.4, yTop: -2.9, yStep: 2.5, scale: 1.3, disc: 0.4, halo: 0.18, label: "none", pick: true },
+      4: { z: -23, colsNarrow: 2, colsWide: 4, xStep: 3.0, yTop: -5.2, yStep: 2.2, scale: 0.9, disc: 0.2, halo: 0.09, label: "none", pick: false },
+    };
+    for (const [depth, list] of groups) {
+      const spec = specs[depth];
+      if (!spec) continue;
+      const cap = narrow ? (depth === 1 ? 4 : depth === 2 ? 4 : 0) : depth === 1 ? 10 : depth === 2 ? 6 : depth === 3 ? 5 : 4;
+      if (cap === 0) continue;
+      // Keep the stage legible: majors first, then oldest. Everything else
+      // stays reachable through the lineage tree and the 2D map.
+      const priority = [...list].sort(
+        (a, b) => Number(Boolean(b.node.major)) - Number(Boolean(a.node.major)) || a.node.born - b.node.born,
+      );
+      const shown = priority.slice(0, cap);
+      const cols = Math.min(shown.length, narrow ? spec.colsNarrow : spec.colsWide);
+      shown.forEach((obj, index) => {
+        const row = Math.floor(index / cols);
+        const col = index % cols;
+        const inRow = Math.min(cols, shown.length - row * cols);
+        const x = (col - (inRow - 1) / 2) * spec.xStep + (row % 2 === 0 ? 0 : 0.5);
+        const y = spec.yTop - row * spec.yStep + Math.sin(index * 1.9 + depth) * 0.3;
+        const z = spec.z - row * 1.5;
+        obj.targetPos.set(x, y, z);
+        obj.targetScale = spec.scale;
+        obj.targetHaloScale = spec.scale * 2.3;
+        obj.targetDiscOpacity = spec.disc;
+        obj.targetHaloOpacity = spec.halo;
+        obj.labelMode = spec.label;
+        obj.pickable = spec.pick;
+      });
+    }
+  };
+
+  let focusTween: { start: number; fromPos: THREE.Vector3; toPos: THREE.Vector3; fromTarget: THREE.Vector3; toTarget: THREE.Vector3 } | null = null;
+  const resetCamera = (): void => {
+    if (reduced) {
+      camera.position.copy(FRONT_POS);
+      controls.target.copy(FRONT_TARGET);
+      controls.update();
+      focusTween = null;
+      return;
+    }
+    focusTween = {
+      start: performance.now(),
+      fromPos: camera.position.clone(),
+      toPos: FRONT_POS.clone(),
+      fromTarget: controls.target.clone(),
+      toTarget: FRONT_TARGET.clone(),
+    };
+  };
+  const focusNode = (id: string, moveCamera: boolean): void => {
+    if (!byId.has(id)) return;
+    focusId = id;
+    expanded.add(id);
+    let parent = primaryParent.get(id) ?? null;
+    let guard = 0;
+    while (parent && guard < 100) {
+      expanded.add(parent);
+      parent = primaryParent.get(parent) ?? null;
+      guard += 1;
+    }
+    stageTargets(id);
+    const focus = objById.get(id);
+    if (focus) openCard(focus);
+    renderTreeState();
+    const activeRow = treeRows.get(id)?.row;
+    if (activeRow) activeRow.scrollIntoView({ block: "nearest" });
+    if (moveCamera) resetCamera();
   };
 
   /* ------------------------------------------------------------ projections */
   const projected = new THREE.Vector3();
-  let vw = 1;
-  let vh = 1;
-  const setSize = (): void => {
-    vw = Math.max(1, canvasHost.clientWidth);
-    vh = Math.max(1, canvasHost.clientHeight);
-    renderer.setSize(vw, vh, false);
-    camera.aspect = vw / vh;
-    camera.updateProjectionMatrix();
-  };
-  setSize();
-  window.addEventListener("resize", setSize);
-  const resizeObserver = new ResizeObserver(setSize);
-  resizeObserver.observe(canvasHost);
-
+  let pickables: StarObj[] = [];
   const projectAll = (): void => {
+    pickables = [];
     for (const obj of starObjs) {
-      projected.copy(obj.pos).project(camera);
+      projected.copy(obj.curPos).project(camera);
       obj.sx = (projected.x * 0.5 + 0.5) * vw;
       obj.sy = (-projected.y * 0.5 + 0.5) * vh;
       obj.front = projected.z > -1 && projected.z < 1;
+      if (obj.pickable && obj.relDepth !== null && obj.curDiscOpacity > 0.2 && obj.front) pickables.push(obj);
     }
   };
   const pick = (clientX: number, clientY: number, radius: number): StarObj | null => {
@@ -587,14 +685,13 @@ async function boot(root: HTMLElement): Promise<void> {
     const y = clientY - box.top;
     let best: StarObj | null = null;
     let bestScore = Number.POSITIVE_INFINITY;
-    for (const obj of starObjs) {
-      if (!obj.front) continue;
+    for (const obj of pickables) {
       const dx = obj.sx - x;
       const dy = obj.sy - y;
       const distance = Math.hypot(dx, dy);
-      const limit = radius + (obj.node.major ? 6 : 0);
+      const limit = radius + (obj.relDepth === 0 ? 30 : 0);
       if (distance > limit) continue;
-      const score = distance - (obj.node.major ? 5 : 0) - (obj.node.id === rootNode.id ? 4 : 0);
+      const score = distance - (obj.relDepth === 0 ? 14 : 0);
       if (score < bestScore) {
         bestScore = score;
         best = obj;
@@ -604,50 +701,68 @@ async function boot(root: HTMLElement): Promise<void> {
   };
 
   /* ------------------------------------------------------------------ labels */
-  interface LabelRect {
+  interface Rect {
     left: number;
     top: number;
     right: number;
     bottom: number;
   }
-  const intersects = (a: LabelRect, b: LabelRect): boolean =>
-    a.left < b.right + 4 && a.right > b.left - 4 && a.top < b.bottom + 3 && a.bottom > b.top - 3;
-
+  const intersects = (a: Rect, b: Rect): boolean => a.left < b.right + 4 && a.right > b.left - 4 && a.top < b.bottom + 3 && a.bottom > b.top - 3;
+  const hudRects = (): Rect[] => {
+    const result: Rect[] = [];
+    for (const selector of [".star-hero", ".star-card.is-open", ".star-tree:not(.is-closed)", ".star-legend", ".star-hint"]) {
+      const el = document.querySelector(selector);
+      if (!el) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) result.push({ left: r.left, top: r.top, right: r.right, bottom: r.bottom });
+    }
+    return result;
+  };
   const layoutLabels = (): void => {
-    const candidates: { obj: StarObj; priority: number }[] = [];
+    const blockers = hudRects();
+    const candidates: { obj: StarObj; priority: number; forced: boolean }[] = [];
     for (const obj of starObjs) {
-      const forced = obj === selected || obj === hovered;
-      const base = obj.node.id === rootNode.id || obj.node.major;
-      if (!forced && !base) {
+      if (obj.relDepth === null || obj.curDiscOpacity < 0.18) {
         obj.label.classList.remove("is-visible");
         continue;
       }
-      if (!obj.front || obj.sx < -20 || obj.sx > vw + 20 || obj.sy < 40 || obj.sy > vh + 20) {
+      const forced = obj === hovered;
+      const rest = obj.labelMode === "focus" || obj.labelMode === "child" || obj.labelMode === "grand";
+      if (!forced && !rest) {
         obj.label.classList.remove("is-visible");
         continue;
       }
-      const priority = obj === selected ? 0 : obj === hovered ? 1 : obj.node.id === rootNode.id ? 2 : 3;
-      candidates.push({ obj, priority });
+      if (!obj.front || obj.sx < -30 || obj.sx > vw + 30 || obj.sy < 40 || obj.sy > vh + 20) {
+        obj.label.classList.remove("is-visible");
+        continue;
+      }
+      const priority = obj.labelMode === "focus" ? 0 : forced ? 1 : obj.labelMode === "child" ? 2 : 3;
+      candidates.push({ obj, priority, forced });
     }
     candidates.sort((a, b) => a.priority - b.priority);
-    const placed: LabelRect[] = [];
-    for (const { obj } of candidates) {
+    const placed: Rect[] = [];
+    for (const { obj, forced } of candidates) {
+      const depth = obj.relDepth ?? 0;
+      obj.label.classList.toggle("is-selected", depth === 0 && obj.labelMode === "focus");
+      obj.label.classList.toggle("is-depth1", depth === 1);
+      obj.label.classList.toggle("is-depth2", depth === 2);
+      obj.label.classList.toggle("is-depth3", depth >= 3);
       const name = shortName(obj.node);
-      const width = Math.max(54, name.length * 6.8 + 18);
-      const height = 30;
-      let left = obj.sx + 15;
-      let top = obj.sy - 17;
-      if (left + width > vw - 8) left = obj.sx - width - 15;
-      if (top < 62) top = 62;
+      const charW = depth === 0 ? 7.6 : depth === 1 ? 6.6 : depth === 2 ? 5.8 : 5.3;
+      const width = Math.max(48, name.length * charW + 18);
+      const height = depth === 0 ? 36 : depth === 1 ? 30 : 24;
+      let left = obj.sx + Math.min(72, 24 + (3 - Math.min(3, depth)) * 8) + (depth === 0 ? 42 : 0);
+      let top = obj.sy - height / 2;
+      if (left + width > vw - 8) left = obj.sx - width - 20;
+      if (top < 64) top = 64;
       if (top + height > vh - 8) top = vh - height - 8;
-      const rect: LabelRect = { left, top, right: left + width, bottom: top + height };
-      const isForced = obj === selected || obj === hovered;
-      if (!isForced && placed.some((other) => intersects(rect, other))) {
+      const rect: Rect = { left, top, right: left + width, bottom: top + height };
+      const isFocus = obj.labelMode === "focus";
+      if (!forced && !isFocus && (placed.some((other) => intersects(rect, other)) || blockers.some((blocker) => intersects(rect, blocker)))) {
         obj.label.classList.remove("is-visible");
         continue;
       }
       placed.push(rect);
-      obj.label.classList.toggle("is-selected", obj === selected);
       obj.label.classList.add("is-visible");
       obj.label.style.transform = `translate3d(${left.toFixed(1)}px, ${top.toFixed(1)}px, 0)`;
     }
@@ -656,21 +771,16 @@ async function boot(root: HTMLElement): Promise<void> {
   /* ---------------------------------------------------------------- pointers */
   const interactive = renderer.domElement;
   let pointerDown: { x: number; y: number; t: number } | null = null;
-  let introActive = !reduced;
-  const introStart = performance.now();
   let hoverRaf = 0;
-
   const setHovered = (hit: StarObj | null): void => {
     if (hovered === hit) return;
     hovered = hit;
     canvasHost.classList.toggle("is-pointing", Boolean(hit));
   };
   controls.addEventListener("start", () => {
-    introActive = false;
     focusTween = null;
   });
   interactive.addEventListener("pointerdown", (event) => {
-    introActive = false;
     focusTween = null;
     pointerDown = { x: event.clientX, y: event.clientY, t: performance.now() };
     canvasHost.classList.add("is-dragging");
@@ -682,8 +792,8 @@ async function boot(root: HTMLElement): Promise<void> {
     if (!down) return;
     const moved = Math.hypot(event.clientX - down.x, event.clientY - down.y);
     if (moved > 7 || performance.now() - down.t > 650) return;
-    const hit = pick(event.clientX, event.clientY, event.pointerType === "touch" ? 36 : 24);
-    if (hit) selectNode(hit, true);
+    const hit = pick(event.clientX, event.clientY, event.pointerType === "touch" ? 40 : 28);
+    if (hit) focusNode(hit.node.id, true);
   };
   interactive.addEventListener("pointerup", endPointer);
   interactive.addEventListener("pointercancel", () => {
@@ -695,61 +805,97 @@ async function boot(root: HTMLElement): Promise<void> {
     if (hoverRaf) return;
     hoverRaf = requestAnimationFrame(() => {
       hoverRaf = 0;
-      const hit = pick(event.clientX, event.clientY, 20);
-      setHovered(hit);
+      setHovered(pick(event.clientX, event.clientY, 24));
     });
   });
   interactive.addEventListener("pointerleave", () => setHovered(null));
-  interactive.addEventListener("wheel", () => {
-    introActive = false;
-    focusTween = null;
-  }, { passive: true });
   window.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeCard();
+    if (event.key !== "Escape") return;
+    if (treeOpen && window.innerWidth <= 860) setTreeOpen(false);
+    else closeCard();
   });
 
   /* -------------------------------------------------------------------- loop */
-  let rafId = 0;
   let lastTime = performance.now();
+  let elapsed = 0;
+  const updateEdges = (delta: number): void => {
+    const ease = 1 - Math.pow(0.001, delta);
+    for (const edge of edgeLines) {
+      const a = objById.get(edge.from);
+      const b = objById.get(edge.to);
+      const active = Boolean(a && b && a.relDepth !== null && b.relDepth !== null && b.relDepth <= 4);
+      const targetOpacity = active
+        ? edge.from === focusId
+          ? 0.62
+          : Math.max(0.06, 0.34 - (b?.relDepth ?? 0) * 0.07)
+        : 0;
+      edge.curOpacity += (targetOpacity - edge.curOpacity) * ease;
+      edge.line.visible = edge.curOpacity > 0.015;
+      edge.material.opacity = edge.curOpacity;
+      if (!active || !a || !b) continue;
+      const p0 = a.curPos;
+      const p1 = b.curPos;
+      const dist = p0.distanceTo(p1);
+      const control = p0.clone().add(p1).multiplyScalar(0.5);
+      control.y += 0.7 + dist * 0.06 + ((edge.seed % 5) - 2) * 0.2;
+      const arr = edge.positions;
+      for (let i = 0; i <= SEGMENTS; i += 1) {
+        const t = i / SEGMENTS;
+        const inv = 1 - t;
+        arr[i * 3] = inv * inv * p0.x + 2 * inv * t * control.x + t * t * p1.x;
+        arr[i * 3 + 1] = inv * inv * p0.y + 2 * inv * t * control.y + t * t * p1.y;
+        arr[i * 3 + 2] = inv * inv * p0.z + 2 * inv * t * control.z + t * t * p1.z;
+      }
+      edge.geometry.attributes.position.needsUpdate = true;
+    }
+  };
   const animate = (now: number): void => {
-    rafId = requestAnimationFrame(animate);
+    requestAnimationFrame(animate);
     if (document.hidden) return;
     const delta = Math.min(0.05, (now - lastTime) / 1000);
     lastTime = now;
-    if (introActive) {
-      const t = Math.min(1, (now - introStart) / 1900);
-      const ease = 1 - Math.pow(1 - t, 3);
-      camera.position.lerpVectors(INTRO_POS, HOME_POS, ease);
-      if (t >= 1) introActive = false;
-    }
+    elapsed += delta;
     if (focusTween) {
-      const t = Math.min(1, (now - focusTween.start) / 620);
+      const t = Math.min(1, (now - focusTween.start) / 700);
       const ease = 1 - Math.pow(1 - t, 3);
       camera.position.lerpVectors(focusTween.fromPos, focusTween.toPos, ease);
       controls.target.lerpVectors(focusTween.fromTarget, focusTween.toTarget, ease);
       if (t >= 1) focusTween = null;
     }
-    bgStars.rotation.y += delta * 0.005;
-    for (let i = 0; i < starObjs.length; i += 1) {
-      const obj = starObjs[i];
-      const pulse = 1 + Math.sin(now * 0.0012 + i * 1.7) * 0.045;
-      if (!selectedPath.has(obj.node.id)) {
-        obj.halo.scale.setScalar((baseHaloScale.get(obj) ?? obj.baseHalo) * pulse);
-      }
-    }
+    const ease = 1 - Math.pow(0.0015, delta);
+    starObjs.forEach((obj, index) => {
+      obj.curPos.lerp(obj.targetPos, ease);
+      obj.curScale += (obj.targetScale - obj.curScale) * ease;
+      obj.curHaloScale += (obj.targetHaloScale - obj.curHaloScale) * ease;
+      obj.curDiscOpacity += (obj.targetDiscOpacity - obj.curDiscOpacity) * ease;
+      obj.curHaloOpacity += (obj.targetHaloOpacity - obj.curHaloOpacity) * ease;
+      const pulse = obj.relDepth === 0 ? 1 + Math.sin(elapsed * 1.6 + index) * 0.025 : 1;
+      obj.disc.position.copy(obj.curPos);
+      obj.halo.position.copy(obj.curPos);
+      obj.disc.scale.setScalar(obj.curScale);
+      obj.halo.scale.setScalar(obj.curHaloScale * pulse);
+      (obj.disc.material as THREE.SpriteMaterial).opacity = obj.curDiscOpacity;
+      (obj.halo.material as THREE.SpriteMaterial).opacity = obj.curHaloOpacity;
+      obj.disc.visible = obj.curDiscOpacity > 0.01;
+      obj.halo.visible = obj.curHaloOpacity > 0.01;
+    });
+    bgStars.rotation.y += delta * 0.004;
+    updateEdges(delta);
     controls.update();
     renderer.render(scene, camera);
     projectAll();
     layoutLabels();
   };
 
+  // Init: Linux is the root focus; desktop opens the lineage sidebar.
+  setTreeOpen(treeOpen);
+  focusNode(rootNode.id, false);
   renderer.render(scene, camera);
   projectAll();
   layoutLabels();
-  rafId = requestAnimationFrame(animate);
+  requestAnimationFrame(animate);
   requestAnimationFrame(() => {
     loadingEl?.classList.add("is-done");
     root.setAttribute("aria-busy", "false");
   });
-  window.addEventListener("pagehide", () => cancelAnimationFrame(rafId), { once: true });
 }
