@@ -1,0 +1,551 @@
+[
+  {
+    "id": "linux",
+    "domain": "www.kernel.org",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Tux.svg/960px-Tux.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 13204
+  },
+  {
+    "id": "debian",
+    "domain": "www.debian.org",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Debian_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 13453
+  },
+  {
+    "id": "knoppix",
+    "domain": "www.knopper.net",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Knoppix_logo.svg/960px-Knoppix_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 22411
+  },
+  {
+    "id": "proxmox",
+    "domain": "www.proxmox.com",
+    "source_url": "https://www.proxmox.com/android-chrome-512x512.png",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 8557
+  },
+  {
+    "id": "ubuntu",
+    "domain": "ubuntu.com",
+    "source_url": "https://assets.ubuntu.com/v1/c55060fd-COF%20android-chrome-512x512.png",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 7035
+  },
+  {
+    "id": "mint",
+    "domain": "linuxmint.com",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/New_Linux_Mint_logo.svg/960px-New_Linux_Mint_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 9885
+  },
+  {
+    "id": "zorin",
+    "domain": "zorin.com",
+    "source_url": "https://zorin.com/android-chrome-512x512.png",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 4834
+  },
+  {
+    "id": "elementary",
+    "domain": "elementary.io",
+    "source_url": "https://elementary.io/images/launcher-icons/apple-touch-icon.png",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 12161
+  },
+  {
+    "id": "kde-neon",
+    "domain": "neon.kde.org",
+    "source_url": "https://neon.kde.org/media/192x192.png",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 12842
+  },
+  {
+    "id": "pop-os",
+    "domain": "pop.system76.com",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Pop%21_OS_Icon.svg/960px-Pop%21_OS_Icon.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 9983
+  },
+  {
+    "id": "kali",
+    "domain": "www.kali.org",
+    "source_url": "https://www.google.com/s2/favicons?domain=www.kali.org&sz=128",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 3301
+  },
+  {
+    "id": "devuan",
+    "domain": "www.devuan.org",
+    "source_url": "https://www.devuan.org/apple-touch-icon.png",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 3341
+  },
+  {
+    "id": "antix",
+    "domain": "antixlinux.com",
+    "source_url": "https://antixlinux.com/wp-content/uploads/2017/03/logo_antiX.png",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 17790
+  },
+  {
+    "id": "mxlinux",
+    "domain": "mxlinux.org",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/MX_Linux_logo.svg/960px-MX_Linux_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 4145
+  },
+  {
+    "id": "tails",
+    "domain": "tails.net",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Tails-logo-flat-inverted.svg/960px-Tails-logo-flat-inverted.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 8310
+  },
+  {
+    "id": "raspios",
+    "domain": "www.raspberrypi.com",
+    "source_url": "https://www.raspberrypi.com/favicon.ico",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 16029
+  },
+  {
+    "id": "deepin",
+    "domain": "www.deepin.org",
+    "source_url": "https://www.deepin.org/index/favicon.ico?20220802",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 15965
+  },
+  {
+    "id": "steamos",
+    "domain": "store.steampowered.com",
+    "source_url": "https://store.steampowered.com/favicon.ico",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 12208
+  },
+  {
+    "id": "redhat-linux",
+    "domain": "www.redhat.com",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Red_Hat_logo.svg/960px-Red_Hat_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 5414
+  },
+  {
+    "id": "rhel",
+    "domain": "www.redhat.com",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Red_Hat_logo.svg/960px-Red_Hat_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 5414
+  },
+  {
+    "id": "fedora",
+    "domain": "fedoraproject.org",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Fedora_logo.svg/960px-Fedora_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 10227
+  },
+  {
+    "id": "centos",
+    "domain": "www.centos.org",
+    "source_url": "https://www.centos.org/assets/icons/apple-touch-icon.png",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 11182
+  },
+  {
+    "id": "oracle-linux",
+    "domain": "www.oracle.com",
+    "source_url": "https://www.oracle.com/asset/web/favicons/favicon-192.png",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 7884
+  },
+  {
+    "id": "centos-stream",
+    "domain": "www.centos.org",
+    "source_url": "https://www.centos.org/assets/icons/apple-touch-icon.png",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 11182
+  },
+  {
+    "id": "rocky",
+    "domain": "rockylinux.org",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Rocky_Linux_logo.svg/960px-Rocky_Linux_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 5253
+  },
+  {
+    "id": "alma",
+    "domain": "almalinux.org",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/AlmaLinux_Icon_Logo.svg/960px-AlmaLinux_Icon_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 13997
+  },
+  {
+    "id": "nobara",
+    "domain": "nobaraproject.org",
+    "source_url": "https://nobaraproject.org/img/nobara-icon.png",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 12710
+  },
+  {
+    "id": "bazzite",
+    "domain": "bazzite.gg",
+    "source_url": "https://bazzite.gg/content/uploads/2024/02/apple.png#79",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 13540
+  },
+  {
+    "id": "qubes",
+    "domain": "www.qubes-os.org",
+    "source_url": "https://www.qubes-os.org/android-chrome-512x512.png?v=bOv986l09r",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 9735
+  },
+  {
+    "id": "suse",
+    "domain": "www.suse.com",
+    "source_url": "https://www.suse.com/contentassets/0930538af48946f1b5d336ea20d7523d/suse-white-logo-green.svg?rmode=max",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 8407
+  },
+  {
+    "id": "sles",
+    "domain": "www.suse.com",
+    "source_url": "https://www.suse.com/contentassets/0930538af48946f1b5d336ea20d7523d/suse-white-logo-green.svg?rmode=max",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 8407
+  },
+  {
+    "id": "opensuse",
+    "domain": "www.opensuse.org",
+    "source_url": "https://www.opensuse.org/assets/img/favicon-for-dark-192.png",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 12407
+  },
+  {
+    "id": "slackware",
+    "domain": "www.slackware.com",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Slackware_logo.svg/960px-Slackware_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 17632
+  },
+  {
+    "id": "slax",
+    "domain": "www.slax.org",
+    "source_url": "https://www.slax.org/favicon.ico",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 13835
+  },
+  {
+    "id": "salix",
+    "domain": "www.salixos.org",
+    "source_url": "https://www.salixos.org/apple-touch-icon.png",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 3297
+  },
+  {
+    "id": "arch",
+    "domain": "archlinux.org",
+    "source_url": "https://archlinux.org/static/archlinux_common_style/apple-touch-icon-144x144.png",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 6666
+  },
+  {
+    "id": "manjaro",
+    "domain": "manjaro.org",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Manjaro-logo.svg/960px-Manjaro-logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 683
+  },
+  {
+    "id": "antergos",
+    "domain": "antergos.com",
+    "source_url": "https://avatars.githubusercontent.com/u/4215718?v=4",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 11543
+  },
+  {
+    "id": "endeavouros",
+    "domain": "endeavouros.com",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/EndeavourOS_Logo.svg/960px-EndeavourOS_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 6553
+  },
+  {
+    "id": "cachyos",
+    "domain": "cachyos.org",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/CachyOS_Logo.svg/960px-CachyOS_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 9151
+  },
+  {
+    "id": "garuda",
+    "domain": "garudalinux.org",
+    "source_url": "https://garudalinux.org/android-chrome-512x512.png",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 14085
+  },
+  {
+    "id": "artix",
+    "domain": "artixlinux.org",
+    "source_url": "https://artixlinux.org/favicons/android-chrome-512x512.png?v=OmyrXOGmWQ",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 12205
+  },
+  {
+    "id": "steamos-3",
+    "domain": "store.steampowered.com",
+    "source_url": "https://store.steampowered.com/favicon.ico",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 12208
+  },
+  {
+    "id": "blackarch",
+    "domain": "blackarch.org",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/BlackArch_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 4767
+  },
+  {
+    "id": "gentoo",
+    "domain": "www.gentoo.org",
+    "source_url": "https://www.gentoo.org/assets/img/logo/icon-192.png",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 17042
+  },
+  {
+    "id": "sabayon",
+    "domain": "www.sabayon.org",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Sabayon_5.4_logo.svg/960px-Sabayon_5.4_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 12873
+  },
+  {
+    "id": "calculate",
+    "domain": "www.calculate-linux.org",
+    "source_url": "https://www.calculate-linux.org/assets/main/images/favicons/apple-touch-icon-152x152.png",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 12186
+  },
+  {
+    "id": "chromeos",
+    "domain": "www.google.com",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/ChromeOS_Logo.svg/960px-ChromeOS_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 13085
+  },
+  {
+    "id": "lfs",
+    "domain": "www.linuxfromscratch.org",
+    "source_url": "https://www.linuxfromscratch.org/images/linux-from-scratch-logo-only.png",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 15428
+  },
+  {
+    "id": "nixos",
+    "domain": "nixos.org",
+    "source_url": "https://nixos.org/android-chrome-512x512.png",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 12318
+  },
+  {
+    "id": "puppy",
+    "domain": "puppylinux.com",
+    "source_url": "https://www.google.com/s2/favicons?domain=puppylinux.com&sz=128",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 22931
+  },
+  {
+    "id": "alpine",
+    "domain": "alpinelinux.org",
+    "source_url": "https://www.google.com/s2/favicons?domain=alpinelinux.org&sz=128",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 3537
+  },
+  {
+    "id": "void",
+    "domain": "voidlinux.org",
+    "source_url": "https://voidlinux.org/assets/img/favicon.png",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 11214
+  },
+  {
+    "id": "tinycore",
+    "domain": "tinycorelinux.net",
+    "source_url": "http://tinycorelinux.net/images/favicon.ico",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 17747
+  },
+  {
+    "id": "solus",
+    "domain": "getsol.us",
+    "source_url": "https://getsol.us/apple-touch-icon.png",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 13221
+  },
+  {
+    "id": "clear-linux",
+    "domain": "www.clearlinux.org",
+    "source_url": "https://avatars.githubusercontent.com/u/12545216?v=4",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 11473
+  },
+  {
+    "id": "openwrt",
+    "domain": "openwrt.org",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/OpenWrt_Logo.svg/960px-OpenWrt_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 11914
+  },
+  {
+    "id": "ddwrt",
+    "domain": "dd-wrt.com",
+    "source_url": "https://dd-wrt.com/favicon.ico",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 8528
+  },
+  {
+    "id": "android",
+    "domain": "www.android.com",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Android_robot.svg/960px-Android_robot.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 6603
+  },
+  {
+    "id": "ubuntu-touch",
+    "domain": "ubports.com",
+    "source_url": "https://ubports.com/web/image/website/10/favicon?unique=c27fa10",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 15120
+  },
+  {
+    "id": "nura",
+    "domain": "nura.eco",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Nura_logo.svg/960px-Nura_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "fallback": false,
+    "width": 128,
+    "height": 128,
+    "bytes": 6412
+  }
+]

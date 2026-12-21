@@ -1,0 +1,2494 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-12-20",
+  "nodes": [
+    {
+      "id": "linux",
+      "name": "Kernel de Linux",
+      "label": "Linux",
+      "born": 1991,
+      "family": "root",
+      "kind": "kernel",
+      "status": "active",
+      "major": true,
+      "logo": "/logos/linux.png",
+      "tagline": {
+        "es": "El núcleo que hizo posible todo lo demás.",
+        "en": "The kernel that made everything else possible."
+      },
+      "summary": {
+        "es": "En 1991, un estudiante finlandés llamado Linus Torvalds empezó un pequeño proyecto de sistema operativo. Hoy ese núcleo mueve teléfonos, servidores, televisores y supercomputadoras.",
+        "en": "In 1991, a Finnish student named Linus Torvalds started a small operating system project. Today that kernel runs phones, servers, televisions, and supercomputers."
+      },
+      "history": {
+        "es": "Torvalds lo anunció en el grupo de noticias comp.os.minix en agosto de 1991; la primera versión pública, 0.02, llegó en octubre. En 1992 adoptó la licencia GPLv2, la misma que garantiza que cualquiera pueda usar, estudiar y redistribuir el código. Un kernel no es un sistema operativo completo: necesita herramientas, bibliotecas y una forma de instalarlo. Ese vacío es el que llenaron las distribuciones.",
+        "en": "Torvalds announced it in the comp.os.minix newsgroup in August 1991; the first public version, 0.02, arrived in October. In 1992 it adopted the GPLv2 license, the same one that guarantees anyone can use, study, and redistribute the code. A kernel is not a complete operating system: it needs tools, libraries, and a way to install it. That gap is what the distributions filled."
+      },
+      "why": {
+        "es": "Sin el kernel no hay árbol. Su decisión de abrir el código es la razón por la que hoy existen miles de versiones distintas de Linux.",
+        "en": "Without the kernel there is no tree. Its decision to open the code is the reason thousands of different Linux versions exist today."
+      },
+      "parents": [],
+      "official": "https://www.kernel.org/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Linux_kernel",
+      "tags": [
+        "kernel",
+        "1991",
+        "linus torvalds",
+        "gpl"
+      ]
+    },
+    {
+      "id": "debian",
+      "name": "Debian",
+      "born": 1993,
+      "family": "debian",
+      "kind": "distro",
+      "status": "active",
+      "major": true,
+      "logo": "/logos/debian.png",
+      "tagline": {
+        "es": "La abuela viva del software libre.",
+        "en": "The living grandmother of free software."
+      },
+      "summary": {
+        "es": "Nacida en 1993, Debian es una de las distribuciones más antiguas aún en pie y la base de un ecosistema enorme: Ubuntu, Mint, Kali, Tails y muchas más.",
+        "en": "Born in 1993, Debian is one of the oldest distributions still standing and the base of a huge ecosystem: Ubuntu, Mint, Kali, Tails, and many more."
+      },
+      "history": {
+        "es": "Ian Murdock la anunció el 16 de agosto de 1993 y la bautizó combinando el nombre de su pareja, Debian, con el suyo. Desde 1996 publica su Contrato Social y las Directrices de Software Libre de Debian (DFSG), que fijaron una definición influyente de qué significa ser libre. Su modelo es comunitario, sin empresa dueña, y sus versiones estables se conocen por nombres de Toy Story.",
+        "en": "Ian Murdock announced it on August 16, 1993, and named it by combining his partner's name, Debian, with his own. Since 1996 it has published its Social Contract and the Debian Free Software Guidelines (DFSG), which established an influential definition of what it means to be free. Its model is community-run, with no owning company, and its stable versions are known by Toy Story names."
+      },
+      "why": {
+        "es": "Es el tronco más fértil del mapa: su formato .deb y su infraestructura dieron origen a la familia más grande de distribuciones.",
+        "en": "It is the most fertile trunk on the map: its .deb format and its infrastructure gave rise to the largest family of distributions."
+      },
+      "parents": [
+        {
+          "id": "linux",
+          "type": "kernel"
+        }
+      ],
+      "official": "https://www.debian.org/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Debian",
+      "tags": [
+        "debian",
+        "apt",
+        "dpkg",
+        "1993",
+        "software libre"
+      ]
+    },
+    {
+      "id": "knoppix",
+      "name": "Knoppix",
+      "born": 2000,
+      "family": "debian",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/knoppix.png",
+      "tagline": {
+        "es": "El Live CD que popularizó probar Linux sin instalar.",
+        "en": "The Live CD that popularized trying Linux without installing it."
+      },
+      "summary": {
+        "es": "Klaus Knopper demostró en 2000 que un sistema Linux completo podía correr desde un CD, detectar el hardware solo y no tocar el disco duro.",
+        "en": "In 2000, Klaus Knopper proved that a complete Linux system could run from a CD, detect hardware on its own, and leave the hard drive untouched."
+      },
+      "history": {
+        "es": "Knoppix nació como una demostración para una revista alemana y terminó convirtiéndose en el arquetipo del Live CD. Su detección automática de hardware y su escritorio listo para usar influyeron en muchas distribuciones posteriores, incluidos los primeros Live CD de Ubuntu.",
+        "en": "Knoppix began as a demo for a German magazine and ended up becoming the archetype of the Live CD. Its automatic hardware detection and ready-to-use desktop influenced many later distributions, including the first Ubuntu Live CDs."
+      },
+      "why": {
+        "es": "Cambió la forma de conocer Linux: se podía probar antes de instalar y llevar el sistema en el bolsillo.",
+        "en": "It changed the way people got to know Linux: you could try it before installing and carry the system in your pocket."
+      },
+      "parents": [
+        {
+          "id": "debian",
+          "type": "derive"
+        }
+      ],
+      "official": "https://www.knopper.net/knoppix/index-en.html",
+      "wikipedia": "https://en.wikipedia.org/wiki/Knoppix",
+      "tags": [
+        "live cd",
+        "knoppix",
+        "2000"
+      ]
+    },
+    {
+      "id": "proxmox",
+      "name": "Proxmox VE",
+      "born": 2008,
+      "family": "debian",
+      "kind": "platform",
+      "status": "active",
+      "major": true,
+      "logo": "/logos/proxmox.png",
+      "tagline": {
+        "es": "Virtualización de servidores con ADN Debian.",
+        "en": "Server virtualization with Debian DNA."
+      },
+      "summary": {
+        "es": "Proxmox VE combina máquinas virtuales KVM y contenedores LXC detrás de una interfaz web. Es una de las puertas de entrada más populares al homelab y a la infraestructura empresarial.",
+        "en": "Proxmox VE combines KVM virtual machines and LXC containers behind a web interface. It is one of the most popular gateways into the homelab and enterprise infrastructure."
+      },
+      "history": {
+        "es": "Su primera versión pública, la 0.9, apareció en abril de 2008 y la 1.0 llegó ese mismo año. Se apoya en Debian y añade su propio kernel, clustering, alta disponibilidad, backups y firewall. Hoy es habitual encontrarlo tanto en laboratorios caseros como en centros de datos.",
+        "en": "Its first public version, 0.9, appeared in April 2008, and 1.0 arrived that same year. It builds on Debian and adds its own kernel, clustering, high availability, backups, and firewall. Today it is common to find it in both home labs and data centers."
+      },
+      "why": {
+        "es": "Muestra que una derivada no tiene que ser un escritorio: también puede ser una plataforma de infraestructura completa.",
+        "en": "It shows that a derivative does not have to be a desktop: it can also be a complete infrastructure platform."
+      },
+      "parents": [
+        {
+          "id": "debian",
+          "type": "derive"
+        }
+      ],
+      "official": "https://www.proxmox.com/en/proxmox-virtual-environment/overview",
+      "wikipedia": "https://en.wikipedia.org/wiki/Proxmox_Virtual_Environment",
+      "tags": [
+        "virtualización",
+        "kvm",
+        "lxc",
+        "servidor",
+        "proxmox"
+      ]
+    },
+    {
+      "id": "ubuntu",
+      "name": "Ubuntu",
+      "born": 2004,
+      "family": "debian",
+      "kind": "distro",
+      "status": "active",
+      "major": true,
+      "logo": "/logos/ubuntu.png",
+      "tagline": {
+        "es": "Linux para seres humanos, y para medio mundo.",
+        "en": "Linux for human beings, and for half the world."
+      },
+      "summary": {
+        "es": "Mark Shuttleworth fundó Canonical y lanzó Ubuntu en octubre de 2004 con una promesa: un Linux amable, gratuito y predecible, con una versión nueva cada seis meses.",
+        "en": "Mark Shuttleworth founded Canonical and launched Ubuntu in October 2004 with a promise: a friendly, free, and predictable Linux, with a new version every six months."
+      },
+      "history": {
+        "es": "Partió de Debian, pero simplificó la instalación, cuidó el escritorio y creó un calendario de lanzamientos que las empresas podían planificar. Cada dos años publica una versión LTS con soporte extendido. También impulsó GNOME como escritorio por defecto y llevó Linux a servidores, nubes y dispositivos IoT.",
+        "en": "It started from Debian but simplified installation, took care of the desktop, and created a release schedule that companies could plan around. Every two years it publishes an LTS version with extended support. It also promoted GNOME as its default desktop and brought Linux to servers, clouds, and IoT devices."
+      },
+      "why": {
+        "es": "Es el puente entre el mundo Debian y el usuario común: sin Ubuntu, la mitad de las derivadas de este mapa no existirían.",
+        "en": "It is the bridge between the Debian world and the everyday user: without Ubuntu, half the derivatives on this map would not exist."
+      },
+      "parents": [
+        {
+          "id": "debian",
+          "type": "derive"
+        }
+      ],
+      "official": "https://ubuntu.com/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Ubuntu",
+      "tags": [
+        "ubuntu",
+        "canonical",
+        "lts",
+        "2004",
+        "deb"
+      ]
+    },
+    {
+      "id": "mint",
+      "name": "Linux Mint",
+      "label": "Mint",
+      "born": 2006,
+      "family": "debian",
+      "kind": "distro",
+      "status": "active",
+      "major": true,
+      "logo": "/logos/mint.png",
+      "tagline": {
+        "es": "El escritorio que muchos recomiendan para empezar.",
+        "en": "The desktop many people recommend for getting started."
+      },
+      "summary": {
+        "es": "Linux Mint toma la base de Ubuntu, añade Cinnamon y una experiencia más tradicional. Es uno de los favoritos de quien llega desde Windows y quiere que todo funcione al instalar.",
+        "en": "Linux Mint takes Ubuntu as its base and adds Cinnamon and a more traditional experience. It is a favorite of people coming from Windows who want everything to work as soon as it is installed."
+      },
+      "history": {
+        "es": "Clement Lefebvre lo creó en 2006. Además de las ediciones basadas en Ubuntu, mantiene LMDE (Linux Mint Debian Edition), que depende directamente de Debian. Su gestor de escritorio Cinnamon nació en el proyecto y hoy lo usan otras distribuciones.",
+        "en": "Clement Lefebvre created it in 2006. In addition to the Ubuntu-based editions, it maintains LMDE (Linux Mint Debian Edition), which depends directly on Debian. Its Cinnamon desktop environment was born in the project and is used today by other distributions."
+      },
+      "why": {
+        "es": "Demuestra que el valor no está solo en la base: una capa de usabilidad bien pensada puede definir una identidad propia.",
+        "en": "It shows that value is not only in the base: a well-thought-out layer of usability can define an identity of its own."
+      },
+      "parents": [
+        {
+          "id": "ubuntu",
+          "type": "derive"
+        }
+      ],
+      "official": "https://linuxmint.com/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Linux_Mint",
+      "tags": [
+        "mint",
+        "cinnamon",
+        "escritorio",
+        "ubuntu",
+        "2006"
+      ]
+    },
+    {
+      "id": "zorin",
+      "name": "Zorin OS",
+      "label": "Zorin",
+      "born": 2009,
+      "family": "debian",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/zorin.png",
+      "tagline": {
+        "es": "Un puente visual desde Windows y macOS.",
+        "en": "A visual bridge from Windows and macOS."
+      },
+      "summary": {
+        "es": "Zorin OS se construye sobre Ubuntu y cuida la apariencia para que quien migra desde Windows o macOS no se sienta perdido.",
+        "en": "Zorin OS is built on Ubuntu and pays close attention to appearance so that people migrating from Windows or macOS do not feel lost."
+      },
+      "history": {
+        "es": "Los hermanos Artyom y Kyrill Zorin lo lanzaron en 2009. Ofrece diseños de escritorio que imitan patrones conocidos, herramientas propias para cambiar el aspecto y una edición Pro de pago que financia el proyecto.",
+        "en": "Brothers Artyom and Kyrill Zorin launched it in 2009. It offers desktop layouts that imitate familiar patterns, its own tools for changing the look, and a paid Pro edition that funds the project."
+      },
+      "why": {
+        "es": "Es un buen ejemplo de derivada enfocada en la transición: no compite por técnica, sino por reducir la fricción del cambio.",
+        "en": "It is a good example of a derivative focused on transition: it does not compete on technical grounds but on reducing the friction of change."
+      },
+      "parents": [
+        {
+          "id": "ubuntu",
+          "type": "derive"
+        }
+      ],
+      "official": "https://zorin.com/os/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Zorin_OS",
+      "tags": [
+        "zorin",
+        "escritorio",
+        "migración",
+        "windows"
+      ]
+    },
+    {
+      "id": "elementary",
+      "name": "elementary OS",
+      "label": "elementary",
+      "born": 2011,
+      "family": "debian",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/elementary.png",
+      "tagline": {
+        "es": "Diseño cuidado, decisiones firmes.",
+        "en": "Careful design, firm decisions."
+      },
+      "summary": {
+        "es": "elementary OS nace de Ubuntu LTS y de una obsesión por la tipografía, el espacio y la coherencia visual. Su escritorio Pantheon y sus apps propias tienen una identidad muy reconocible.",
+        "en": "elementary OS is born from Ubuntu LTS and an obsession with typography, spacing, and visual consistency. Its Pantheon desktop and its own apps have a highly recognizable identity."
+      },
+      "history": {
+        "es": "El proyecto publicó su primera versión en 2011 y se ha mantenido fiel a una idea: un sistema operativo que se sienta terminado, no una colección de piezas. Se financia con un modelo de paga-lo-que-quieras.",
+        "en": "The project published its first version in 2011 and has remained faithful to one idea: an operating system that feels finished, not a collection of parts. It is funded through a pay-what-you-want model."
+      },
+      "why": {
+        "es": "Es la prueba de que una derivada puede tener una voz de diseño propia sin renunciar a la base técnica de otra.",
+        "en": "It is proof that a derivative can have a design voice of its own without giving up another's technical base."
+      },
+      "parents": [
+        {
+          "id": "ubuntu",
+          "type": "derive"
+        }
+      ],
+      "official": "https://elementary.io/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Elementary_OS",
+      "tags": [
+        "elementary",
+        "pantheon",
+        "diseño",
+        "ubuntu"
+      ]
+    },
+    {
+      "id": "kde-neon",
+      "name": "KDE neon",
+      "label": "KDE neon",
+      "born": 2016,
+      "family": "debian",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/kde-neon.png",
+      "tagline": {
+        "es": "El último KDE Plasma sobre una base estable.",
+        "en": "The latest KDE Plasma on a stable base."
+      },
+      "summary": {
+        "es": "KDE neon es una mezcla poco común: la estabilidad de Ubuntu LTS con los lanzamientos más recientes de KDE Plasma, Qt y las aplicaciones de la comunidad KDE.",
+        "en": "KDE neon is an unusual mix: the stability of Ubuntu LTS with the most recent releases of KDE Plasma, Qt, and KDE community applications."
+      },
+      "history": {
+        "es": "Jonathan Riddell, fundador de Kubuntu, lo anunció en junio de 2016. No es un fork completo de Ubuntu: usa sus repositorios como cimiento y encima publica paquetes frescos de KDE. Por eso lo eligen quienes quieren lo último del escritorio Plasma sin reinstalar todo el sistema.",
+        "en": "Jonathan Riddell, founder of Kubuntu, announced it in June 2016. It is not a complete fork of Ubuntu: it uses its repositories as a foundation and publishes fresh KDE packages on top. That is why it is chosen by people who want the latest Plasma desktop without reinstalling the whole system."
+      },
+      "why": {
+        "es": "Muestra otra forma de derivar: no cambiar la base, sino actualizar una capa entera encima.",
+        "en": "It shows another way of deriving: not changing the base but updating an entire layer on top."
+      },
+      "parents": [
+        {
+          "id": "ubuntu",
+          "type": "derive"
+        }
+      ],
+      "official": "https://neon.kde.org/",
+      "wikipedia": "https://en.wikipedia.org/wiki/KDE_neon",
+      "tags": [
+        "kde",
+        "plasma",
+        "ubuntu",
+        "2016"
+      ]
+    },
+    {
+      "id": "pop-os",
+      "name": "Pop!_OS",
+      "born": 2017,
+      "family": "debian",
+      "kind": "distro",
+      "status": "active",
+      "major": true,
+      "logo": "/logos/pop-os.png",
+      "tagline": {
+        "es": "Hardware, escritorio propio y cero fricción.",
+        "en": "Hardware, its own desktop, and zero friction."
+      },
+      "summary": {
+        "es": "System76 creó Pop!_OS para sus propias computadoras, pero cualquiera puede instalarlo. Corre sobre Ubuntu y ahora desarrolla COSMIC, su escritorio escrito en Rust.",
+        "en": "System76 created Pop!_OS for its own computers, but anyone can install it. It runs on Ubuntu and now develops COSMIC, its desktop written in Rust."
+      },
+      "history": {
+        "es": "Llegó en 2017 con soporte cuidadoso para NVIDIA y atajos pensados para desarrolladores. Con los años dejó de depender de GNOME y comenzó a construir COSMIC, un escritorio Wayland propio. Es una de las derivadas que más empuja la relación entre fabricante, sistema y usuario.",
+        "en": "It arrived in 2017 with careful NVIDIA support and shortcuts designed for developers. Over the years it stopped depending on GNOME and began building COSMIC, its own Wayland desktop. It is one of the derivatives that pushes hardest on the relationship between manufacturer, system, and user."
+      },
+      "why": {
+        "es": "Representa la siguiente generación: una derivada que quiere controlar toda la experiencia, incluido el escritorio.",
+        "en": "It represents the next generation: a derivative that wants to control the entire experience, including the desktop."
+      },
+      "parents": [
+        {
+          "id": "ubuntu",
+          "type": "derive"
+        }
+      ],
+      "official": "https://pop.system76.com/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Pop!_OS",
+      "tags": [
+        "system76",
+        "cosmic",
+        "rust",
+        "ubuntu",
+        "2017"
+      ]
+    },
+    {
+      "id": "kali",
+      "name": "Kali Linux",
+      "label": "Kali",
+      "born": 2013,
+      "family": "debian",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/kali.png",
+      "tagline": {
+        "es": "Seguridad ofensiva con base Debian.",
+        "en": "Offensive security on a Debian base."
+      },
+      "summary": {
+        "es": "Kali Linux es la navaja suiza de la seguridad informática: cientos de herramientas de análisis, pentesting y respuesta ante incidentes en una sola imagen.",
+        "en": "Kali Linux is the Swiss Army knife of computer security: hundreds of analysis, pentesting, and incident response tools in a single image."
+      },
+      "history": {
+        "es": "Offensive Security lo creó en 2013 como sucesor de BackTrack. Usa la rama testing de Debian y cuida detalles como el soporte para cifrado completo de disco, arranque seguro y dispositivos ARM. Es habitual verlo en laboratorios, auditorías y cursos.",
+        "en": "Offensive Security created it in 2013 as the successor to BackTrack. It uses Debian's testing branch and pays attention to details such as full disk encryption support, secure boot, and ARM devices. It is commonly seen in labs, audits, and courses."
+      },
+      "why": {
+        "es": "Una misma base puede servir para un escritorio, un servidor o un arsenal de auditoría: la especialización crea comunidades enteras.",
+        "en": "One and the same base can serve as a desktop, a server, or an audit arsenal: specialization creates entire communities."
+      },
+      "parents": [
+        {
+          "id": "debian",
+          "type": "derive"
+        }
+      ],
+      "official": "https://www.kali.org/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Kali_Linux",
+      "tags": [
+        "seguridad",
+        "pentesting",
+        "debian",
+        "kali"
+      ]
+    },
+    {
+      "id": "devuan",
+      "name": "Devuan",
+      "born": 2014,
+      "family": "debian",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/devuan.png",
+      "tagline": {
+        "es": "Debian sin systemd, por decisión y por diseño.",
+        "en": "Debian without systemd, by choice and by design."
+      },
+      "summary": {
+        "es": "Devuan nació como una bifurcación de Debian para quienes quisieron conservar la libertad de elegir init. Ofrece sysvinit, runit y OpenRC en lugar de systemd.",
+        "en": "Devuan was born as a fork of Debian for those who wanted to preserve the freedom to choose an init system. It offers sysvinit, runit, and OpenRC instead of systemd."
+      },
+      "history": {
+        "es": "El proyecto se anunció en 2014, después de que Debian adoptara systemd por defecto, y publicó su primera versión estable en 2017. Su objetivo no es sólo quitar systemd, sino evitar que una sola pieza sea obligatoria. Es un ejemplo claro de comunidad organizada para preservar una alternativa.",
+        "en": "The project was announced in 2014, after Debian adopted systemd by default, and published its first stable release in 2017. Its goal is not only to remove systemd but to prevent a single component from being mandatory. It is a clear example of a community organizing to preserve an alternative."
+      },
+      "why": {
+        "es": "Recuerda que las derivadas también nacen por desacuerdos técnicos y de gobernanza, no sólo por comodidad.",
+        "en": "It reminds us that derivatives are also born from technical and governance disagreements, not only from convenience."
+      },
+      "parents": [
+        {
+          "id": "debian",
+          "type": "fork"
+        }
+      ],
+      "official": "https://www.devuan.org/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Devuan",
+      "tags": [
+        "systemd",
+        "init",
+        "fork",
+        "debian"
+      ]
+    },
+    {
+      "id": "antix",
+      "name": "antiX",
+      "label": "antiX",
+      "born": 2006,
+      "family": "debian",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/antix.png",
+      "tagline": {
+        "es": "Resucitar computadores viejos, sin systemd.",
+        "en": "Bringing old computers back to life, without systemd."
+      },
+      "summary": {
+        "es": "antiX está pensada para equipos modestos: pocos recursos, arranque rápido y una base Debian estable con gestores de ventanas ligeros.",
+        "en": "antiX is designed for modest machines: few resources, fast boot, and a stable Debian base with lightweight window managers."
+      },
+      "history": {
+        "es": "Nació en 2006 a partir de MEPIS, a su vez basado en Debian. No usa systemd y da a elegir init; por defecto trabaja con runit. Su enfoque en hardware antiguo la convirtió en la semilla de MX Linux.",
+        "en": "It was born in 2006 from MEPIS, itself based on Debian. It does not use systemd and lets you choose an init system; by default it works with runit. Its focus on old hardware made it the seed of MX Linux."
+      },
+      "why": {
+        "es": "Demuestra que una derivada puede definir su identidad por aquello que decide no incluir.",
+        "en": "It shows that a derivative can define its identity by what it chooses not to include."
+      },
+      "parents": [
+        {
+          "id": "debian",
+          "type": "derive"
+        }
+      ],
+      "official": "https://antixlinux.com/",
+      "wikipedia": "https://en.wikipedia.org/wiki/AntiX",
+      "tags": [
+        "ligero",
+        "antiguo",
+        "runit",
+        "debian"
+      ]
+    },
+    {
+      "id": "mxlinux",
+      "name": "MX Linux",
+      "label": "MX Linux",
+      "born": 2014,
+      "family": "debian",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/mxlinux.png",
+      "tagline": {
+        "es": "Estabilidad Debian con el pulido de la comunidad.",
+        "en": "Debian stability with community polish."
+      },
+      "summary": {
+        "es": "MX Linux combina el núcleo de antiX con paquetes propios sobre Debian Stable. Es conocido por su rendimiento, sus herramientas propias y una comunidad muy activa.",
+        "en": "MX Linux combines antiX's core with its own packages on top of Debian Stable. It is known for its performance, its own tools, and a very active community."
+      },
+      "history": {
+        "es": "Comenzó en 2014 como una colaboración entre desarrolladores de antiX y de la antigua comunidad MEPIS. Usa Xfce por defecto y añade herramientas como MX Tools para tareas de administración. Durante años ha encabezado las listas de popularidad de DistroWatch.",
+        "en": "It began in 2014 as a collaboration between antiX developers and the former MEPIS community. It uses Xfce by default and adds tools such as MX Tools for administrative tasks. For years it has topped DistroWatch's popularity lists."
+      },
+      "why": {
+        "es": "Es el resultado de dos linajes que se encuentran: una base ligera y una capa de herramientas pensada para el usuario final.",
+        "en": "It is the result of two lineages meeting: a lightweight base and a layer of tools designed for the end user."
+      },
+      "parents": [
+        {
+          "id": "antix",
+          "type": "derive"
+        },
+        {
+          "id": "debian",
+          "type": "derive"
+        }
+      ],
+      "official": "https://mxlinux.org/",
+      "wikipedia": "https://en.wikipedia.org/wiki/MX_Linux",
+      "tags": [
+        "mx",
+        "xfce",
+        "debian",
+        "antix",
+        "popular"
+      ]
+    },
+    {
+      "id": "tails",
+      "name": "Tails",
+      "born": 2009,
+      "family": "debian",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/tails.png",
+      "tagline": {
+        "es": "Se apaga y no deja rastro.",
+        "en": "It shuts down and leaves no trace."
+      },
+      "summary": {
+        "es": "Tails es un sistema Live centrado en privacidad: arranca desde un USB, manda el tráfico por Tor y no escribe en el disco de la máquina.",
+        "en": "Tails is a Live system focused on privacy: it boots from a USB drive, routes traffic through Tor, and does not write to the machine's disk."
+      },
+      "history": {
+        "es": "Su primera versión se publicó en junio de 2009 con el nombre de Amnesia, y se formó al fusionarse con el proyecto Incognito. Está basado en Debian y desde 2024 forma parte del Proyecto Tor. Lo usan periodistas, activistas y cualquier persona que necesite no dejar huella.",
+        "en": "Its first version was published in June 2009 under the name Amnesia, and it was formed by merging with the Incognito project. It is based on Debian and since 2024 has been part of the Tor Project. It is used by journalists, activists, and anyone who needs to leave no trace."
+      },
+      "why": {
+        "es": "Muestra que una derivada puede ser ante todo una herramienta política y de seguridad, no una alternativa de escritorio.",
+        "en": "It shows that a derivative can be above all a political and security tool, not a desktop alternative."
+      },
+      "parents": [
+        {
+          "id": "debian",
+          "type": "derive"
+        }
+      ],
+      "official": "https://tails.net/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Tails_(operating_system)",
+      "tags": [
+        "privacidad",
+        "tor",
+        "live",
+        "debian"
+      ]
+    },
+    {
+      "id": "raspios",
+      "name": "Raspberry Pi OS",
+      "label": "Raspberry Pi OS",
+      "born": 2012,
+      "family": "debian",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/raspios.png",
+      "tagline": {
+        "es": "El sistema que convirtió a la Raspberry Pi en computador.",
+        "en": "The system that turned the Raspberry Pi into a computer."
+      },
+      "summary": {
+        "es": "Raspberry Pi OS (antes Raspbian) es una derivada de Debian optimizada para el hardware de la fundación. Es la puerta de entrada a Linux para miles de estudiantes y makers.",
+        "en": "Raspberry Pi OS (formerly Raspbian) is a Debian derivative optimized for the foundation's hardware. It is the gateway to Linux for thousands of students and makers."
+      },
+      "history": {
+        "es": "Su primera versión apareció en 2012 junto con la Raspberry Pi. El proyecto Raspbian nació como una comunidad independiente y la fundación terminó adoptándolo; en 2020 pasó a llamarse Raspberry Pi OS. Incluye escritorio, herramientas educativas y soporte para GPIO.",
+        "en": "Its first version appeared in 2012 alongside the Raspberry Pi. The Raspbian project began as an independent community and the foundation eventually adopted it; in 2020 it was renamed Raspberry Pi OS. It includes a desktop, educational tools, and GPIO support."
+      },
+      "why": {
+        "es": "Es la derivada que más gente ha visto primero: una placa de 35 dólares y un Debian detrás.",
+        "en": "It is the derivative most people have seen first: a 35-dollar board with Debian behind it."
+      },
+      "parents": [
+        {
+          "id": "debian",
+          "type": "derive"
+        }
+      ],
+      "official": "https://www.raspberrypi.com/software/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Raspberry_Pi_OS",
+      "tags": [
+        "raspberry pi",
+        "educación",
+        "debian",
+        "arm"
+      ]
+    },
+    {
+      "id": "deepin",
+      "name": "deepin",
+      "born": 2004,
+      "family": "debian",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/deepin.png",
+      "tagline": {
+        "es": "El escritorio más pulido que viene de China.",
+        "en": "The most polished desktop coming out of China."
+      },
+      "summary": {
+        "es": "deepin nace de la comunidad china y se apoya en Debian. Su escritorio DDE es uno de los más cuidados y reconocibles dentro del ecosistema Linux.",
+        "en": "deepin comes from the Chinese community and builds on Debian. Its DDE desktop is one of the most carefully crafted and recognizable in the Linux ecosystem."
+      },
+      "history": {
+        "es": "Comenzó en 2004 como Hiweed Linux y adoptó el nombre deepin años después. Mantiene su propio entorno de escritorio, aplicaciones y tienda de software, con un diseño que recuerda a los sistemas comerciales. Es una de las derivadas Debian más usadas fuera de Europa y América.",
+        "en": "It began in 2004 as Hiweed Linux and adopted the name deepin years later. It maintains its own desktop environment, applications, and software store, with a design reminiscent of commercial systems. It is one of the most widely used Debian derivatives outside Europe and the Americas."
+      },
+      "why": {
+        "es": "Amplía el mapa: el software libre también tiene centros de gravedad fuera del Atlántico norte.",
+        "en": "It broadens the map: free software also has centers of gravity outside the North Atlantic."
+      },
+      "parents": [
+        {
+          "id": "debian",
+          "type": "derive"
+        }
+      ],
+      "official": "https://www.deepin.org/en/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Deepin",
+      "tags": [
+        "china",
+        "dde",
+        "debian",
+        "escritorio"
+      ]
+    },
+    {
+      "id": "steamos",
+      "name": "SteamOS clásico",
+      "label": "SteamOS",
+      "born": 2013,
+      "family": "debian",
+      "kind": "distro",
+      "status": "archived",
+      "major": false,
+      "logo": "/logos/steamos.png",
+      "tagline": {
+        "es": "El primer intento de Valve por entrar a la sala.",
+        "en": "Valve's first attempt to get into the living room."
+      },
+      "summary": {
+        "es": "SteamOS 1.0 y 2.0 partieron de Debian para llevar Steam a un televisor. Aunque no despegó, abrió el camino para lo que vendría en 2022.",
+        "en": "SteamOS 1.0 and 2.0 started from Debian to bring Steam to a television. Although it did not take off, it paved the way for what was to come in 2022."
+      },
+      "history": {
+        "es": "Valve lo anunció en 2013 y lo lanzó en diciembre de ese año sobre Debian GNU/Linux. La idea era un PC de sala que funcionara como consola, con Steam Big Picture y streaming desde otro equipo. Las consolas de terceros que lo usaron no tuvieron éxito y Valve lo dejó descansar. La versión 3, ya sobre Arch, llegó en 2022.",
+        "en": "Valve announced it in 2013 and released it in December of that year on Debian GNU/Linux. The idea was a living-room PC that worked like a console, with Steam Big Picture and streaming from another computer. The third-party consoles that used it were not successful, and Valve let it rest. Version 3, this time on Arch, arrived in 2022."
+      },
+      "why": {
+        "es": "Importa por su fracaso: sin ese primer experimento no se entiende el regreso triunfal de SteamOS 3 en 2022.",
+        "en": "It matters because of its failure: without that first experiment, the triumphant return of SteamOS 3 in 2022 cannot be understood."
+      },
+      "parents": [
+        {
+          "id": "debian",
+          "type": "derive"
+        }
+      ],
+      "official": "https://store.steampowered.com/steamos",
+      "wikipedia": "https://en.wikipedia.org/wiki/SteamOS",
+      "tags": [
+        "valve",
+        "steam",
+        "debian",
+        "consola",
+        "archivada"
+      ]
+    },
+    {
+      "id": "redhat-linux",
+      "name": "Red Hat Linux",
+      "label": "Red Hat Linux",
+      "born": 1995,
+      "family": "redhat",
+      "kind": "distro",
+      "status": "archived",
+      "major": true,
+      "logo": "/logos/redhat-linux.png",
+      "tagline": {
+        "es": "De caja en tienda a gigante empresarial.",
+        "en": "From a box in a store to an enterprise giant."
+      },
+      "summary": {
+        "es": "Red Hat Linux fue la distribución comercial que puso Linux en la empresa. En 2003 se dividió en dos: Fedora para la comunidad y RHEL para el negocio.",
+        "en": "Red Hat Linux was the commercial distribution that put Linux in the enterprise. In 2003 it split in two: Fedora for the community and RHEL for the business."
+      },
+      "history": {
+        "es": "Salió al mercado en 1995 con manuales, cajas y soporte, algo poco frecuente en un ecosistema de parches y disquetes. Popularizó el formato RPM y herramientas gráficas de administración. En 2003 la marca Red Hat Linux se retiró y su código continuó en Fedora y RHEL.",
+        "en": "It reached the market in 1995 with manuals, boxes, and support, something rare in an ecosystem of patches and floppy disks. It popularized the RPM format and graphical administration tools. In 2003 the Red Hat Linux brand was retired and its code continued in Fedora and RHEL."
+      },
+      "why": {
+        "es": "Es el inicio de la familia más influyente en servidores y la que definió el modelo de negocio del código abierto empresarial.",
+        "en": "It is the beginning of the most influential family on servers and the one that defined the business model of enterprise open source."
+      },
+      "parents": [
+        {
+          "id": "linux",
+          "type": "kernel"
+        }
+      ],
+      "official": "https://www.redhat.com/en",
+      "wikipedia": "https://en.wikipedia.org/wiki/Red_Hat_Linux",
+      "tags": [
+        "red hat",
+        "rpm",
+        "comercial",
+        "1995"
+      ]
+    },
+    {
+      "id": "rhel",
+      "name": "Red Hat Enterprise Linux",
+      "label": "RHEL",
+      "born": 2000,
+      "family": "redhat",
+      "kind": "distro",
+      "status": "active",
+      "major": true,
+      "logo": "/logos/rhel.png",
+      "tagline": {
+        "es": "El estándar empresarial, con suscripción y soporte.",
+        "en": "The enterprise standard, with subscription and support."
+      },
+      "summary": {
+        "es": "Red Hat Enterprise Linux es la apuesta comercial de Red Hat: ciclos largos, soporte certificado y una base estable para servidores y nubes.",
+        "en": "Red Hat Enterprise Linux is Red Hat's commercial bet: long cycles, certified support, and a stable base for servers and clouds."
+      },
+      "history": {
+        "es": "Su primer producto llegó al mercado en 2000 y tomó la forma de Red Hat Linux Advanced Server 2.1 en 2002. Desde entonces marca el ritmo de la familia: Fedora innova, CentOS Stream sirve de puente y RHEL estabiliza. Muchas empresas y gobiernos construyen sobre su certificación y su soporte.",
+        "en": "Its first product reached the market in 2000 and took the form of Red Hat Linux Advanced Server 2.1 in 2002. Since then it has set the pace for the family: Fedora innovates, CentOS Stream serves as a bridge, and RHEL stabilizes. Many companies and governments build on its certification and support."
+      },
+      "why": {
+        "es": "Sin RHEL no se entiende el ecosistema de reconstrucciones (CentOS, Oracle Linux, Rocky, Alma) ni la tensión entre código abierto y negocio.",
+        "en": "Without RHEL, the ecosystem of rebuilds (CentOS, Oracle Linux, Rocky, Alma) and the tension between open source and business cannot be understood."
+      },
+      "parents": [
+        {
+          "id": "redhat-linux",
+          "type": "derive"
+        }
+      ],
+      "official": "https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux",
+      "wikipedia": "https://en.wikipedia.org/wiki/Red_Hat_Enterprise_Linux",
+      "tags": [
+        "rhel",
+        "red hat",
+        "empresa",
+        "servidor"
+      ]
+    },
+    {
+      "id": "fedora",
+      "name": "Fedora Linux",
+      "label": "Fedora",
+      "born": 2003,
+      "family": "redhat",
+      "kind": "distro",
+      "status": "active",
+      "major": true,
+      "logo": "/logos/fedora.png",
+      "tagline": {
+        "es": "El laboratorio donde se prueba el futuro de RHEL.",
+        "en": "The laboratory where the future of RHEL is tested."
+      },
+      "summary": {
+        "es": "Fedora es la distribución comunitaria de Red Hat: tecnología nueva, ciclo rápido y una influencia enorme en el escritorio y el servidor.",
+        "en": "Fedora is Red Hat's community distribution: new technology, a fast cycle, and enormous influence on the desktop and the server."
+      },
+      "history": {
+        "es": "Nació en 2003 como continuación de Red Hat Linux y como espacio para probar componentes antes de llevarlos a RHEL. Fue pionera en adoptar systemd, Wayland y PipeWire mucho antes que otras. Desde 2019 también alimenta a CentOS Stream, que a su vez es la antesala de RHEL.",
+        "en": "It was born in 2003 as a continuation of Red Hat Linux and as a space to test components before taking them to RHEL. It was a pioneer in adopting systemd, Wayland, and PipeWire long before others. Since 2019 it has also fed CentOS Stream, which in turn is the antechamber to RHEL."
+      },
+      "why": {
+        "es": "Es el motor de innovación de toda la familia Red Hat y un ejemplo de cómo comunidad y empresa pueden alimentarse.",
+        "en": "It is the innovation engine of the entire Red Hat family and an example of how community and company can feed each other."
+      },
+      "parents": [
+        {
+          "id": "redhat-linux",
+          "type": "continuation"
+        }
+      ],
+      "official": "https://fedoraproject.org/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Fedora_Linux",
+      "tags": [
+        "fedora",
+        "red hat",
+        "innovación",
+        "systemd"
+      ]
+    },
+    {
+      "id": "centos",
+      "name": "CentOS",
+      "born": 2004,
+      "family": "redhat",
+      "kind": "distro",
+      "status": "archived",
+      "major": true,
+      "logo": "/logos/centos.png",
+      "tagline": {
+        "es": "El clon gratuito que sostuvo media internet.",
+        "en": "The free clone that held up half the internet."
+      },
+      "summary": {
+        "es": "CentOS reconstruía RHEL desde su código fuente para ofrecerlo gratis. Durante años fue sinónimo de servidor Linux fiable sin licencia.",
+        "en": "CentOS rebuilt RHEL from its source code to offer it for free. For years it was synonymous with a reliable Linux server without a license."
+      },
+      "history": {
+        "es": "Publicó su primera versión en mayo de 2004 y se convirtió en la opción preferida de quien quería compatibilidad con RHEL sin pagar soporte. En 2014 se unió a Red Hat y en 2021 la versión clásica dejó de recibir actualizaciones, reemplazada por CentOS Stream. Su desaparición provocó la creación de Rocky Linux y AlmaLinux.",
+        "en": "It published its first version in May 2004 and became the preferred option for those who wanted RHEL compatibility without paying for support. In 2014 it joined Red Hat, and in 2021 the classic version stopped receiving updates, replaced by CentOS Stream. Its disappearance led to the creation of Rocky Linux and AlmaLinux."
+      },
+      "why": {
+        "es": "Su historia ilustra el poder y la fragilidad de depender del clon de un producto comercial.",
+        "en": "Its history illustrates the power and fragility of depending on a clone of a commercial product."
+      },
+      "parents": [
+        {
+          "id": "rhel",
+          "type": "rebuild"
+        }
+      ],
+      "official": "https://www.centos.org/",
+      "wikipedia": "https://en.wikipedia.org/wiki/CentOS",
+      "tags": [
+        "centos",
+        "rhel",
+        "clon",
+        "servidor"
+      ]
+    },
+    {
+      "id": "oracle-linux",
+      "name": "Oracle Linux",
+      "label": "Oracle Linux",
+      "born": 2006,
+      "family": "redhat",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/oracle-linux.png",
+      "tagline": {
+        "es": "RHEL-compatible con el sello de Oracle.",
+        "en": "RHEL-compatible, with Oracle's stamp."
+      },
+      "summary": {
+        "es": "Oracle Linux es una reconstrucción de RHEL mantenida por Oracle, con su propio kernel y soporte para bases de datos y nube.",
+        "en": "Oracle Linux is a rebuild of RHEL maintained by Oracle, with its own kernel and support for databases and the cloud."
+      },
+      "history": {
+        "es": "Llegó en 2006 como Oracle Enterprise Linux, poco después de que Oracle empezara a ofrecer soporte para Red Hat. Se distingue por su Unbreakable Enterprise Kernel (UEK), optimizado para cargas de Oracle. Se distribuye gratis y se monetiza con soporte.",
+        "en": "It arrived in 2006 as Oracle Enterprise Linux, shortly after Oracle began offering support for Red Hat. It stands out for its Unbreakable Enterprise Kernel (UEK), optimized for Oracle workloads. It is distributed free of charge and monetized through support."
+      },
+      "why": {
+        "es": "Muestra cómo una empresa puede usar una derivada para competir en el mismo terreno que el original.",
+        "en": "It shows how a company can use a derivative to compete on the same ground as the original."
+      },
+      "parents": [
+        {
+          "id": "rhel",
+          "type": "rebuild"
+        }
+      ],
+      "official": "https://www.oracle.com/linux/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Oracle_Linux",
+      "tags": [
+        "oracle",
+        "rhel",
+        "servidor",
+        "uek"
+      ]
+    },
+    {
+      "id": "centos-stream",
+      "name": "CentOS Stream",
+      "label": "CentOS Stream",
+      "born": 2019,
+      "family": "redhat",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/centos-stream.png",
+      "tagline": {
+        "es": "La rama continua que alimenta a RHEL.",
+        "en": "The continuous branch that feeds RHEL."
+      },
+      "summary": {
+        "es": "CentOS Stream ya no es un clon: es el punto medio entre Fedora y RHEL, donde los cambios se publican antes de llegar a la versión empresarial.",
+        "en": "CentOS Stream is no longer a clone: it is the midpoint between Fedora and RHEL, where changes are published before reaching the enterprise version."
+      },
+      "history": {
+        "es": "Arrancó en 2019 como una opción para seguir el desarrollo de RHEL en tiempo real. Tras el final de CentOS Linux en 2021, pasó a ocupar su lugar y hoy es la base sobre la que Red Hat construye RHEL. Esa decisión enfadó a parte de la comunidad y aceleró el nacimiento de nuevas alternativas.",
+        "en": "It started in 2019 as an option for following RHEL's development in real time. After the end of CentOS Linux in 2021, it took its place and today is the base on which Red Hat builds RHEL. That decision angered part of the community and accelerated the birth of new alternatives."
+      },
+      "why": {
+        "es": "Reordena el linaje: el clon se convirtió en padre del original. Un buen recordatorio de que las flechas del árbol no siempre apuntan en la misma dirección.",
+        "en": "It rearranges the lineage: the clone became the parent of the original. A good reminder that the arrows in the tree do not always point in the same direction."
+      },
+      "parents": [
+        {
+          "id": "centos",
+          "type": "continuation"
+        }
+      ],
+      "official": "https://www.centos.org/centos-stream/",
+      "wikipedia": "https://en.wikipedia.org/wiki/CentOS_Stream",
+      "tags": [
+        "centos",
+        "stream",
+        "rhel",
+        "fedora"
+      ]
+    },
+    {
+      "id": "rocky",
+      "name": "Rocky Linux",
+      "label": "Rocky",
+      "born": 2021,
+      "family": "redhat",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/rocky.png",
+      "tagline": {
+        "es": "El regreso de CentOS, con otro nombre.",
+        "en": "The return of CentOS, under another name."
+      },
+      "summary": {
+        "es": "Rocky Linux es una reconstrucción binaria de RHEL liderada por Gregory Kurtzer, fundador de CentOS, para llenar el vacío que dejó el CentOS clásico.",
+        "en": "Rocky Linux is a binary rebuild of RHEL led by Gregory Kurtzer, the founder of CentOS, to fill the void left by classic CentOS."
+      },
+      "history": {
+        "es": "Kurtzer anunció el proyecto en diciembre de 2020 y la primera versión estable llegó en junio de 2021. Se organiza como una fundación sin ánimo de lucro y promete compatibilidad total con RHEL. Su nacimiento fue una respuesta directa al giro de Red Hat hacia CentOS Stream.",
+        "en": "Kurtzer announced the project in December 2020, and the first stable version arrived in June 2021. It is organized as a nonprofit foundation and promises full compatibility with RHEL. Its birth was a direct response to Red Hat's turn toward CentOS Stream."
+      },
+      "why": {
+        "es": "Es el ejemplo más claro de una comunidad que, ante un cambio de rumbo, decide reconstruir su propia infraestructura.",
+        "en": "It is the clearest example of a community that, faced with a change of course, decides to rebuild its own infrastructure."
+      },
+      "parents": [
+        {
+          "id": "rhel",
+          "type": "rebuild"
+        }
+      ],
+      "official": "https://rockylinux.org/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Rocky_Linux",
+      "tags": [
+        "rocky",
+        "rhel",
+        "clon",
+        "comunidad"
+      ]
+    },
+    {
+      "id": "alma",
+      "name": "AlmaLinux",
+      "born": 2021,
+      "family": "redhat",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/alma.png",
+      "tagline": {
+        "es": "Un RHEL comunitario nacido en la nube.",
+        "en": "A community RHEL born in the cloud."
+      },
+      "summary": {
+        "es": "AlmaLinux es otra reconstrucción de RHEL, impulsada por CloudLinux y hoy mantenida por una fundación propia. Compatible, gratuita y centrada en la estabilidad.",
+        "en": "AlmaLinux is another rebuild of RHEL, driven by CloudLinux and now maintained by its own foundation. Compatible, free, and focused on stability."
+      },
+      "history": {
+        "es": "Su primera versión estable salió en marzo de 2021, semanas antes que Rocky. Nació como respuesta a la decisión de Red Hat sobre CentOS y desde entonces se ha ganado un lugar en servidores y proveedores de nube.",
+        "en": "Its first stable version came out in March 2021, weeks before Rocky. It was born as a response to Red Hat's decision about CentOS and has since earned a place among servers and cloud providers."
+      },
+      "why": {
+        "es": "Junto a Rocky, demuestra que el vacío que deja una decisión corporativa puede llenarlo una comunidad entera en cuestión de meses.",
+        "en": "Together with Rocky, it shows that the void left by a corporate decision can be filled by an entire community in a matter of months."
+      },
+      "parents": [
+        {
+          "id": "rhel",
+          "type": "rebuild"
+        }
+      ],
+      "official": "https://almalinux.org/",
+      "wikipedia": "https://en.wikipedia.org/wiki/AlmaLinux",
+      "tags": [
+        "alma",
+        "rhel",
+        "clon",
+        "cloudlinux"
+      ]
+    },
+    {
+      "id": "nobara",
+      "name": "Nobara Linux",
+      "label": "Nobara",
+      "born": 2019,
+      "family": "redhat",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/nobara.png",
+      "tagline": {
+        "es": "Fedora afinado para jugar.",
+        "en": "Fedora tuned for gaming."
+      },
+      "summary": {
+        "es": "Nobara es una derivada de Fedora creada por Thomas Crider, el desarrollador detrás de Proton-GE, con parches, códecs y apps listas para gaming.",
+        "en": "Nobara is a Fedora derivative created by Thomas Crider, the developer behind Proton-GE, with patches, codecs, and apps ready for gaming."
+      },
+      "history": {
+        "es": "Comenzó en 2019 como una versión de Fedora con mejoras para juegos: códecs multimedia, controladores, herramientas de terceros y ajustes de escritorio. Su autor es conocido en la comunidad por Proton-GE, una versión parcheada de Proton para Steam. Nobara traduce ese trabajo en una distro de escritorio.",
+        "en": "It began in 2019 as a version of Fedora with gaming improvements: multimedia codecs, drivers, third-party tools, and desktop tweaks. Its author is known in the community for Proton-GE, a patched version of Proton for Steam. Nobara translates that work into a desktop distro."
+      },
+      "why": {
+        "es": "Conecta la escena de gaming con la familia Fedora y muestra cómo un interés concreto puede dar identidad a una derivada.",
+        "en": "It connects the gaming scene with the Fedora family and shows how a specific interest can give a derivative its identity."
+      },
+      "parents": [
+        {
+          "id": "fedora",
+          "type": "derive"
+        }
+      ],
+      "official": "https://nobaraproject.org/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Nobara_(operating_system)",
+      "tags": [
+        "gaming",
+        "fedora",
+        "proton",
+        "nobara"
+      ]
+    },
+    {
+      "id": "bazzite",
+      "name": "Bazzite",
+      "born": 2023,
+      "family": "redhat",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/bazzite.png",
+      "tagline": {
+        "es": "SteamOS para cualquier PC, con Fedora inmutable.",
+        "en": "SteamOS for any PC, with immutable Fedora."
+      },
+      "summary": {
+        "es": "Bazzite es una imagen inmutable de Fedora Atomic Desktop, hecha por Universal Blue, que llega lista para jugar y se actualiza como una app.",
+        "en": "Bazzite is an immutable Fedora Atomic Desktop image made by Universal Blue, which arrives ready to play and updates like an app."
+      },
+      "history": {
+        "es": "Nació en 2022 como un proyecto personal de Kyle Gospodnetich y publicó su primera versión estable en agosto de 2023. Se construye con las tecnologías de Fedora Atomic y añade controladores, códecs, Steam y herramientas de juego. Funciona igual de bien en un PC de escritorio que en una Steam Deck.",
+        "en": "It was born in 2022 as a personal project of Kyle Gospodnetich and published its first stable version in August 2023. It is built with Fedora Atomic technologies and adds drivers, codecs, Steam, and gaming tools. It works just as well on a desktop PC as on a Steam Deck."
+      },
+      "why": {
+        "es": "Representa la nueva ola de distribuciones inmutables y basadas en imágenes, donde el sistema se entrega terminado y se actualiza por capas.",
+        "en": "It represents the new wave of immutable, image-based distributions, where the system is delivered finished and updated in layers."
+      },
+      "parents": [
+        {
+          "id": "fedora",
+          "type": "derive"
+        }
+      ],
+      "official": "https://bazzite.gg/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Bazzite_(operating_system)",
+      "tags": [
+        "bazzite",
+        "fedora",
+        "inmutable",
+        "gaming",
+        "steam deck"
+      ]
+    },
+    {
+      "id": "qubes",
+      "name": "Qubes OS",
+      "label": "Qubes",
+      "born": 2012,
+      "family": "redhat",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/qubes.png",
+      "tagline": {
+        "es": "Cada aplicación, una jaula distinta.",
+        "en": "Every application, a different cage."
+      },
+      "summary": {
+        "es": "Qubes OS usa virtualización para aislar cada tarea en su propia máquina virtual. Es uno de los sistemas de escritorio más seguros que existen.",
+        "en": "Qubes OS uses virtualization to isolate each task in its own virtual machine. It is one of the most secure desktop systems in existence."
+      },
+      "history": {
+        "es": "Su primera versión salió en septiembre de 2012, impulsada por Joanna Rutkowska. Se apoya en Xen y usa plantillas de Fedora para los dominios de trabajo; también hay plantillas de Debian y Whonix. Su lema es seguridad por compartimentación: si una app se compromete, el resto del sistema sigue a salvo.",
+        "en": "Its first version came out in September 2012, driven by Joanna Rutkowska. It relies on Xen and uses Fedora templates for work domains; there are also Debian and Whonix templates. Its motto is security through compartmentalization: if an app is compromised, the rest of the system remains safe."
+      },
+      "why": {
+        "es": "Lleva la derivación al extremo: no hereda un escritorio, sino una arquitectura de seguridad completa.",
+        "en": "It takes derivation to the extreme: it does not inherit a desktop but a complete security architecture."
+      },
+      "parents": [
+        {
+          "id": "fedora",
+          "type": "derive"
+        }
+      ],
+      "official": "https://www.qubes-os.org/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Qubes_OS",
+      "tags": [
+        "seguridad",
+        "xen",
+        "fedora",
+        "qubes"
+      ]
+    },
+    {
+      "id": "suse",
+      "name": "SUSE Linux",
+      "label": "SUSE",
+      "born": 1994,
+      "family": "suse",
+      "kind": "distro",
+      "status": "active",
+      "major": true,
+      "logo": "/logos/suse.png",
+      "tagline": {
+        "es": "Alemania también quería su propio Linux.",
+        "en": "Germany wanted its own Linux too."
+      },
+      "summary": {
+        "es": "SUSE nació en Alemania en 1994 como una versión de Slackware traducida y mejorada. Con los años se convirtió en un gigante empresarial y en la semilla de openSUSE.",
+        "en": "SUSE was born in Germany in 1994 as a translated and improved version of Slackware. Over the years it became an enterprise giant and the seed of openSUSE."
+      },
+      "history": {
+        "es": "Sus fundadores crearon la empresa en 1992 y publicaron S.u.S.E. Linux 1.0 en 1994, basada en Slackware. En 1996 pasó a apoyarse en Jurix y desarrolló YaST, su herramienta de administración, además de adoptar RPM. Hoy es una empresa global con sede en Luxemburgo.",
+        "en": "Its founders created the company in 1992 and published S.u.S.E. Linux 1.0 in 1994, based on Slackware. In 1996 it moved to rely on Jurix and developed YaST, its administration tool, in addition to adopting RPM. Today it is a global company headquartered in Luxembourg."
+      },
+      "why": {
+        "es": "Es una de las cuatro grandes raíces comerciales y la puerta europea al ecosistema Linux.",
+        "en": "It is one of the four great commercial roots and Europe's gateway into the Linux ecosystem."
+      },
+      "parents": [
+        {
+          "id": "slackware",
+          "type": "based"
+        }
+      ],
+      "official": "https://www.suse.com/",
+      "wikipedia": "https://en.wikipedia.org/wiki/SUSE",
+      "tags": [
+        "suse",
+        "alemania",
+        "yast",
+        "rpm"
+      ]
+    },
+    {
+      "id": "sles",
+      "name": "SUSE Linux Enterprise",
+      "label": "SLES",
+      "born": 2000,
+      "family": "suse",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/sles.png",
+      "tagline": {
+        "es": "El primer Linux empresarial de SUSE.",
+        "en": "SUSE's first enterprise Linux."
+      },
+      "summary": {
+        "es": "SUSE Linux Enterprise Server es la rama comercial de SUSE, pensada para servidores, mainframes y cargas críticas con soporte a largo plazo.",
+        "en": "SUSE Linux Enterprise Server is SUSE's commercial branch, designed for servers, mainframes, and critical workloads with long-term support."
+      },
+      "history": {
+        "es": "Su primera versión vio la luz en 2000 para IBM S/390, un hito para Linux en grandes sistemas. Desde entonces ha sido la columna empresarial de SUSE y la base de la que bebe openSUSE Leap.",
+        "en": "Its first version saw the light in 2000 for IBM S/390, a milestone for Linux on large systems. Since then it has been SUSE's enterprise pillar and the base from which openSUSE Leap draws."
+      },
+      "why": {
+        "es": "Muestra que la misma raíz puede dar una rama comunitaria y otra empresarial, con reglas y ciclos distintos.",
+        "en": "It shows that the same root can produce a community branch and an enterprise branch, with different rules and cycles."
+      },
+      "parents": [
+        {
+          "id": "suse",
+          "type": "derive"
+        }
+      ],
+      "official": "https://www.suse.com/products/server/",
+      "wikipedia": "https://en.wikipedia.org/wiki/SUSE_Linux_Enterprise",
+      "tags": [
+        "suse",
+        "sles",
+        "empresa",
+        "servidor"
+      ]
+    },
+    {
+      "id": "opensuse",
+      "name": "openSUSE",
+      "born": 2005,
+      "family": "suse",
+      "kind": "distro",
+      "status": "active",
+      "major": true,
+      "logo": "/logos/opensuse.png",
+      "tagline": {
+        "es": "La comunidad que abrió SUSE al mundo.",
+        "en": "The community that opened SUSE to the world."
+      },
+      "summary": {
+        "es": "openSUSE es la versión comunitaria y abierta de SUSE. Se ofrece en dos sabores: Leap, estable y basado en SLE, y Tumbleweed, rolling release.",
+        "en": "openSUSE is the community and open version of SUSE. It comes in two flavors: Leap, stable and based on SLE, and Tumbleweed, rolling release."
+      },
+      "history": {
+        "es": "El proyecto se creó en 2005, cuando SUSE abrió su desarrollo a la comunidad y publicó openSUSE 10.0. Desde entonces mantiene a la vez la estabilidad de Leap y la actualización continua de Tumbleweed, además de herramientas como OBS (Open Build Service) y YaST.",
+        "en": "The project was created in 2005, when SUSE opened its development to the community and published openSUSE 10.0. Since then it has maintained both Leap's stability and Tumbleweed's continuous updates, in addition to tools such as OBS (Open Build Service) and YaST."
+      },
+      "why": {
+        "es": "Es un caso ejemplar de código abierto corporativo: la empresa pone la base y la comunidad construye encima.",
+        "en": "It is an exemplary case of corporate open source: the company provides the base and the community builds on top."
+      },
+      "parents": [
+        {
+          "id": "suse",
+          "type": "derive"
+        }
+      ],
+      "official": "https://www.opensuse.org/",
+      "wikipedia": "https://en.wikipedia.org/wiki/OpenSUSE",
+      "tags": [
+        "opensuse",
+        "suse",
+        "leap",
+        "tumbleweed"
+      ]
+    },
+    {
+      "id": "slackware",
+      "name": "Slackware",
+      "born": 1993,
+      "family": "slackware",
+      "kind": "distro",
+      "status": "active",
+      "major": true,
+      "logo": "/logos/slackware.png",
+      "tagline": {
+        "es": "La distribución más antigua que sigue viva.",
+        "en": "The oldest distribution still alive."
+      },
+      "summary": {
+        "es": "Patrick Volkerding creó Slackware en 1993 a partir de SLS. Sin systemd ni instalador gráfico, sigue siendo fiel a una idea: simplicidad, control y paquetes fáciles de entender.",
+        "en": "Patrick Volkerding created Slackware in 1993 from SLS. Without systemd or a graphical installer, it remains faithful to one idea: simplicity, control, and packages that are easy to understand."
+      },
+      "history": {
+        "es": "Patrick Volkerding tomó el Softlanding Linux System (SLS), lo limpió y lo convirtió en una distribución propia. Fue la base de las primeras versiones de SUSE y de muchas otras. Aunque hoy tiene una comunidad pequeña, nunca ha dejado de publicar versiones.",
+        "en": "Patrick Volkerding took the Softlanding Linux System (SLS), cleaned it up, and turned it into a distribution of his own. It was the base for the first versions of SUSE and many others. Although today it has a small community, it has never stopped publishing releases."
+      },
+      "why": {
+        "es": "Es la prueba viviente de que una distribución puede sobrevivir tres décadas sin seguir las modas del escritorio.",
+        "en": "It is living proof that a distribution can survive three decades without following desktop fashions."
+      },
+      "parents": [
+        {
+          "id": "linux",
+          "type": "kernel"
+        }
+      ],
+      "official": "http://www.slackware.com/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Slackware",
+      "tags": [
+        "slackware",
+        "1993",
+        "antigua",
+        "sls"
+      ]
+    },
+    {
+      "id": "slax",
+      "name": "Slax",
+      "born": 2003,
+      "family": "slackware",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/slax.png",
+      "tagline": {
+        "es": "Linux en el bolsillo, ahora con base Debian.",
+        "en": "Linux in your pocket, now on a Debian base."
+      },
+      "summary": {
+        "es": "Slax es una distribución Live muy pequeña, pensada para llevar en un USB. Nació sobre Slackware, pero en 2017 cambió de base a Debian.",
+        "en": "Slax is a very small Live distribution designed to be carried on a USB drive. It was born on Slackware, but in 2017 it switched its base to Debian."
+      },
+      "history": {
+        "es": "Tomas Matejicek lo lanzó en 2003 con módulos que se podían cargar y descargar por separado. Tras varios años de pausa, en 2017 renació como Slax 9 sobre Debian para simplificar el mantenimiento. Es un caso raro de distribución que cambia de familia sin cambiar de nombre.",
+        "en": "Tomas Matejicek launched it in 2003 with modules that could be loaded and downloaded separately. After several years of pause, in 2017 it was reborn as Slax 9 on Debian to simplify maintenance. It is a rare case of a distribution that changes families without changing its name."
+      },
+      "why": {
+        "es": "Su historia recuerda que el linaje de un proyecto puede cambiar con el tiempo; el árbol muestra de dónde viene, no sólo dónde está.",
+        "en": "Its history reminds us that a project's lineage can change over time; the tree shows where it comes from, not only where it is."
+      },
+      "parents": [
+        {
+          "id": "slackware",
+          "type": "origin"
+        }
+      ],
+      "official": "https://www.slax.org/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Slax",
+      "tags": [
+        "slax",
+        "live",
+        "usb",
+        "debian",
+        "slackware"
+      ]
+    },
+    {
+      "id": "salix",
+      "name": "Salix OS",
+      "label": "Salix",
+      "born": 2009,
+      "family": "slackware",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/salix.png",
+      "tagline": {
+        "es": "Slackware con una mano en el escritorio.",
+        "en": "Slackware with a helping hand on the desktop."
+      },
+      "summary": {
+        "es": "Salix es una derivada de Slackware que añade un instalador amigable, gestión de dependencias y entornos ligeros. Mantiene la filosofía simple de su madre.",
+        "en": "Salix is a Slackware derivative that adds a friendly installer, dependency management, and lightweight environments. It keeps its mother's simple philosophy."
+      },
+      "history": {
+        "es": "Nació en 2009 con el objetivo de facilitar el primer contacto con Slackware sin traicionar su carácter. Usa Xfce por defecto y ofrece ediciones mínimas y de escritorio. Su ritmo es pausado, como el de Slackware.",
+        "en": "It was born in 2009 with the goal of making the first contact with Slackware easier without betraying its character. It uses Xfce by default and offers minimal and desktop editions. Its pace is unhurried, like Slackware's."
+      },
+      "why": {
+        "es": "Es una derivada de nicho que muestra cómo se puede suavizar la entrada a una distribución histórica sin cambiarla por completo.",
+        "en": "It is a niche derivative that shows how the entry into a historic distribution can be smoothed without changing it completely."
+      },
+      "parents": [
+        {
+          "id": "slackware",
+          "type": "derive"
+        }
+      ],
+      "official": "https://www.salixos.org/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Salix_OS",
+      "tags": [
+        "salix",
+        "slackware",
+        "xfce",
+        "ligero"
+      ]
+    },
+    {
+      "id": "arch",
+      "name": "Arch Linux",
+      "label": "Arch",
+      "born": 2002,
+      "family": "arch",
+      "kind": "distro",
+      "status": "active",
+      "major": true,
+      "logo": "/logos/arch.png",
+      "tagline": {
+        "es": "Hazlo tú mismo, pero con pacman.",
+        "en": "Do it yourself, but with pacman."
+      },
+      "summary": {
+        "es": "Arch Linux propone una base mínima, actualizaciones continuas y una wiki extraordinaria. No intenta ser fácil: intenta ser comprensible.",
+        "en": "Arch Linux offers a minimal base, continuous updates, and an extraordinary wiki. It does not try to be easy: it tries to be understandable."
+      },
+      "history": {
+        "es": "Vincent van der Kooij lo creó en 2002, inspirado por CRUX y Linux From Scratch. Su lema es Keep It Simple, Stupid, y su sistema de paquetes, pacman, es hoy parte de la cultura Linux. El Arch User Repository (AUR) multiplica su catálogo.",
+        "en": "Vincent van der Kooij created it in 2002, inspired by CRUX and Linux From Scratch. Its motto is Keep It Simple, Stupid, and its package system, pacman, is today part of Linux culture. The Arch User Repository (AUR) multiplies its catalog."
+      },
+      "why": {
+        "es": "Es la raíz de la familia más vibrante del escritorio actual: sin Arch no existirían Manjaro, EndeavourOS, SteamOS 3 ni Bazzite.",
+        "en": "It is the root of the most vibrant family on today's desktop: without Arch, Manjaro, EndeavourOS, SteamOS 3, and Bazzite would not exist."
+      },
+      "parents": [
+        {
+          "id": "linux",
+          "type": "kernel"
+        }
+      ],
+      "official": "https://archlinux.org/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Arch_Linux",
+      "tags": [
+        "arch",
+        "pacman",
+        "rolling",
+        "wiki",
+        "aur"
+      ]
+    },
+    {
+      "id": "manjaro",
+      "name": "Manjaro",
+      "born": 2011,
+      "family": "arch",
+      "kind": "distro",
+      "status": "active",
+      "major": true,
+      "logo": "/logos/manjaro.png",
+      "tagline": {
+        "es": "Arch para quienes no quieren configurar todo.",
+        "en": "Arch for those who do not want to configure everything."
+      },
+      "summary": {
+        "es": "Manjaro toma Arch y le añade instalador gráfico, entornos listos y un pequeño retraso en las actualizaciones para ganar estabilidad.",
+        "en": "Manjaro takes Arch and adds a graphical installer, ready-to-use environments, and a small delay in updates to gain stability."
+      },
+      "history": {
+        "es": "Salió en 2011 con Xfce, Openbox y un enfoque claro en la usabilidad. Mantiene sus propios repositorios y herramientas como Pamac y MHWD para gestionar controladores. Es la derivada de Arch más conocida fuera de la comunidad técnica.",
+        "en": "It came out in 2011 with Xfce, Openbox, and a clear focus on usability. It maintains its own repositories and tools such as Pamac and MHWD for managing drivers. It is the best-known Arch derivative outside the technical community."
+      },
+      "why": {
+        "es": "Es el puente entre la filosofía rolling de Arch y el usuario que quiere un escritorio que funcione sin leer la wiki.",
+        "en": "It is the bridge between Arch's rolling philosophy and the user who wants a desktop that works without reading the wiki."
+      },
+      "parents": [
+        {
+          "id": "arch",
+          "type": "derive"
+        }
+      ],
+      "official": "https://manjaro.org/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Manjaro",
+      "tags": [
+        "manjaro",
+        "arch",
+        "rolling",
+        "escritorio"
+      ]
+    },
+    {
+      "id": "antergos",
+      "name": "Antergos",
+      "born": 2012,
+      "family": "arch",
+      "kind": "distro",
+      "status": "archived",
+      "major": false,
+      "logo": "/logos/antergos.png",
+      "tagline": {
+        "es": "Arch con un instalador y una comunidad.",
+        "en": "Arch with an installer and a community."
+      },
+      "summary": {
+        "es": "Antergos fue una de las derivadas de Arch más populares, conocida por su instalador Cnchi y por acercar Arch a quienes no querían configurarlo a mano.",
+        "en": "Antergos was one of the most popular Arch derivatives, known for its Cnchi installer and for bringing Arch closer to those who did not want to configure it by hand."
+      },
+      "history": {
+        "es": "Nació en 2012 y llegó a tener una comunidad grande. En 2019 sus responsables anunciaron el cierre por falta de recursos. Su legado fue directo: EndeavourOS recogió la comunidad y continuó con una idea parecida.",
+        "en": "It was born in 2012 and came to have a large community. In 2019 its leaders announced its closure due to a lack of resources. Its legacy was direct: EndeavourOS picked up the community and continued with a similar idea."
+      },
+      "why": {
+        "es": "Su final muestra que una derivada sin equipo suficiente puede desaparecer, y que el relevo es parte del ciclo de vida del ecosistema.",
+        "en": "Its end shows that a derivative without enough of a team can disappear, and that succession is part of the ecosystem's life cycle."
+      },
+      "parents": [
+        {
+          "id": "arch",
+          "type": "derive"
+        }
+      ],
+      "official": null,
+      "wikipedia": "https://en.wikipedia.org/wiki/Antergos",
+      "tags": [
+        "antergos",
+        "arch",
+        "instalador",
+        "archivada"
+      ]
+    },
+    {
+      "id": "endeavouros",
+      "name": "EndeavourOS",
+      "born": 2019,
+      "family": "arch",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/endeavouros.png",
+      "tagline": {
+        "es": "El relevo de Antergos, con terminal y calma.",
+        "en": "Antergos's successor, with terminal and calm."
+      },
+      "summary": {
+        "es": "EndeavourOS retoma el testigo de Antergos: Arch con un instalador sencillo, buena documentación y una comunidad activa, pero sin capas de personalización excesivas.",
+        "en": "EndeavourOS takes up Antergos's baton: Arch with a simple installer, good documentation, and an active community, but without excessive layers of customization."
+      },
+      "history": {
+        "es": "Nació en 2019, pocos meses después del cierre de Antergos, y publicó su primera versión ese mismo año. Se define como un Arch casi puro con herramientas propias para facilitar la instalación y el mantenimiento. Es una de las puertas de entrada más recomendadas a Arch.",
+        "en": "It was born in 2019, a few months after Antergos closed, and published its first version that same year. It defines itself as an almost pure Arch with its own tools to make installation and maintenance easier. It is one of the most recommended gateways into Arch."
+      },
+      "why": {
+        "es": "Enseña cómo una comunidad puede reconstruir un proyecto que parecía terminado.",
+        "en": "It shows how a community can rebuild a project that seemed finished."
+      },
+      "parents": [
+        {
+          "id": "arch",
+          "type": "derive"
+        },
+        {
+          "id": "antergos",
+          "type": "legacy"
+        }
+      ],
+      "official": "https://endeavouros.com/",
+      "wikipedia": "https://en.wikipedia.org/wiki/EndeavourOS",
+      "tags": [
+        "endeavouros",
+        "arch",
+        "rolling",
+        "comunidad"
+      ]
+    },
+    {
+      "id": "cachyos",
+      "name": "CachyOS",
+      "born": 2021,
+      "family": "arch",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/cachyos.png",
+      "tagline": {
+        "es": "Arch optimizado para exprimir el hardware.",
+        "en": "Arch optimized to squeeze the most out of the hardware."
+      },
+      "summary": {
+        "es": "CachyOS es una derivada de Arch centrada en rendimiento: compilaciones optimizadas, parches del kernel y configuraciones listas para gaming y escritorio.",
+        "en": "CachyOS is an Arch derivative focused on performance: optimized builds, kernel patches, and configurations ready for gaming and desktop use."
+      },
+      "history": {
+        "es": "Comenzó en 2021 con la idea de llevar optimizaciones de compilación a un Arch instalable y fácil de usar. Incluye perfiles para distintos microarquitecturas, el scheduler BORE y escritorios preconfigurados. Se ha hecho popular entre quienes buscan rendimiento sin renunciar a pacman.",
+        "en": "It began in 2021 with the idea of bringing compilation optimizations to an installable, easy-to-use Arch. It includes profiles for different microarchitectures, the BORE scheduler, and preconfigured desktops. It has become popular among those seeking performance without giving up pacman."
+      },
+      "why": {
+        "es": "Recoge la tradición de Gentoo y Clear Linux —optimizar para tu máquina— y la lleva al mundo Arch.",
+        "en": "It picks up the tradition of Gentoo and Clear Linux —optimizing for your machine— and brings it to the Arch world."
+      },
+      "parents": [
+        {
+          "id": "arch",
+          "type": "derive"
+        }
+      ],
+      "official": "https://cachyos.org/",
+      "wikipedia": "https://en.wikipedia.org/wiki/CachyOS",
+      "tags": [
+        "cachyos",
+        "arch",
+        "rendimiento",
+        "gaming"
+      ]
+    },
+    {
+      "id": "garuda",
+      "name": "Garuda Linux",
+      "label": "Garuda",
+      "born": 2020,
+      "family": "arch",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/garuda.png",
+      "tagline": {
+        "es": "Arch con estética de videojuego y herramientas propias.",
+        "en": "Arch with video-game aesthetics and its own tools."
+      },
+      "summary": {
+        "es": "Garuda Linux es una derivada de Arch llamada a impresionar: escritorios muy cuidados, utilidades propias y ajustes orientados al rendimiento y al gaming.",
+        "en": "Garuda Linux is an Arch derivative meant to impress: carefully crafted desktops, its own utilities, and settings geared toward performance and gaming."
+      },
+      "history": {
+        "es": "Su primera versión apareció en marzo de 2020. Usa el gestor de ventanas KWin y entornos como Plasma o GNOME con temas propios, además de herramientas como Garuda Assistant. Su enfoque visual la hace muy reconocible.",
+        "en": "Its first version appeared in March 2020. It uses the KWin window manager and environments such as Plasma or GNOME with its own themes, in addition to tools such as Garuda Assistant. Its visual approach makes it highly recognizable."
+      },
+      "why": {
+        "es": "Muestra que en la familia Arch también hay espacio para una identidad visual fuerte y una experiencia más guiada.",
+        "en": "It shows that in the Arch family there is also room for a strong visual identity and a more guided experience."
+      },
+      "parents": [
+        {
+          "id": "arch",
+          "type": "derive"
+        }
+      ],
+      "official": "https://garudalinux.org/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Garuda_Linux",
+      "tags": [
+        "garuda",
+        "arch",
+        "gaming",
+        "diseño"
+      ]
+    },
+    {
+      "id": "artix",
+      "name": "Artix Linux",
+      "label": "Artix",
+      "born": 2017,
+      "family": "arch",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/artix.png",
+      "tagline": {
+        "es": "Arch, pero sin systemd.",
+        "en": "Arch, but without systemd."
+      },
+      "summary": {
+        "es": "Artix toma Arch Linux y lo reconstruye sin systemd, con OpenRC, runit, s6 o Dinit como alternativas. Es el fork más visible de Arch.",
+        "en": "Artix takes Arch Linux and rebuilds it without systemd, with OpenRC, runit, s6, or Dinit as alternatives. It is the most visible fork of Arch."
+      },
+      "history": {
+        "es": "Comenzó en 2017 como una bifurcación de Arch tras la adopción de systemd. Ofrece imágenes Live con distintos init y mantiene compatibilidad con los paquetes de Arch. Su existencia recuerda que la elección del init sigue siendo un debate abierto.",
+        "en": "It began in 2017 as a fork of Arch after the adoption of systemd. It offers Live images with different init systems and maintains compatibility with Arch packages. Its existence is a reminder that the choice of init remains an open debate."
+      },
+      "why": {
+        "es": "Es el contrapunto de Devuan dentro del mundo Arch: la misma discusión técnica, en otra familia.",
+        "en": "It is the counterpart of Devuan within the Arch world: the same technical discussion, in another family."
+      },
+      "parents": [
+        {
+          "id": "arch",
+          "type": "fork"
+        }
+      ],
+      "official": "https://artixlinux.org/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Artix_Linux",
+      "tags": [
+        "artix",
+        "arch",
+        "systemd",
+        "openrc"
+      ]
+    },
+    {
+      "id": "steamos-3",
+      "name": "SteamOS 3",
+      "born": 2022,
+      "family": "arch",
+      "kind": "distro",
+      "status": "active",
+      "major": true,
+      "logo": "/logos/steamos-3.png",
+      "tagline": {
+        "es": "El regreso de Valve, ahora sobre Arch.",
+        "en": "Valve's return, now on Arch."
+      },
+      "summary": {
+        "es": "SteamOS 3 es el sistema de la Steam Deck: Arch Linux, KDE Plasma, Gamescope y una capa de solo lectura que se actualiza por imágenes.",
+        "en": "SteamOS 3 is the Steam Deck's system: Arch Linux, KDE Plasma, Gamescope, and a read-only layer that updates through images."
+      },
+      "history": {
+        "es": "Llegó en febrero de 2022 con la Steam Deck. A diferencia de las versiones 1.0 y 2.0, que partían de Debian, esta vez Valve eligió Arch y adoptó un modelo de imagen inmutable. Su modo de juego y su capa de compatibilidad Proton han cambiado la percepción de Linux para jugar.",
+        "en": "It arrived in February 2022 with the Steam Deck. Unlike versions 1.0 and 2.0, which started from Debian, this time Valve chose Arch and adopted an immutable image model. Its gaming mode and its Proton compatibility layer have changed the perception of Linux for gaming."
+      },
+      "why": {
+        "es": "Es el mejor ejemplo de cómo una derivada puede volver a nacer con otra base y convertirse en un producto masivo.",
+        "en": "It is the best example of how a derivative can be reborn with another base and become a mass-market product."
+      },
+      "parents": [
+        {
+          "id": "arch",
+          "type": "derive"
+        }
+      ],
+      "official": "https://store.steampowered.com/steamos",
+      "wikipedia": "https://en.wikipedia.org/wiki/SteamOS",
+      "tags": [
+        "steamos",
+        "valve",
+        "steam deck",
+        "arch",
+        "gaming"
+      ]
+    },
+    {
+      "id": "blackarch",
+      "name": "BlackArch Linux",
+      "label": "BlackArch",
+      "born": 2013,
+      "family": "arch",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/blackarch.png",
+      "tagline": {
+        "es": "Arch Linux como arsenal de seguridad.",
+        "en": "Arch Linux as a security arsenal."
+      },
+      "summary": {
+        "es": "BlackArch es un repositorio enorme de herramientas de pentesting y auditoría que se instala encima de Arch Linux.",
+        "en": "BlackArch is a huge repository of pentesting and auditing tools that is installed on top of Arch Linux."
+      },
+      "history": {
+        "es": "El proyecto nació en 2013 y hoy reúne más de 2.800 herramientas. Se puede usar como repositorio sobre una instalación de Arch o mediante imágenes Live. Comparte público con Kali, pero su base es rolling release.",
+        "en": "The project was born in 2013 and today brings together more than 2,800 tools. It can be used as a repository on an Arch installation or through Live images. It shares an audience with Kali, but its base is rolling release."
+      },
+      "why": {
+        "es": "Muestra que una misma necesidad —la seguridad— puede resolverse desde dos familias distintas: Debian o Arch.",
+        "en": "It shows that the same need —security— can be met from two different families: Debian or Arch."
+      },
+      "parents": [
+        {
+          "id": "arch",
+          "type": "derive"
+        }
+      ],
+      "official": "https://blackarch.org/",
+      "wikipedia": "https://en.wikipedia.org/wiki/BlackArch",
+      "tags": [
+        "blackarch",
+        "arch",
+        "seguridad",
+        "pentesting"
+      ]
+    },
+    {
+      "id": "gentoo",
+      "name": "Gentoo Linux",
+      "label": "Gentoo",
+      "born": 2000,
+      "family": "gentoo",
+      "kind": "distro",
+      "status": "active",
+      "major": true,
+      "logo": "/logos/gentoo.png",
+      "tagline": {
+        "es": "Compila tu sistema, pieza por pieza.",
+        "en": "Compile your system, piece by piece."
+      },
+      "summary": {
+        "es": "Gentoo es una meta-distribución: en lugar de instalar binarios genéricos, compilas cada paquete con las opciones que tú eliges. Portage coordina todo.",
+        "en": "Gentoo is a meta-distribution: instead of installing generic binaries, you compile each package with the options you choose. Portage coordinates everything."
+      },
+      "history": {
+        "es": "Daniel Robbins creó el proyecto a finales de los noventa y publicó Gentoo Linux 1.0 en 2002. Su sistema de paquetes, Portage, se inspira en los ports de BSD, y sus USE flags permiten decidir qué características incluir. Es famosa por su rendimiento y por su curva de aprendizaje.",
+        "en": "Daniel Robbins created the project in the late nineties and published Gentoo Linux 1.0 in 2002. Its package system, Portage, is inspired by BSD ports, and its USE flags let you decide which features to include. It is famous for its performance and for its learning curve."
+      },
+      "why": {
+        "es": "Representa la libertad técnica llevada al extremo: el sistema se adapta a ti, no al revés.",
+        "en": "It represents technical freedom taken to the extreme: the system adapts to you, not the other way around."
+      },
+      "parents": [
+        {
+          "id": "linux",
+          "type": "kernel"
+        }
+      ],
+      "official": "https://www.gentoo.org/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Gentoo_Linux",
+      "tags": [
+        "gentoo",
+        "portage",
+        "compilar",
+        "use flags"
+      ]
+    },
+    {
+      "id": "sabayon",
+      "name": "Sabayon Linux",
+      "label": "Sabayon",
+      "born": 2005,
+      "family": "gentoo",
+      "kind": "distro",
+      "status": "archived",
+      "major": false,
+      "logo": "/logos/sabayon.png",
+      "tagline": {
+        "es": "Gentoo para humanos, con todo incluido.",
+        "en": "Gentoo for humans, with everything included."
+      },
+      "summary": {
+        "es": "Sabayon fue la derivada de Gentoo más conocida: binarios precompilados, escritorio listo y su propio gestor, Entropy, para no compilar todo desde cero.",
+        "en": "Sabayon was the best-known Gentoo derivative: precompiled binaries, a ready desktop, and its own manager, Entropy, so you did not have to compile everything from scratch."
+      },
+      "history": {
+        "es": "Nació en Italia en 2005 de la mano de Fabio Erculiani. Combinaba Portage con Entropy y ofrecía una experiencia out of the box poco habitual en Gentoo. Su desarrollo cesó tras la versión 19.03 de 2019 y su comunidad impulsó un sucesor llamado MocaccinoOS.",
+        "en": "It was born in Italy in 2005 at the hands of Fabio Erculiani. It combined Portage with Entropy and offered an out-of-the-box experience unusual for Gentoo. Its development ceased after version 19.03 in 2019, and its community promoted a successor called MocaccinoOS."
+      },
+      "why": {
+        "es": "Fue la prueba de que Gentoo podía tener una cara amigable, aunque el proyecto no logró sostenerla.",
+        "en": "It was proof that Gentoo could have a friendly face, although the project could not sustain it."
+      },
+      "parents": [
+        {
+          "id": "gentoo",
+          "type": "derive"
+        }
+      ],
+      "official": null,
+      "wikipedia": "https://en.wikipedia.org/wiki/Sabayon_Linux",
+      "tags": [
+        "sabayon",
+        "gentoo",
+        "entropy",
+        "archivada"
+      ]
+    },
+    {
+      "id": "calculate",
+      "name": "Calculate Linux",
+      "label": "Calculate",
+      "born": 2007,
+      "family": "gentoo",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/calculate.png",
+      "tagline": {
+        "es": "Gentoo con herramientas de administración propias.",
+        "en": "Gentoo with its own administration tools."
+      },
+      "summary": {
+        "es": "Calculate Linux es una derivada de Gentoo orientada a empresas y usuarios que quieren la potencia de Portage con utilidades propias de instalación y gestión.",
+        "en": "Calculate Linux is a Gentoo derivative aimed at companies and users who want the power of Portage with its own installation and management utilities."
+      },
+      "history": {
+        "es": "Apareció en 2007 y mantiene ediciones de escritorio y servidor. Añade herramientas como Calculate Console y un sistema de perfiles que simplifica la configuración. Sigue el ritmo de Gentoo, pero con una capa de comodidad.",
+        "en": "It appeared in 2007 and maintains desktop and server editions. It adds tools such as Calculate Console and a profile system that simplifies configuration. It follows Gentoo's pace, but with a layer of convenience."
+      },
+      "why": {
+        "es": "Es una de las pocas derivadas de Gentoo que sigue activa y demuestra que la familia tiene vida más allá de Sabayon.",
+        "en": "It is one of the few Gentoo derivatives still active and shows that the family has life beyond Sabayon."
+      },
+      "parents": [
+        {
+          "id": "gentoo",
+          "type": "derive"
+        }
+      ],
+      "official": "https://www.calculate-linux.org/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Calculate_Linux",
+      "tags": [
+        "calculate",
+        "gentoo",
+        "escritorio",
+        "servidor"
+      ]
+    },
+    {
+      "id": "chromeos",
+      "name": "ChromeOS",
+      "born": 2011,
+      "family": "gentoo",
+      "kind": "platform",
+      "status": "active",
+      "major": true,
+      "logo": "/logos/chromeos.png",
+      "tagline": {
+        "es": "El Linux que no parece Linux.",
+        "en": "The Linux that does not look like Linux."
+      },
+      "summary": {
+        "es": "ChromeOS es el sistema de Google para portátiles y tabletas: un navegador convertido en sistema operativo, construido con herramientas de Gentoo y un modelo fuertemente actualizado.",
+        "en": "ChromeOS is Google's system for laptops and tablets: a browser turned into an operating system, built with Gentoo tools and an aggressively updated model."
+      },
+      "history": {
+        "es": "Google lo presentó en 2009 y los primeros Chromebooks llegaron en 2011; su base técnica, Chromium OS, usa el sistema de paquetes de Gentoo. Está diseñado para ser seguro, actualizable y sencillo, con aplicaciones web y Android. Su código abierto se publica como Chromium OS.",
+        "en": "Google presented it in 2009 and the first Chromebooks arrived in 2011; its technical base, Chromium OS, uses Gentoo's package system. It is designed to be secure, updatable, and simple, with web and Android applications. Its open-source code is published as Chromium OS."
+      },
+      "why": {
+        "es": "Es la derivada más usada del mundo que casi nadie asocia con Gentoo: una lección sobre hasta dónde puede llegar una base técnica.",
+        "en": "It is the most widely used derivative in the world that almost no one associates with Gentoo: a lesson in how far a technical base can go."
+      },
+      "parents": [
+        {
+          "id": "gentoo",
+          "type": "derive"
+        }
+      ],
+      "official": "https://www.google.com/chromebook/chrome-os/",
+      "wikipedia": "https://en.wikipedia.org/wiki/ChromeOS",
+      "tags": [
+        "chromeos",
+        "google",
+        "gentoo",
+        "chromium os"
+      ]
+    },
+    {
+      "id": "lfs",
+      "name": "Linux From Scratch",
+      "label": "LFS",
+      "born": 1999,
+      "family": "independent",
+      "kind": "project",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/lfs.png",
+      "tagline": {
+        "es": "No es una distro: es el manual para construir una.",
+        "en": "It is not a distro: it is the manual for building one."
+      },
+      "summary": {
+        "es": "Linux From Scratch es un libro que te guía, paso a paso, para compilar tu propio sistema Linux desde el código fuente. No hay instalador que valga.",
+        "en": "Linux From Scratch is a book that guides you, step by step, to compile your own Linux system from source code. No installer will do."
+      },
+      "history": {
+        "es": "Gerard Beekmans lo empezó en 1999 y desde entonces se actualiza con cada versión mayor del kernel y de las herramientas. No es una distribución para usar a diario, sino una forma de entender cómo encajan kernel, glibc, GCC, systemd o sysvinit. De su ecosistema salió Beyond Linux From Scratch.",
+        "en": "Gerard Beekmans started it in 1999 and since then it has been updated with each major version of the kernel and the tools. It is not a distribution for daily use but a way to understand how the kernel, glibc, GCC, systemd, or sysvinit fit together. Beyond Linux From Scratch came out of its ecosystem."
+      },
+      "why": {
+        "es": "Es la raíz pedagógica del árbol: sin entender LFS no se entiende por qué existen tantas decisiones distintas en cada derivada.",
+        "en": "It is the pedagogical root of the tree: without understanding LFS, one cannot understand why there are so many different decisions in each derivative."
+      },
+      "parents": [
+        {
+          "id": "linux",
+          "type": "kernel"
+        }
+      ],
+      "official": "https://www.linuxfromscratch.org/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Linux_From_Scratch",
+      "tags": [
+        "lfs",
+        "educación",
+        "desde cero",
+        "1999"
+      ]
+    },
+    {
+      "id": "nixos",
+      "name": "NixOS",
+      "born": 2006,
+      "family": "independent",
+      "kind": "distro",
+      "status": "active",
+      "major": true,
+      "logo": "/logos/nixos.png",
+      "tagline": {
+        "es": "Tu sistema entero como una receta reproducible.",
+        "en": "Your entire system as a reproducible recipe."
+      },
+      "summary": {
+        "es": "NixOS se construye a partir de una descripción declarativa: si el archivo de configuración es el mismo, el sistema es el mismo. Las actualizaciones pueden volver atrás.",
+        "en": "NixOS is built from a declarative description: if the configuration file is the same, the system is the same. Updates can roll back."
+      },
+      "history": {
+        "es": "Nix, el gestor de paquetes que lo hace posible, nació en 2003 como proyecto académico de Eelco Dolstra; NixOS publicó su primera versión en 2006. Cada paquete vive en su propio directorio y las generaciones del sistema permiten hacer rollback. Es hoy una de las distribuciones más influyentes en la conversación sobre reproducibilidad.",
+        "en": "Nix, the package manager that makes it possible, was born in 2003 as an academic project by Eelco Dolstra; NixOS published its first version in 2006. Each package lives in its own directory, and system generations allow rollbacks. Today it is one of the most influential distributions in the conversation about reproducibility."
+      },
+      "why": {
+        "es": "Es la alternativa conceptual más radical del mapa: en lugar de mutar el sistema, lo reconstruye a partir de una definición.",
+        "en": "It is the most radical conceptual alternative on the map: instead of mutating the system, it rebuilds it from a definition."
+      },
+      "parents": [
+        {
+          "id": "linux",
+          "type": "kernel"
+        }
+      ],
+      "official": "https://nixos.org/",
+      "wikipedia": "https://en.wikipedia.org/wiki/NixOS",
+      "tags": [
+        "nixos",
+        "nix",
+        "declarativo",
+        "reproducible"
+      ]
+    },
+    {
+      "id": "puppy",
+      "name": "Puppy Linux",
+      "label": "Puppy",
+      "born": 2003,
+      "family": "independent",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/puppy.png",
+      "tagline": {
+        "es": "Todo el sistema en RAM, listo para revivir un equipo.",
+        "en": "The whole system in RAM, ready to revive a machine."
+      },
+      "summary": {
+        "es": "Puppy Linux es una familia de distribuciones ultraligeras que caben en un USB y corren desde la memoria RAM, sin instalar nada.",
+        "en": "Puppy Linux is a family of ultralight distributions that fit on a USB drive and run from RAM, without installing anything."
+      },
+      "history": {
+        "es": "Barry Kauler lo creó en 2003 y desde entonces ha tenido muchas variantes. Puede arrancar desde un CD, DVD o USB y deja el medio libre al iniciar. Su enfoque en hardware antiguo y su tamaño mínimo lo mantienen vivo.",
+        "en": "Barry Kauler created it in 2003 and since then it has had many variants. It can boot from a CD, DVD, or USB drive and leaves the medium free on startup. Its focus on old hardware and its minimal size keep it alive."
+      },
+      "why": {
+        "es": "Demuestra que una distribución no necesita una base común para ser útil: a veces la mejor derivada es la que se construye desde cero.",
+        "en": "It shows that a distribution does not need a common base to be useful: sometimes the best derivative is the one built from scratch."
+      },
+      "parents": [
+        {
+          "id": "linux",
+          "type": "kernel"
+        }
+      ],
+      "official": "https://puppylinux.com/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Puppy_Linux",
+      "tags": [
+        "puppy",
+        "ligero",
+        "ram",
+        "usb"
+      ]
+    },
+    {
+      "id": "alpine",
+      "name": "Alpine Linux",
+      "label": "Alpine",
+      "born": 2005,
+      "family": "independent",
+      "kind": "distro",
+      "status": "active",
+      "major": true,
+      "logo": "/logos/alpine.png",
+      "tagline": {
+        "es": "Pequeña, segura y musl. La reina de los contenedores.",
+        "en": "Small, secure, and musl. The queen of containers."
+      },
+      "summary": {
+        "es": "Alpine Linux es una distribución minimalista con musl libc, BusyBox y OpenRC. Es la base de innumerables imágenes de contenedor.",
+        "en": "Alpine Linux is a minimalist distribution with musl libc, BusyBox, and OpenRC. It is the base of countless container images."
+      },
+      "history": {
+        "es": "Nació en 2005 como un fork del proyecto LEAF, pensado para routers y cortafuegos. Su tamaño reducido y su foco en seguridad la convirtieron en la imagen base favorita de Docker. También es la base de Nura (antes postmarketOS) y de muchos sistemas embebidos.",
+        "en": "It was born in 2005 as a fork of the LEAF project, designed for routers and firewalls. Its small size and focus on security made it Docker's favorite base image. It is also the base of Nura (formerly postmarketOS) and of many embedded systems."
+      },
+      "why": {
+        "es": "Es la derivada que menos se parece a Ubuntu y, aun así, está en miles de millones de despliegues en la nube.",
+        "en": "It is the derivative that looks least like Ubuntu and, even so, is in billions of cloud deployments."
+      },
+      "parents": [
+        {
+          "id": "linux",
+          "type": "kernel"
+        }
+      ],
+      "official": "https://alpinelinux.org/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Alpine_Linux",
+      "tags": [
+        "alpine",
+        "musl",
+        "busybox",
+        "contenedores"
+      ]
+    },
+    {
+      "id": "void",
+      "name": "Void Linux",
+      "label": "Void",
+      "born": 2008,
+      "family": "independent",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/void.png",
+      "tagline": {
+        "es": "De cero, rolling y sin systemd.",
+        "en": "From scratch, rolling, and without systemd."
+      },
+      "summary": {
+        "es": "Void Linux se construye desde cero, sin heredar de Debian, Arch ni Gentoo. Usa XBPS, runit y un modelo rolling con actualizaciones frecuentes.",
+        "en": "Void Linux is built from scratch, inheriting from neither Debian, Arch, nor Gentoo. It uses XBPS, runit, and a rolling model with frequent updates."
+      },
+      "history": {
+        "es": "Nació en 2008 con el objetivo de crear una distribución rolling sin la complejidad de Gentoo ni el sistema de paquetes de Arch. Su gestor XBPS es rápido y sencillo, y runit ofrece un init minimalista. Tiene una comunidad pequeña pero muy fiel.",
+        "en": "It was born in 2008 with the goal of creating a rolling distribution without Gentoo's complexity or Arch's package system. Its XBPS manager is fast and simple, and runit offers a minimalist init. It has a small but very loyal community."
+      },
+      "why": {
+        "es": "Es la excepción que confirma la regla: se puede construir una distribución completa sin apoyarse en otra.",
+        "en": "It is the exception that proves the rule: a complete distribution can be built without relying on another."
+      },
+      "parents": [
+        {
+          "id": "linux",
+          "type": "kernel"
+        }
+      ],
+      "official": "https://voidlinux.org/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Void_Linux",
+      "tags": [
+        "void",
+        "xbps",
+        "runit",
+        "rolling"
+      ]
+    },
+    {
+      "id": "tinycore",
+      "name": "Tiny Core Linux",
+      "label": "Tiny Core",
+      "born": 2009,
+      "family": "independent",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/tinycore.png",
+      "tagline": {
+        "es": "15 megas para arrancar un escritorio.",
+        "en": "15 megabytes to boot a desktop."
+      },
+      "summary": {
+        "es": "Tiny Core Linux es una distribución mínima y modular: un núcleo de unos pocos megas y extensiones que se cargan bajo demanda.",
+        "en": "Tiny Core Linux is a minimal and modular distribution: a core of just a few megabytes and extensions loaded on demand."
+      },
+      "history": {
+        "es": "Robert Shingledecker, antiguo desarrollador de Damn Small Linux, lo lanzó en 2009. Tiene tres ediciones —Core, TinyCore y CorePlus— y gira en torno a BusyBox, FLTK y un sistema de extensiones. Es una clase práctica de minimalismo.",
+        "en": "Robert Shingledecker, a former Damn Small Linux developer, launched it in 2009. It has three editions —Core, TinyCore, and CorePlus— and revolves around BusyBox, FLTK, and an extension system. It is a practical lesson in minimalism."
+      },
+      "why": {
+        "es": "Lleva al límite la idea de sistema pequeño y muestra que distribución no siempre significa escritorio completo.",
+        "en": "It takes the idea of a small system to the limit and shows that a distribution does not always mean a complete desktop."
+      },
+      "parents": [
+        {
+          "id": "linux",
+          "type": "kernel"
+        }
+      ],
+      "official": "http://tinycorelinux.net/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Tiny_Core_Linux",
+      "tags": [
+        "tinycore",
+        "minimalista",
+        "busybox",
+        "fltk"
+      ]
+    },
+    {
+      "id": "solus",
+      "name": "Solus",
+      "born": 2011,
+      "family": "independent",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/solus.png",
+      "tagline": {
+        "es": "Independiente, curada y con Budgie.",
+        "en": "Independent, curated, and with Budgie."
+      },
+      "summary": {
+        "es": "Solus es una distribución independiente que no deriva de ninguna otra. Su propia identidad incluye el escritorio Budgie y un ritmo de actualizaciones semanal, curado.",
+        "en": "Solus is an independent distribution that does not derive from any other. Its own identity includes the Budgie desktop and a curated weekly update rhythm."
+      },
+      "history": {
+        "es": "Comenzó en 2011 como Evolve OS y adoptó el nombre Solus en 2015. Construye su propio gestor de paquetes, eopkg, y mantiene un catálogo curado en lugar de miles de paquetes sin revisar. Su escritorio Budgie también lo usan otras distribuciones.",
+        "en": "It began in 2011 as Evolve OS and adopted the name Solus in 2015. It builds its own package manager, eopkg, and maintains a curated catalog instead of thousands of unreviewed packages. Its Budgie desktop is also used by other distributions."
+      },
+      "why": {
+        "es": "Es una de las pocas raíces verdaderamente nuevas del mapa: demuestra que todavía se puede empezar de cero.",
+        "en": "It is one of the few truly new roots on the map: it shows that it is still possible to start from scratch."
+      },
+      "parents": [
+        {
+          "id": "linux",
+          "type": "kernel"
+        }
+      ],
+      "official": "https://getsol.us/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Solus_(operating_system)",
+      "tags": [
+        "solus",
+        "budgie",
+        "eopkg",
+        "independiente"
+      ]
+    },
+    {
+      "id": "clear-linux",
+      "name": "Clear Linux",
+      "label": "Clear Linux",
+      "born": 2015,
+      "family": "independent",
+      "kind": "distro",
+      "status": "archived",
+      "major": false,
+      "logo": "/logos/clear-linux.png",
+      "tagline": {
+        "es": "Rendimiento al extremo, con fecha de caducidad.",
+        "en": "Extreme performance, with an expiration date."
+      },
+      "summary": {
+        "es": "Clear Linux fue la apuesta de Intel por una distribución optimizada, rolling y orientada al rendimiento. En 2025 Intel cerró el proyecto.",
+        "en": "Clear Linux was Intel's bet on an optimized, rolling distribution focused on performance. In 2025 Intel closed the project."
+      },
+      "history": {
+        "es": "Intel la mantuvo activa desde febrero de 2015 hasta julio de 2025, con compilaciones optimizadas para su hardware y un sistema de bundles en lugar de paquetes tradicionales. Llegó a ser un referente de rendimiento en Phoronix. Su cierre deja un legado de optimizaciones que otras distribuciones han ido adoptando.",
+        "en": "Intel kept it active from February 2015 to July 2025, with builds optimized for its hardware and a bundle system instead of traditional packages. It became a performance benchmark on Phoronix. Its closure leaves a legacy of optimizations that other distributions have been adopting."
+      },
+      "why": {
+        "es": "Su historia muestra que una derivada con recursos corporativos también puede desaparecer, y que el conocimiento técnico sobrevive en otras ramas.",
+        "en": "Its history shows that a derivative with corporate resources can also disappear, and that technical knowledge survives in other branches."
+      },
+      "parents": [
+        {
+          "id": "linux",
+          "type": "kernel"
+        }
+      ],
+      "official": "https://www.clearlinux.org/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Clear_Linux_OS",
+      "tags": [
+        "clear linux",
+        "intel",
+        "rendimiento",
+        "archivada"
+      ]
+    },
+    {
+      "id": "openwrt",
+      "name": "OpenWrt",
+      "born": 2004,
+      "family": "embedded",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/openwrt.png",
+      "tagline": {
+        "es": "Linux donde no hay pantalla: el router.",
+        "en": "Linux where there is no screen: the router."
+      },
+      "summary": {
+        "es": "OpenWrt convierte un router doméstico en un pequeño servidor Linux: sistema de paquetes, configuración por web y SSH, y una comunidad enorme.",
+        "en": "OpenWrt turns a home router into a small Linux server: a package system, web and SSH configuration, and a huge community."
+      },
+      "history": {
+        "es": "Nació en 2004 como una modificación del firmware del Linksys WRT54G, aprovechando que usaba software libre. Con los años se convirtió en una plataforma completa para routers y dispositivos embebidos. Su sistema opkg y su interfaz LuCI son parte de la cultura del homelab.",
+        "en": "It was born in 2004 as a modification of the Linksys WRT54G firmware, taking advantage of the fact that it used free software. Over the years it became a complete platform for routers and embedded devices. Its opkg system and its LuCI interface are part of homelab culture."
+      },
+      "why": {
+        "es": "Es la prueba de que el árbol de Linux crece más allá del escritorio: también vive en los aparatos que conectan la casa.",
+        "en": "It is proof that the Linux tree grows beyond the desktop: it also lives in the devices that connect the home."
+      },
+      "parents": [
+        {
+          "id": "linux",
+          "type": "kernel"
+        }
+      ],
+      "official": "https://openwrt.org/",
+      "wikipedia": "https://en.wikipedia.org/wiki/OpenWrt",
+      "tags": [
+        "openwrt",
+        "router",
+        "embebido",
+        "opkg"
+      ]
+    },
+    {
+      "id": "ddwrt",
+      "name": "DD-WRT",
+      "born": 2005,
+      "family": "embedded",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/ddwrt.png",
+      "tagline": {
+        "es": "El firmware que popularizó los routers modificados.",
+        "en": "The firmware that popularized modified routers."
+      },
+      "summary": {
+        "es": "DD-WRT es un firmware alternativo para routers inalámbricos, nacido como bifurcación de OpenWrt. Añade funciones de VPN, QoS y control avanzado.",
+        "en": "DD-WRT is an alternative firmware for wireless routers, born as a fork of OpenWrt. It adds VPN, QoS, and advanced control features."
+      },
+      "history": {
+        "es": "Apareció en 2005 y se hizo famoso porque desbloqueaba funciones que los routers domésticos no ofrecían de fábrica. Se separó de OpenWrt y mantuvo su propio ritmo de desarrollo. Para muchos fue el primer Linux que tocaron sin saberlo.",
+        "en": "It appeared in 2005 and became famous because it unlocked features that home routers did not offer from the factory. It separated from OpenWrt and kept its own development pace. For many it was the first Linux they touched without knowing it."
+      },
+      "why": {
+        "es": "Muestra cómo una bifurcación puede tener más éxito popular que su origen, y cómo el hardware cotidiano es un territorio Linux.",
+        "en": "It shows how a fork can have more popular success than its origin, and how everyday hardware is Linux territory."
+      },
+      "parents": [
+        {
+          "id": "openwrt",
+          "type": "fork"
+        }
+      ],
+      "official": "https://dd-wrt.com/",
+      "wikipedia": "https://en.wikipedia.org/wiki/DD-WRT",
+      "tags": [
+        "dd-wrt",
+        "router",
+        "firmware",
+        "openwrt"
+      ]
+    },
+    {
+      "id": "android",
+      "name": "Android",
+      "born": 2008,
+      "family": "embedded",
+      "kind": "platform",
+      "status": "active",
+      "major": true,
+      "logo": "/logos/android.png",
+      "tagline": {
+        "es": "El kernel de Linux en cuatro mil millones de bolsillos.",
+        "en": "The Linux kernel in four billion pockets."
+      },
+      "summary": {
+        "es": "Android usa el kernel de Linux, pero no es GNU/Linux: su espacio de usuario, sus bibliotecas y sus apps son otra historia. Es el sistema operativo más usado del planeta.",
+        "en": "Android uses the Linux kernel, but it is not GNU/Linux: its user space, its libraries, and its apps are another story. It is the most widely used operating system on the planet."
+      },
+      "history": {
+        "es": "Google lo presentó en 2007 y el primer teléfono comercial llegó en 2008. Aprovecha el kernel para controladores y seguridad, pero construye encima su propia máquina virtual, bibliotecas y servicios. Su licencia Apache y su modelo abierto para fabricantes lo convirtieron en el sistema móvil dominante.",
+        "en": "Google presented it in 2007 and the first commercial phone arrived in 2008. It uses the kernel for drivers and security, but builds its own virtual machine, libraries, and services on top. Its Apache license and its open model for manufacturers made it the dominant mobile system."
+      },
+      "why": {
+        "es": "Es la rama más grande y menos distro del árbol: demuestra que el kernel puede vivir en ecosistemas que no se reconocen como Linux.",
+        "en": "It is the largest and least distro-like branch of the tree: it shows that the kernel can live in ecosystems that do not recognize themselves as Linux."
+      },
+      "parents": [
+        {
+          "id": "linux",
+          "type": "kernel"
+        }
+      ],
+      "official": "https://www.android.com/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Android_(operating_system)",
+      "tags": [
+        "android",
+        "google",
+        "móvil",
+        "kernel"
+      ]
+    },
+    {
+      "id": "ubuntu-touch",
+      "name": "Ubuntu Touch",
+      "born": 2013,
+      "family": "embedded",
+      "kind": "platform",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/ubuntu-touch.png",
+      "tagline": {
+        "es": "Ubuntu llevado al teléfono, mantenido por su comunidad.",
+        "en": "Ubuntu brought to the phone, maintained by its community."
+      },
+      "summary": {
+        "es": "Ubuntu Touch es la versión móvil de Ubuntu. Canonical la abandonó en 2017 y la comunidad UBports tomó el relevo.",
+        "en": "Ubuntu Touch is the mobile version of Ubuntu. Canonical abandoned it in 2017 and the UBports community took over."
+      },
+      "history": {
+        "es": "Canonical lo anunció en 2013 como parte de su apuesta por la convergencia. Tras el fin del apoyo de la empresa en 2017, UBports asumió el desarrollo y ha seguido publicando versiones para una lista creciente de dispositivos. Usa el escritorio Lomiri y contenedores para apps de escritorio.",
+        "en": "Canonical announced it in 2013 as part of its bet on convergence. After the end of the company's support in 2017, UBports took over development and has continued publishing releases for a growing list of devices. It uses the Lomiri desktop and containers for desktop apps."
+      },
+      "why": {
+        "es": "Es una derivada que sobrevive gracias a su comunidad y un ejemplo de convergencia móvil con base Linux.",
+        "en": "It is a derivative that survives thanks to its community and an example of mobile convergence with a Linux base."
+      },
+      "parents": [
+        {
+          "id": "ubuntu",
+          "type": "derive"
+        }
+      ],
+      "official": "https://ubports.com/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Ubuntu_Touch",
+      "tags": [
+        "ubuntu touch",
+        "ubports",
+        "móvil",
+        "lomiri"
+      ]
+    },
+    {
+      "id": "nura",
+      "name": "Nura",
+      "born": 2017,
+      "family": "embedded",
+      "kind": "distro",
+      "status": "active",
+      "major": false,
+      "logo": "/logos/nura.png",
+      "tagline": {
+        "es": "El proyecto antes conocido como postmarketOS.",
+        "en": "The project formerly known as postmarketOS."
+      },
+      "summary": {
+        "es": "Nura, hasta septiembre de 2026 postmarketOS, es un Linux pensado para dar años de vida a teléfonos fuera de soporte. Se apoya en Alpine Linux.",
+        "en": "Nura, known as postmarketOS until September 2026, is a Linux designed to give years of life to phones that are no longer supported. It builds on Alpine Linux."
+      },
+      "history": {
+        "es": "Comenzó en 2017 como postmarketOS, con la idea de ofrecer soporte de diez años a móviles antiguos. Usa Alpine, un kernel principal por dispositivo y escritorios móviles como Plasma Mobile o Phosh. En su conferencia de 2026 anunció su cambio de nombre a Nura.",
+        "en": "It began in 2017 as postmarketOS, with the idea of offering ten years of support to old phones. It uses Alpine, one mainline kernel per device, and mobile desktops such as Plasma Mobile or Phosh. At its 2026 conference it announced its name change to Nura."
+      },
+      "why": {
+        "es": "Extiende el mapa al mantenimiento y la longevidad: una derivada de Alpine que pelea contra la obsolescencia programada.",
+        "en": "It extends the map to maintenance and longevity: an Alpine derivative that fights planned obsolescence."
+      },
+      "parents": [
+        {
+          "id": "alpine",
+          "type": "derive"
+        }
+      ],
+      "official": "https://nura.eco/",
+      "wikipedia": "https://en.wikipedia.org/wiki/Nura_(operating_system)",
+      "tags": [
+        "nura",
+        "postmarketos",
+        "alpine",
+        "móvil",
+        "2017"
+      ]
+    }
+  ]
+}
