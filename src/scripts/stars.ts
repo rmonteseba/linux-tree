@@ -35,7 +35,7 @@ interface EraDef {
   hex: string;
   color: THREE.Color;
 }
-type LabelMode = "focus" | "child" | "grand" | "none";
+type LabelMode = "focus" | "parent" | "child" | "grand" | "none";
 interface StarObj {
   node: RegistryNode;
   disc: THREE.Sprite;
@@ -613,7 +613,7 @@ async function boot(root: HTMLElement): Promise<void> {
       obj.targetHaloOpacity = 0;
       obj.targetScale = 0.2;
       obj.targetHaloScale = 0.4;
-      obj.label.classList.remove("is-visible", "is-selected", "is-depth1", "is-depth2", "is-depth3");
+      obj.label.classList.remove("is-visible", "is-selected", "is-parent", "is-depth1", "is-depth2", "is-depth3");
     }
     const focus = objById.get(id);
     if (!focus) return;
@@ -677,6 +677,30 @@ async function boot(root: HTMLElement): Promise<void> {
         obj.pickable = spec.pick;
       });
     }
+
+    // Direct parents (one or several) stay in view behind and above the focus,
+    // so jumping to a node never cuts its upstream lineage out of the diagram.
+    const parents: StarObj[] = [];
+    for (const relation of focus.node.parents) {
+      const parent = objById.get(relation.id);
+      if (!parent || parent === focus || parent.relDepth !== null) continue;
+      if (parents.some((existing) => existing.node.id === parent.node.id)) continue;
+      parents.push(parent);
+    }
+    const shownParents = parents.slice(0, narrow ? 3 : 4);
+    shownParents.forEach((obj, index) => {
+      const count = shownParents.length;
+      const xStep = narrow ? 3.8 : 5.2;
+      const yBase = narrow ? 10.6 : 11.8;
+      obj.relDepth = -1;
+      obj.labelMode = "parent";
+      obj.pickable = true;
+      obj.targetPos.set((index - (count - 1) / 2) * xStep, yBase + Math.sin(index * 2.1 + 1) * 0.12, -9);
+      obj.targetScale = narrow ? 2.0 : 2.25;
+      obj.targetHaloScale = obj.targetScale * 2.25;
+      obj.targetDiscOpacity = 0.74;
+      obj.targetHaloOpacity = 0.32;
+    });
   };
 
   let focusTween: { start: number; fromPos: THREE.Vector3; toPos: THREE.Vector3; fromTarget: THREE.Vector3; toTarget: THREE.Vector3 } | null = null;
@@ -777,7 +801,7 @@ async function boot(root: HTMLElement): Promise<void> {
         continue;
       }
       const forced = obj === hovered;
-      const rest = obj.labelMode === "focus" || obj.labelMode === "child" || obj.labelMode === "grand";
+      const rest = obj.labelMode === "focus" || obj.labelMode === "parent" || obj.labelMode === "child" || obj.labelMode === "grand";
       if (!forced && !rest) {
         obj.label.classList.remove("is-visible");
         continue;
@@ -786,24 +810,31 @@ async function boot(root: HTMLElement): Promise<void> {
         obj.label.classList.remove("is-visible");
         continue;
       }
-      const priority = obj.labelMode === "focus" ? 0 : forced ? 1 : obj.labelMode === "child" ? 2 : 3;
+      const priority = obj.labelMode === "focus" ? 0 : forced ? 1 : obj.labelMode === "parent" ? 2 : obj.labelMode === "child" ? 3 : 4;
       candidates.push({ obj, priority, forced });
     }
     candidates.sort((a, b) => a.priority - b.priority);
     const placed: Rect[] = [];
     for (const { obj, forced } of candidates) {
+      const isParent = obj.labelMode === "parent";
       const depth = obj.relDepth ?? 0;
       obj.label.classList.toggle("is-selected", depth === 0 && obj.labelMode === "focus");
+      obj.label.classList.toggle("is-parent", isParent);
       obj.label.classList.toggle("is-depth1", depth === 1);
       obj.label.classList.toggle("is-depth2", depth === 2);
       obj.label.classList.toggle("is-depth3", depth >= 3);
       const name = shortName(obj.node);
-      const charW = depth === 0 ? 7.6 : depth === 1 ? 6.6 : depth === 2 ? 5.8 : 5.3;
+      const charW = depth === 0 ? 7.6 : isParent ? 6.5 : depth === 1 ? 6.6 : depth === 2 ? 5.8 : 5.3;
       const width = Math.max(48, name.length * charW + 18);
-      const height = depth === 0 ? 36 : depth === 1 ? 30 : 24;
-      let left = obj.sx + Math.min(72, 24 + (3 - Math.min(3, depth)) * 8) + (depth === 0 ? 42 : 0);
+      const height = depth === 0 ? 36 : isParent ? 29 : depth === 1 ? 30 : 24;
+      let left = obj.sx + Math.min(72, 24 + (3 - Math.min(3, Math.max(0, depth))) * 8) + (depth === 0 ? 42 : 0);
       let top = obj.sy - height / 2;
-      if (left + width > vw - 8) left = obj.sx - width - 20;
+      if (isParent) {
+        left = obj.sx - width / 2;
+        top = obj.sy + 33;
+      }
+      if (left + width > vw - 8) left = Math.max(8, obj.sx - width - 20);
+      if (left < 8) left = 8;
       if (top < 64) top = 64;
       if (top + height > vh - 8) top = vh - height - 8;
       const rect: Rect = { left, top, right: left + width, bottom: top + height };
@@ -874,10 +905,13 @@ async function boot(root: HTMLElement): Promise<void> {
       const a = objById.get(edge.from);
       const b = objById.get(edge.to);
       const active = Boolean(a && b && a.relDepth !== null && b.relDepth !== null && b.relDepth <= 4);
+      const upstream = edge.to === focusId && a?.relDepth === -1 && b?.relDepth === 0;
       const targetOpacity = active
-        ? edge.from === focusId
-          ? 0.62
-          : Math.max(0.06, 0.34 - (b?.relDepth ?? 0) * 0.07)
+        ? upstream
+          ? 0.52
+          : edge.from === focusId
+            ? 0.62
+            : Math.max(0.06, 0.34 - (b?.relDepth ?? 0) * 0.07)
         : 0;
       edge.curOpacity += (targetOpacity - edge.curOpacity) * ease;
       edge.line.visible = edge.curOpacity > 0.015;
