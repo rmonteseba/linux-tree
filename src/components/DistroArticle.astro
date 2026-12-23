@@ -1,0 +1,400 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "./SiteHeader.astro";
+import SiteFooter from "./SiteFooter.astro";
+import Icon from "./Icon.astro";
+import AdSlot from "./AdSlot.astro";
+import {
+  childrenOf,
+  eraForYear,
+  familyName,
+  kindLabel,
+  mainChain,
+  nodeById,
+  nodeLabel,
+  relationLabel,
+  relatedNodes,
+  statusLabel,
+  tr,
+  type Lang,
+  type RegistryNode,
+} from "../lib/registry";
+import { otherLang, paths } from "../lib/i18n";
+import "../styles/article.css";
+
+interface Props {
+  lang: Lang;
+  node: RegistryNode;
+}
+
+const { lang, node } = Astro.props;
+const es = lang === "es";
+const site = Astro.site ?? new URL("https://arboldelinux.pages.dev");
+const alt = otherLang(lang);
+const display = nodeLabel(node);
+const fullName = node.name;
+const era = eraForYear(node.born);
+const family = familyName(node.family, lang);
+const tagline = tr(node.tagline, lang);
+const summary = tr(node.summary, lang);
+const history = tr(node.history, lang);
+const why = tr(node.why, lang);
+const kindText = kindLabel(node.kind, lang);
+const statusText = statusLabel(node.status, lang);
+const canonicalPath = paths.distro(lang, node.id);
+const altHref = paths.distro(alt, node.id);
+const skyHref = paths.skyNode(lang, node.id);
+const showFamilyCrumb = family.trim().toLowerCase() !== display.trim().toLowerCase();
+const chain = mainChain(node);
+const childNodes = childrenOf(node.id);
+const related = relatedNodes(node, 4);
+const parents = node.parents
+  .map((parent) => {
+    const target = nodeById.get(parent.id);
+    return target ? { parent: target, relation: relationLabel(parent.type, lang) } : null;
+  })
+  .filter((item): item is { parent: RegistryNode; relation: string } => Boolean(item));
+
+const truncate = (text: string, max: number): string =>
+  text.length <= max ? text : `${text.slice(0, max - 1).replace(/\s+\S*$/, "")}…`;
+
+const copy = es
+  ? {
+      title: `${fullName}: historia, origen y derivadas | Árbol de Linux`,
+      description: truncate(
+        `${fullName} (${node.born}): ${tagline} Contexto, linaje y derivadas en el cielo 3D del árbol de Linux.`,
+        158,
+      ),
+      metaYear: "Año",
+      metaFamily: "Familia",
+      metaType: "Tipo",
+      metaStatus: "Estado",
+      crumbAria: "Miga de pan",
+      chainAria: "Cadena de linaje",
+      asideAria: "Resumen y atajos",
+      relatedAria: "Ramas relacionadas",
+      historyTitle: "Contexto",
+      whyTitle: "Por qué importa",
+      lineageTitle: "Linaje",
+      noParent: "No tiene padre en este mapa: es el punto de partida del que salen todas las ramas.",
+      lineageIntro: `Esta es la ruta principal desde el kernel hasta ${display}.`,
+      directBase: "Base directa",
+      childrenTitle: "Derivadas directas",
+      childrenIntro: `Proyectos que declaran a ${display} como base, continuación o bifurcación en este mapa.`,
+      cta: "Abrir en el cielo 3D",
+      ctaSub: "Arrastra, acerca y sigue el hilo de sus derivadas.",
+      sourcesTitle: "Fuentes y enlaces",
+      official: "Sitio oficial ↗",
+      wikipedia: "Wikipedia ↗",
+      methodology: "Metodología y fuentes del mapa",
+      updated:
+        "Ficha revisada en diciembre de 2026. El mapa es una selección curada: si echas algo en falta, la metodología explica el criterio.",
+      asideEyebrow: "En el cielo",
+      asideText: `Mira a <strong>${display}</strong> en su época, con su linaje y sus derivadas iluminados.`,
+      asideBtn: "Abrir el cielo 3D",
+      asideFicha: "Ficha",
+      asideEra: "Etapa",
+      asideOfficial: "Oficial",
+      asideWikipedia: "Wikipedia",
+      articleLink: "Artículo ↗",
+      relatedTitle: `Otras ramas cerca de ${display}`,
+      more: "Ver ficha →",
+      sortNote: "Ficha revisada en diciembre de 2026.",
+    }
+  : {
+      title: `${fullName}: history, origin and derivatives | Linux Tree`,
+      description: truncate(
+        `${fullName} (${node.born}): ${tagline} Context, lineage and derivatives in the 3D Linux tree sky.`,
+        158,
+      ),
+      metaYear: "Year",
+      metaFamily: "Family",
+      metaType: "Type",
+      metaStatus: "Status",
+      crumbAria: "Breadcrumb",
+      chainAria: "Lineage chain",
+      asideAria: "Summary and shortcuts",
+      relatedAria: "Related branches",
+      historyTitle: "Context",
+      whyTitle: "Why it matters",
+      lineageTitle: "Lineage",
+      noParent: "It has no parent in this map: it is the starting point from which every branch grows.",
+      lineageIntro: `This is the main route from the kernel to ${display}.`,
+      directBase: "Direct base",
+      childrenTitle: "Direct derivatives",
+      childrenIntro: `Projects that declare ${display} as their base, continuation or fork in this map.`,
+      cta: "Open in the 3D sky",
+      ctaSub: "Drag, zoom and follow the thread of its derivatives.",
+      sourcesTitle: "Sources and links",
+      official: "Official site ↗",
+      wikipedia: "Wikipedia ↗",
+      methodology: "Map methodology and sources",
+      updated:
+        "Page reviewed in December 2026. The map is a curated selection: if something is missing, the methodology explains the criteria.",
+      asideEyebrow: "In the sky",
+      asideText: `See <strong>${display}</strong> in its era, with its lineage and derivatives lit up.`,
+      asideBtn: "Open the 3D sky",
+      asideFicha: "Details",
+      asideEra: "Era",
+      asideOfficial: "Official",
+      asideWikipedia: "Wikipedia",
+      articleLink: "Article ↗",
+      relatedTitle: `Other branches near ${display}`,
+      more: "Open page →",
+    };
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: copy.title,
+  description: copy.description,
+  inLanguage: lang,
+  dateModified: "2026-12-21",
+  mainEntityOfPage: new URL(canonicalPath, site).href,
+  isPartOf: { "@type": "WebSite", name: es ? "Árbol de Linux" : "Linux Tree", url: site.href },
+  about: {
+    "@type": "SoftwareApplication",
+    name: fullName,
+    applicationCategory: "OperatingSystem",
+    operatingSystem: "Linux",
+  },
+  keywords: [fullName, "Linux", es ? "distribución Linux" : "Linux distribution", family, ...(node.tags ?? [])].join(", "),
+  author: { "@type": "Organization", name: es ? "Árbol de Linux" : "Linux Tree", url: site.href },
+  publisher: { "@type": "Organization", name: es ? "Árbol de Linux" : "Linux Tree", url: site.href },
+};
+---
+
+<BaseLayout
+  title={copy.title}
+  description={copy.description}
+  canonicalPath={canonicalPath}
+  bodyClass="article-page"
+  era={{ color: era.color, rgb: era.rgb }}
+  jsonLd={jsonLd}
+  ogType="article"
+  lang={lang}
+  alternates={[
+    { hreflang: "es", href: `/distro/${node.id}/` },
+    { hreflang: "en", href: `/en/distro/${node.id}/` },
+    { hreflang: "x-default", href: `/distro/${node.id}/` },
+  ]}
+>
+  <div class="site-shell">
+    <SiteHeader lang={lang} altHref={altHref} current="distro" ctaHref={skyHref} ctaLabel={copy.cta} />
+
+    <main class="article">
+      <nav class="crumbs" aria-label={copy.crumbAria}>
+        <a href={paths.home(lang)}>{es ? "Árbol de Linux" : "Linux Tree"}</a>
+        <span aria-hidden="true">/</span>
+        {showFamilyCrumb && (
+          <>
+            <a href={paths.directory(lang)}>{family}</a>
+            <span aria-hidden="true">/</span>
+          </>
+        )}
+        <span>{display}</span>
+      </nav>
+
+      <header class="article__hero">
+        <p class="eyebrow">
+          <span class="eyebrow__line"></span>
+          {`Era ${era.range} · ${era.name[lang]}`}
+        </p>
+        <h1>{fullName}</h1>
+        <p class="article__tagline">{tagline}</p>
+        <p class="article__lede">{summary}</p>
+
+        <dl class="article__meta">
+          <div><dt>{copy.metaYear}</dt><dd>{node.born}</dd></div>
+          <div><dt>{copy.metaFamily}</dt><dd>{family}</dd></div>
+          <div><dt>{copy.metaType}</dt><dd>{kindText}</dd></div>
+          <div><dt>{copy.metaStatus}</dt><dd>{statusText}</dd></div>
+        </dl>
+      </header>
+
+      <div class="article__layout">
+        <article class="prose">
+          <section>
+            <h2>{copy.historyTitle}</h2>
+            <p>{history}</p>
+          </section>
+
+          <section>
+            <h2>{copy.whyTitle}</h2>
+            <p>{why}</p>
+          </section>
+
+          <section>
+            <h2>{copy.lineageTitle}</h2>
+            {
+              parents.length === 0 ? (
+                <p>{copy.noParent}</p>
+              ) : (
+                <>
+                  <p>{copy.lineageIntro}</p>
+                  <div class="chain" aria-label={copy.chainAria}>
+                    {chain.map((item, index) => (
+                      <>
+                        {index > 0 && <span class="chain__sep" aria-hidden="true">→</span>}
+                        {item.id === node.id ? (
+                          <strong class="chain__current">{nodeLabel(item)}</strong>
+                        ) : (
+                          <a class="chain__link" href={paths.distro(lang, item.id)}>{nodeLabel(item)}</a>
+                        )}
+                      </>
+                    ))}
+                  </div>
+                  <ul class="lineage-notes">
+                    {parents.map(({ parent, relation }) => (
+                      <li>
+                        <span>{copy.directBase}</span>
+                        <a href={paths.distro(lang, parent.id)}>{nodeLabel(parent)}</a>
+                        <em>{relation}</em>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )
+            }
+          </section>
+
+          {
+            childNodes.length > 0 && (
+              <section>
+                <h2>{copy.childrenTitle}</h2>
+                <p>{copy.childrenIntro}</p>
+                <div class="related-list">
+                  {childNodes.map((child) => {
+                    const childEra = eraForYear(child.born);
+                    return (
+                      <a class="related-chip" href={paths.distro(lang, child.id)} style={`--c:${childEra.color}`}>
+                        <i style={`background:${childEra.color}`} aria-hidden="true"></i>
+                        {nodeLabel(child)}
+                        <em>{child.born}</em>
+                      </a>
+                    );
+                  })}
+                </div>
+              </section>
+            )
+          }
+
+          <div class="article__cta">
+            <a class="btn btn--primary" href={skyHref}>
+              {copy.cta}
+              <Icon name="arrow-right" size={16} />
+            </a>
+            <span>{copy.ctaSub}</span>
+          </div>
+
+          <AdSlot variant="inline" lang={lang} />
+
+          <section class="article__sources">
+            <h2>{copy.sourcesTitle}</h2>
+            <ul>
+              {
+                node.official && (
+                  <li>
+                    <a href={node.official} target="_blank" rel="noopener noreferrer">{copy.official}</a>
+                  </li>
+                )
+              }
+              {
+                node.wikipedia && (
+                  <li>
+                    <a href={node.wikipedia} target="_blank" rel="noopener noreferrer">{copy.wikipedia}</a>
+                  </li>
+                )
+              }
+              <li><a href={paths.sources(lang)}>{copy.methodology}</a></li>
+            </ul>
+            <p class="article__updated">{copy.updated}</p>
+          </section>
+        </article>
+
+        <aside class="article__aside" aria-label={copy.asideAria}>
+          <div class="aside-card aside-card--tree">
+            <span class="eyebrow">{copy.asideEyebrow}</span>
+            <p set:html={copy.asideText} />
+            <a class="btn btn--accent" href={skyHref}>
+              {copy.asideBtn}
+              <Icon name="arrow-right" size={15} />
+            </a>
+            <div class="aside-path">
+              {chain.map((item, index) => (
+                <>
+                  {index > 0 && <span aria-hidden="true">→</span>}
+                  {item.id === node.id ? (
+                    <strong>{nodeLabel(item)}</strong>
+                  ) : (
+                    <a href={paths.distro(lang, item.id)}>{nodeLabel(item)}</a>
+                  )}
+                </>
+              ))}
+            </div>
+          </div>
+
+          <div class="aside-card">
+            <span class="aside-card__label">{copy.asideFicha}</span>
+            <dl class="aside-dl">
+              <dt>{copy.metaFamily}</dt>
+              <dd>{family}</dd>
+              <dt>{copy.asideEra}</dt>
+              <dd>{era.name[lang]} <span>({era.range})</span></dd>
+              <dt>{copy.metaType}</dt>
+              <dd>{kindText}</dd>
+              <dt>{copy.metaStatus}</dt>
+              <dd>{statusText}</dd>
+              {
+                node.official && (
+                  <>
+                    <dt>{copy.asideOfficial}</dt>
+                    <dd>
+                      <a href={node.official} target="_blank" rel="noopener noreferrer">{copy.official}</a>
+                    </dd>
+                  </>
+                )
+              }
+              {
+                node.wikipedia && (
+                  <>
+                    <dt>{copy.asideWikipedia}</dt>
+                    <dd>
+                      <a href={node.wikipedia} target="_blank" rel="noopener noreferrer">{copy.articleLink}</a>
+                    </dd>
+                  </>
+                )
+              }
+            </dl>
+          </div>
+        </aside>
+      </div>
+
+      {
+        related.length > 0 && (
+          <section class="more-branches" aria-labelledby="related-title" aria-label={copy.relatedAria}>
+            <h2 id="related-title">{copy.relatedTitle}</h2>
+            <div class="branch-grid">
+              {related.map((item) => {
+                const itemEra = eraForYear(item.born);
+                return (
+                  <a class="branch-card" href={paths.distro(lang, item.id)} style={`--c:${itemEra.color};--c-rgb:${itemEra.rgb}`}>
+                    <span class="branch-card__top">
+                      <i class="branch-card__dot" aria-hidden="true"></i>
+                      <span class="branch-card__year">{item.born}</span>
+                    </span>
+                    <h3>{nodeLabel(item)}</h3>
+                    <p>{tr(item.tagline, lang)}</p>
+                    <span class="branch-card__more">{copy.more}</span>
+                  </a>
+                );
+              })}
+            </div>
+          </section>
+        )
+      }
+    </main>
+
+    <SiteFooter lang={lang} />
+  </div>
+</BaseLayout>

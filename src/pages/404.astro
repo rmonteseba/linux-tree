@@ -5,11 +5,16 @@ import "../styles/article.css";
 ---
 
 <BaseLayout
-  title="Página no encontrada — Árbol de Linux"
-  description="La página que buscas no existe. Vuelve al mapa interactivo del árbol de Linux."
+  title="Página no encontrada / Page not found — Árbol de Linux"
+  description="La página que buscas no existe. Vuelve al cielo 3D del árbol de Linux. / The page you are looking for does not exist. Head back to the Linux Tree 3D sky."
   canonicalPath="/404/"
   bodyClass="article-page not-found-page"
   noindex
+  alternates={[
+    { hreflang: "es", href: "/" },
+    { hreflang: "en", href: "/en/" },
+    { hreflang: "x-default", href: "/" },
+  ]}
 >
   <div class="site-shell">
     <header class="site-head">
@@ -17,24 +22,34 @@ import "../styles/article.css";
         <span class="brand__mark" aria-hidden="true"><i></i></span>
         linux<span class="brand__slash">/</span>tree
       </a>
-      <nav class="site-head__nav" aria-label="Navegación del sitio">
-        <a href="/">Mapa</a>
-        <a href="/fuentes/">Fuentes</a>
+      <nav class="site-head__nav" aria-label="Navegación / Navigation">
+        <a href="/">ES</a>
+        <a href="/en/" hreflang="en" lang="en">EN</a>
+        <a href="/directorio/">Directorio</a>
+        <a class="btn btn--primary btn--compact" href="/">
+          Abrir el cielo 3D
+          <Icon name="arrow-right" size={15} />
+        </a>
       </nav>
     </header>
     <main class="not-found">
       <p class="eyebrow"><span class="eyebrow__line"></span> Error 404</p>
       <h1>Esta rama<br />no existe.</h1>
       <p>
-        El enlace que seguiste no apunta a ninguna ficha del árbol. Puede que
+        El enlace que seguiste no apunta a ninguna página del árbol. Puede que
         el proyecto haya cambiado de nombre o que la dirección esté incompleta.
+      </p>
+      <p lang="en">
+        The link you followed does not point to any page in the tree. The
+        project may have been renamed or the address may be incomplete.
       </p>
       <div class="not-found__actions">
         <a class="btn btn--primary" href="/">
-          Volver al mapa
+          Volver al cielo 3D
           <Icon name="arrow-right" size={16} />
         </a>
-        <a class="btn btn--ghost" href="/fuentes/">Ver fuentes y método</a>
+        <a class="btn btn--ghost" href="/en/" hreflang="en" lang="en">Back to the 3D sky (EN)</a>
+        <a class="btn btn--ghost" href="/directorio/">Ver directorio</a>
       </div>
     </main>
   </div>

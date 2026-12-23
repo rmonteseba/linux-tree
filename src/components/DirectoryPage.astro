@@ -1,0 +1,148 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "./SiteHeader.astro";
+import SiteFooter from "./SiteFooter.astro";
+import { FAMILY_ORDER, byBorn, eraForYear, familyName, nodeLabel, nodes, stats, tr, type Lang, type RegistryNode } from "../lib/registry";
+import { paths } from "../lib/i18n";
+import "../styles/article.css";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const es = lang === "es";
+const site = Astro.site ?? new URL("https://arboldelinux.pages.dev");
+const canonical = paths.directory(lang);
+const altHref = paths.directory(lang === "es" ? "en" : "es");
+
+const copy = es
+  ? {
+      title: "Directorio de distribuciones — Árbol de Linux",
+      description:
+        "Lista completa de las distribuciones y proyectos del árbol de Linux, agrupados por familia, con su año, su lema y el enlace a su ficha.",
+      eyebrow: `Directorio · ${stats.nodes} nodos · ${stats.families} familias`,
+      h1a: "Todas las ramas,",
+      h1b: "en una lista.",
+      lede: `Las ${stats.nodes} fichas del mapa, agrupadas por familia. Cada una enlaza a su historia, su linaje y sus derivadas; el cielo 3D sigue siendo la vista principal.`,
+      count: (n: number) => `${n} ${n === 1 ? "nodo" : "nodos"}`,
+      open: "Abrir ficha →",
+      groupAria: "Familias de distribuciones",
+    }
+  : {
+      title: "Distribution directory — Linux Tree",
+      description:
+        "Complete list of the distributions and projects in the Linux tree, grouped by family, with year, tagline and a link to each page.",
+      eyebrow: `Directory · ${stats.nodes} nodes · ${stats.families} families`,
+      h1a: "Every branch,",
+      h1b: "in one list.",
+      lede: `All ${stats.nodes} pages in the map, grouped by family. Each one links to its history, lineage and derivatives; the 3D sky remains the main view.`,
+      count: (n: number) => `${n} ${n === 1 ? "node" : "nodes"}`,
+      open: "Open page →",
+      groupAria: "Distribution families",
+    };
+
+const groups = FAMILY_ORDER.map((family) => ({
+  id: family,
+  name: familyName(family, lang),
+  items: nodes.filter((node) => node.family === family).sort(byBorn),
+})).filter((group) => group.items.length > 0);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: copy.title,
+  description: copy.description,
+  url: new URL(canonical, site).href,
+  inLanguage: lang,
+  isPartOf: { "@type": "WebSite", name: es ? "Árbol de Linux" : "Linux Tree", url: site.href },
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: nodes.length,
+    itemListElement: nodes.map((node: RegistryNode, index: number) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: nodeLabel(node),
+      url: new URL(paths.distro(lang, node.id), site).href,
+    })),
+  },
+};
+---
+
+<BaseLayout
+  title={copy.title}
+  description={copy.description}
+  canonicalPath={canonical}
+  bodyClass="article-page directory-page"
+  lang={lang}
+  era={{ color: "#49D6E9", rgb: "73,214,233" }}
+  jsonLd={jsonLd}
+  alternates={[
+    { hreflang: "es", href: "/directorio/" },
+    { hreflang: "en", href: "/en/directory/" },
+    { hreflang: "x-default", href: "/directorio/" },
+  ]}
+>
+  <div class="site-shell">
+    <SiteHeader lang={lang} altHref={altHref} current="directory" />
+    <main class="article directory">
+      <nav class="crumbs" aria-label={es ? "Miga de pan" : "Breadcrumb"}>
+        <a href={paths.home(lang)}>{es ? "Árbol de Linux" : "Linux Tree"}</a>
+        <span aria-hidden="true">/</span>
+        <span>{es ? "Directorio" : "Directory"}</span>
+      </nav>
+
+      <header class="article__hero">
+        <p class="eyebrow"><span class="eyebrow__line"></span>{copy.eyebrow}</p>
+        <h1>{copy.h1a}<br />{copy.h1b}</h1>
+        <p class="article__lede">{copy.lede}</p>
+      </header>
+
+      <div class="dir-groups" aria-label={copy.groupAria}>
+        {
+          groups.map((group) => (
+            <section class="dir-group" aria-labelledby={`family-${group.id}`}>
+              <div class="dir-group__head">
+                <h2 id={`family-${group.id}`}>{group.name}</h2>
+                <span>{copy.count(group.items.length)}</span>
+              </div>
+              <div class="dir-grid">
+                {group.items.map((node) => {
+                  const era = eraForYear(node.born);
+                  return (
+                    <a class="dir-card" href={paths.distro(lang, node.id)} style={`--c:${era.color}`}>
+                      <span class="dir-card__top">
+                        <i aria-hidden="true"></i>
+                        <span>{node.born}</span>
+                      </span>
+                      <strong>{nodeLabel(node)}</strong>
+                      <p>{tr(node.tagline, lang)}</p>
+                      <span class="dir-card__more">{copy.open}</span>
+                    </a>
+                  );
+                })}
+              </div>
+            </section>
+          ))
+        }
+      </div>
+    </main>
+    <SiteFooter lang={lang} />
+  </div>
+</BaseLayout>
+
+<style>
+  .directory { padding-bottom: 72px; }
+  .dir-groups { display: grid; gap: 34px; margin-top: 38px; }
+  .dir-group__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 12px; border-bottom: 1px solid rgba(245, 242, 234, 0.1); padding-bottom: 8px; }
+  .dir-group__head h2 { margin: 0; font-family: var(--font-display), sans-serif; font-size: clamp(1.2rem, 2.2vw, 1.6rem); font-weight: 500; letter-spacing: -0.03em; }
+  .dir-group__head span { color: rgba(245, 242, 234, 0.5); font-family: var(--font-mono), monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+  .dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .dir-card { display: flex; flex-direction: column; gap: 6px; min-height: 132px; padding: 14px 15px 12px; border: 1px solid rgba(245, 242, 234, 0.11); border-radius: 14px; background: rgba(11, 14, 22, 0.62); color: var(--ink); text-decoration: none; transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease; }
+  .dir-card:hover { border-color: var(--c); background: rgba(16, 20, 31, 0.9); transform: translateY(-2px); }
+  .dir-card__top { display: flex; align-items: center; gap: 7px; color: var(--c); font-family: var(--font-mono), monospace; font-size: 10px; letter-spacing: 0.06em; }
+  .dir-card__top i { width: 6px; height: 6px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
+  .dir-card strong { font-family: var(--font-display), sans-serif; font-size: 19px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; }
+  .dir-card p { margin: 0; color: rgba(245, 242, 234, 0.68); font-size: 12.5px; line-height: 1.42; }
+  .dir-card__more { margin-top: auto; padding-top: 4px; color: var(--c); font-family: var(--font-mono), monospace; font-size: 9px; letter-spacing: 0.07em; text-transform: uppercase; }
+</style>

@@ -1,0 +1,27 @@
+---
+import { paths, ui } from "../lib/i18n";
+import type { Lang } from "../lib/registry";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<footer class="site-footer">
+  <div>
+    <a class="brand brand--small" href={paths.home(lang)} aria-label={t.homeAria}>
+      <span class="brand__mark" aria-hidden="true"><i></i></span>
+      linux<span class="brand__slash">/</span>tree
+    </a>
+    <p>{t.footerBlurb}</p>
+  </div>
+  <nav aria-label={t.footerAria}>
+    <a href={paths.home(lang)}>{t.home}</a>
+    <a href={paths.directory(lang)}>{t.directory}</a>
+    <a href={paths.sources(lang)}>{t.sources}</a>
+    <a href={paths.privacy(lang)}>{t.privacy}</a>
+  </nav>
+</footer>

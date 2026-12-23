@@ -15,12 +15,14 @@ const copy = {
     title: "Cielo de estrellas 3D — Árbol de Linux",
     description:
       "Mapa 3D explorable del árbol de Linux: cada distribución es una estrella con su logo, cada línea una constelación de linaje. Arrastra, acerca y toca una estrella.",
-    canonical: "/estrellas/",
-    alt: "/en/stars/",
+    canonical: "/",
+    alt: "/en/",
+    brandHref: "/",
     brandAria: "Árbol de Linux, inicio",
-    back: "Mapa 2D",
+    directory: "Directorio",
     altLabel: "EN",
     altAria: "Ver esta página en inglés",
+    navAria: "Navegación",
     eyebrow: "Mapa 3D · estrellas y linajes",
     h1a: "Un kernel.",
     h1b: "Un cielo de estrellas.",
@@ -35,8 +37,8 @@ const copy = {
     hint: "Arrastra para orbitar · Pellizca para acercar · Toca una estrella",
     loading: "Encendiendo el cielo…",
     errorTitle: "No se pudo iniciar el cielo 3D.",
-    errorBody: "Tu navegador no pudo crear un contexto WebGL. El mapa 2D sigue disponible con todas las fichas.",
-    errorCta: "Abrir el mapa 2D",
+    errorBody: "Tu navegador no pudo crear un contexto WebGL. El directorio sigue disponible con todas las fichas.",
+    errorCta: "Abrir el directorio",
     noscript: "Activa JavaScript para explorar el cielo de estrellas 3D.",
     cardKicker: "Estrella seleccionada",
     cardClose: "Cerrar ficha de la estrella",
@@ -52,17 +54,22 @@ const copy = {
     kindDistro: "Distribución",
     kindPlatform: "Plataforma",
     kindProject: "Proyecto",
+    flowParent: "papá",
+    flowChild: "hijas",
+    flowAria: "Clave de líneas: sólida para el papá, punteada con flecha para las hijas",
   },
   en: {
     title: "3D Star Sky — Linux Tree",
     description:
       "Explorable 3D map of the Linux tree: every distribution is a star with its logo and every line a lineage constellation. Drag, zoom and tap a star.",
-    canonical: "/en/stars/",
-    alt: "/estrellas/",
+    canonical: "/en/",
+    alt: "/",
+    brandHref: "/en/",
     brandAria: "Linux Tree, home",
-    back: "2D map",
+    directory: "Directory",
     altLabel: "ES",
     altAria: "View this page in Spanish",
+    navAria: "Navigation",
     eyebrow: "3D map · stars and lineages",
     h1a: "One kernel.",
     h1b: "A sky of stars.",
@@ -77,8 +84,8 @@ const copy = {
     hint: "Drag to orbit · Pinch to zoom · Tap a star",
     loading: "Lighting up the sky…",
     errorTitle: "The 3D sky could not start.",
-    errorBody: "Your browser could not create a WebGL context. The 2D map and every ficha remain available.",
-    errorCta: "Open the 2D map",
+    errorBody: "Your browser could not create a WebGL context. The directory with every page remains available.",
+    errorCta: "Open the directory",
     noscript: "Enable JavaScript to explore the 3D star sky.",
     cardKicker: "Selected star",
     cardClose: "Close star card",
@@ -94,6 +101,9 @@ const copy = {
     kindDistro: "Distribution",
     kindPlatform: "Platform",
     kindProject: "Project",
+    flowParent: "parent",
+    flowChild: "children",
+    flowAria: "Line key: solid for the parent, dashed with an arrow for children",
   },
 }[lang];
 
@@ -112,7 +122,7 @@ const jsonLd = {
   url: new URL(copy.canonical, site).href,
   inLanguage: lang,
   description: copy.description,
-  isPartOf: { "@type": "WebSite", name: "Árbol de Linux", url: site.href },
+  isPartOf: { "@type": "WebSite", name: lang === "en" ? "Linux Tree" : "Árbol de Linux", url: site.href },
 };
 ---
 
@@ -125,9 +135,9 @@ const jsonLd = {
   era={{ color: "#49D6E9", rgb: "73,214,233" }}
   jsonLd={jsonLd}
   alternates={[
-    { hreflang: "es", href: "/estrellas/" },
-    { hreflang: "en", href: "/en/stars/" },
-    { hreflang: "x-default", href: "/estrellas/" },
+    { hreflang: "es", href: "/" },
+    { hreflang: "en", href: "/en/" },
+    { hreflang: "x-default", href: "/" },
   ]}
 >
   <div class="star-app" id="star-app" data-lang={lang}>
@@ -142,19 +152,19 @@ const jsonLd = {
     ></div>
 
     <div class="star-top">
-      <a class="s-brand" href="/" aria-label={copy.brandAria}>
+      <a class="s-brand" href={copy.brandHref} aria-label={copy.brandAria}>
         <span class="s-brand__mark" aria-hidden="true"></span>
         linux<b>/</b>tree
       </a>
-      <nav class="star-top__actions" aria-label="Navegación">
+      <nav class="star-top__actions" aria-label={copy.navAria}>
         <button class="s-pill s-pill--tree" id="star-tree-toggle" type="button" aria-expanded="false" aria-controls="star-tree" aria-label={copy.treeAria}>
           <span aria-hidden="true">☰</span><span class="s-pill__label">{copy.tree}</span>
         </button>
         <a class="s-pill" href={copy.alt} hreflang={lang === "es" ? "en" : "es"} aria-label={copy.altAria}>
           {copy.altLabel}
         </a>
-        <a class="s-pill" href="/">
-          {copy.back}
+        <a class="s-pill" href={lang === "es" ? "/directorio/" : "/en/directory/"}>
+          {copy.directory}
         </a>
       </nav>
     </div>
@@ -166,6 +176,7 @@ const jsonLd = {
     </header>
 
     <div class="star-labels" id="star-labels" aria-hidden="true"></div>
+    <svg class="star-edges" id="star-edges" aria-hidden="true"></svg>
 
     <aside class="star-tree" id="star-tree" aria-label={copy.treeTitle}>
       <div class="star-tree__head">
@@ -180,10 +191,12 @@ const jsonLd = {
     </aside>
     <div class="star-tree-backdrop" id="star-tree-backdrop"></div>
 
-    <div class="star-legend" aria-hidden="true">
+    <div class="star-legend" aria-label={copy.flowAria}>
       {eras.map((era) => (
         <span><i style={`--c:${era.color}`}></i>{era.name}</span>
       ))}
+      <span class="star-legend__flow"><i class="flow flow--parent" aria-hidden="true"></i>{copy.flowParent}</span>
+      <span class="star-legend__flow"><i class="flow flow--child" aria-hidden="true"></i>{copy.flowChild}</span>
     </div>
     <p class="star-hint">{copy.hint}</p>
 
@@ -196,7 +209,7 @@ const jsonLd = {
       <div class="star-card__meta" id="star-card-meta"></div>
       <p class="star-card__tagline" id="star-card-tagline"></p>
       <p class="star-card__summary" id="star-card-summary"></p>
-      <a class="star-card__link" id="star-card-link" href="/">
+      <a class="star-card__link" id="star-card-link" href={lang === "es" ? "/directorio/" : "/en/directory/"}>
         <span id="star-card-link-label"></span>
         <span aria-hidden="true">→</span>
       </a>
@@ -213,7 +226,7 @@ const jsonLd = {
       <div class="star-fallback__inner">
         <h2>{copy.errorTitle}</h2>
         <p>{copy.errorBody}</p>
-        <a class="s-pill s-pill--accent" href="/">{copy.errorCta}</a>
+        <a class="s-pill s-pill--accent" href={lang === "es" ? "/directorio/" : "/en/directory/"}>{copy.errorCta}</a>
       </div>
     </div>
 

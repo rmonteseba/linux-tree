@@ -36,7 +36,7 @@ contains.
 
 - `label` is optional; the renderer uses it as the short star label, falling back to `name`.
 - `tagline`, `summary`, `history`, `why` are localized objects; `es` and `en` are both required by convention.
-- `parents` drive both the 2D edges (`kernel`, `derive`, `fork`, `rebuild`, `continuation`, `based`, `origin`, `legacy`) and the 3D hyperlane-style filaments.
+- `parents` drive the parent/child connectors in the 3D sky and the lineage/derivatives sections of every localized page (`kernel`, `derive`, `fork`, `rebuild`, `continuation`, `based`, `origin`, `legacy`).
 - `logo` is a public path; if the image is missing, the star falls back to a two-letter monogram.
 - `official` / `wikipedia` are the documentation/provenance links. They are optional for newly discovered nodes.
 
