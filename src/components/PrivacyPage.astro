@@ -1,0 +1,154 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "./SiteHeader.astro";
+import SiteFooter from "./SiteFooter.astro";
+import Icon from "./Icon.astro";
+import { paths } from "../lib/i18n";
+import "../styles/article.css";
+
+interface Props {
+  lang: "es" | "en";
+}
+const { lang } = Astro.props;
+const es = lang === "es";
+const site = Astro.site ?? new URL("https://arboldelinux.pages.dev");
+const canonical = paths.privacy(lang);
+const altHref = paths.privacy(lang === "es" ? "en" : "es");
+
+const c = es
+  ? {
+      title: "Privacidad — Árbol de Linux",
+      description:
+        "Privacidad del Árbol de Linux: sitio estático sin cuentas ni formularios, publicidad de Google AdSense solo si se activa y cómo se gestionan las cookies.",
+      updated: "21 de diciembre de 2026",
+      crumb: "Privacidad",
+      eyebrow: "Transparencia · actualizado el 21 de diciembre de 2026",
+      h1a: "Privacidad,",
+      h1b: "sin letra pequeña.",
+      lede: "El Árbol de Linux es un sitio estático, gratuito y de solo lectura. No tiene cuentas, formularios, comentarios ni boletines: para recorrerlo no necesitas entregar ningún dato personal.",
+      dataTitle: "Qué datos maneja el sitio",
+      dataP1: "El sitio no usa cookies propias, analítica ni píxeles de seguimiento. El único almacenamiento local es técnico: el navegador puede guardar el parámetro <code>?node=</code> en la URL y el historial de navegación para que puedas compartir un enlace directo a una ficha; esa información se queda en tu dispositivo.",
+      dataP2: "El alojamiento en Cloudflare Pages registra datos técnicos de la conexión —como la dirección IP, el agente de usuario y la página solicitada— en sus registros de seguridad y rendimiento. Ese tratamiento lo hace Cloudflare según su propia <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noopener noreferrer\">política de privacidad</a>.",
+      adsTitle: "Publicidad",
+      adsP1: "El prototipo reserva espacios publicitarios, pero todavía no carga anuncios ni scripts de terceros. Si el proyecto activa Google AdSense, Google y sus socios podrán usar cookies o identificadores del dispositivo para mostrar anuncios, limitar su frecuencia y medir su rendimiento. En ese momento se pedirá tu consentimiento cuando la normativa lo exija (por ejemplo, en el Espacio Económico Europeo y el Reino Unido) y podrás cambiar tu elección desde el enlace de preferencias de cookies.",
+      adsP2: "Puedes consultar cómo usa Google las cookies en <a href=\"https://policies.google.com/technologies/ads?hl=es\" rel=\"noopener noreferrer\">Publicidad de Google</a> y gestionar tus preferencias en <a href=\"https://myadcenter.google.com/?hl=es\" rel=\"noopener noreferrer\">Mi Centro de Anuncios</a>. Los patrocinadores editoriales, si los hubiera, se identificarán de forma clara como publicidad y no influirán en el contenido del mapa.",
+      linksTitle: "Enlaces externos",
+      linksP: "Las fichas enlazan a sitios oficiales y a Wikipedia. Al salir del Árbol de Linux entras a sitios de terceros con sus propias políticas de privacidad y cookies; este sitio no controla esos destinos.",
+      contactTitle: "Contacto",
+      contactP1: "¿Detectaste un error en una fecha, una fuente o esta política? Puedes abrir un reporte en el <a href=\"https://github.com/rmonteseba/linux-tree/issues\" rel=\"noopener noreferrer\">repositorio del proyecto</a>. El código y el contenido se revisan públicamente antes de publicarse.",
+      contactP2: "Este aviso se actualizará cuando cambie el tratamiento de datos —por ejemplo, al activar la publicidad o una herramienta de analítica— y la fecha de la parte superior reflejará el último cambio.",
+      summaryTitle: "Resumen para leer en diez segundos",
+      summaryHtml: "<strong>Sin cuentas.</strong> No hay registro ni inicio de sesión.<br /><strong>Sin formularios.</strong> No recopilamos correos ni nombres.<br /><strong>Sin rastreo propio.</strong> Cero analítica y cero cookies propias.<br /><strong>Publicidad futura.</strong> Solo si se activa AdSense, con consentimiento donde corresponda.",
+      ctaEyebrow: "Volver al cielo",
+      ctaTitle: "La mejor forma de entenderlo es recorrerlo.",
+      ctaBtn: "Abrir el cielo 3D",
+    }
+  : {
+      title: "Privacy — Linux Tree",
+      description:
+        "Linux Tree privacy: a static site with no accounts or forms, Google AdSense advertising only if enabled and how cookies are handled.",
+      updated: "21 December 2026",
+      crumb: "Privacy",
+      eyebrow: "Transparency · updated 21 December 2026",
+      h1a: "Privacy,",
+      h1b: "no fine print.",
+      lede: "Linux Tree is a static, free, read-only site. It has no accounts, forms, comments or newsletters: you do not need to hand over any personal data to explore it.",
+      dataTitle: "What data the site handles",
+      dataP1: "The site uses no first-party cookies, analytics or tracking pixels. The only local storage is technical: the browser may keep the <code>?node=</code> parameter in the URL and the browsing history so you can share a direct link to a page; that information stays on your device.",
+      dataP2: "Hosting on Cloudflare Pages logs technical connection data —such as IP address, user agent and requested page— in its security and performance logs. That processing is carried out by Cloudflare under its own <a href=\"https://www.cloudflare.com/privacypolicy/\" rel=\"noopener noreferrer\">privacy policy</a>.",
+      adsTitle: "Advertising",
+      adsP1: "The prototype reserves advertising spaces, but it does not load ads or third-party scripts yet. If the project enables Google AdSense, Google and its partners may use cookies or device identifiers to show ads, cap their frequency and measure their performance. At that point your consent will be requested where the law requires it (for example, in the European Economic Area and the United Kingdom) and you will be able to change your choice from the cookie preferences link.",
+      adsP2: "You can read how Google uses cookies at <a href=\"https://policies.google.com/technologies/ads?hl=en\" rel=\"noopener noreferrer\">Google Advertising</a> and manage your preferences at <a href=\"https://myadcenter.google.com/?hl=en\" rel=\"noopener noreferrer\">My Ad Center</a>. Editorial sponsors, if any, will be clearly identified as advertising and will not influence the content of the map.",
+      linksTitle: "External links",
+      linksP: "Pages link to official sites and Wikipedia. When you leave Linux Tree you enter third-party sites with their own privacy and cookie policies; this site does not control those destinations.",
+      contactTitle: "Contact",
+      contactP1: "Found an error in a date, a source or this policy? You can open an issue in the <a href=\"https://github.com/rmonteseba/linux-tree/issues\" rel=\"noopener noreferrer\">project repository</a>. Code and content are reviewed publicly before publication.",
+      contactP2: "This notice will be updated when data processing changes —for example, when advertising or an analytics tool is enabled— and the date at the top will reflect the latest change.",
+      summaryTitle: "Ten-second summary",
+      summaryHtml: "<strong>No accounts.</strong> No sign-up or login.<br /><strong>No forms.</strong> We do not collect emails or names.<br /><strong>No first-party tracking.</strong> Zero analytics and zero first-party cookies.<br /><strong>Future advertising.</strong> Only if AdSense is enabled, with consent where required.",
+      ctaEyebrow: "Back to the sky",
+      ctaTitle: "The best way to understand it is to explore it.",
+      ctaBtn: "Open the 3D sky",
+    };
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: c.title,
+  url: new URL(canonical, site).href,
+  inLanguage: lang,
+  dateModified: "2026-12-21",
+  isPartOf: { "@type": "WebSite", name: es ? "Árbol de Linux" : "Linux Tree", url: site.href },
+  description: c.description,
+};
+---
+
+<BaseLayout
+  title={c.title}
+  description={c.description}
+  canonicalPath={canonical}
+  bodyClass="article-page sources-page"
+  lang={lang}
+  era={{ color: "#49D6E9", rgb: "73,214,233" }}
+  jsonLd={jsonLd}
+  alternates={[
+    { hreflang: "es", href: "/privacidad/" },
+    { hreflang: "en", href: "/en/privacy/" },
+    { hreflang: "x-default", href: "/privacidad/" },
+  ]}
+>
+  <div class="site-shell">
+    <SiteHeader lang={lang} altHref={altHref} current="privacy" />
+
+    <main class="article sources">
+      <nav class="crumbs" aria-label={es ? "Miga de pan" : "Breadcrumb"}>
+        <a href={paths.home(lang)}>{es ? "Árbol de Linux" : "Linux Tree"}</a>
+        <span aria-hidden="true">/</span>
+        <span>{c.crumb}</span>
+      </nav>
+
+      <header class="article__hero">
+        <p class="eyebrow"><span class="eyebrow__line"></span>{c.eyebrow}</p>
+        <h1>{c.h1a}<br />{c.h1b}</h1>
+        <p class="article__lede">{c.lede}</p>
+      </header>
+
+      <div class="sources-grid">
+        <section>
+          <h2>{c.dataTitle}</h2>
+          <p set:html={c.dataP1} />
+          <p set:html={c.dataP2} />
+
+          <h2>{c.adsTitle}</h2>
+          <p set:html={c.adsP1} />
+          <p set:html={c.adsP2} />
+
+          <h2>{c.linksTitle}</h2>
+          <p>{c.linksP}</p>
+
+          <h2>{c.contactTitle}</h2>
+          <p set:html={c.contactP1} />
+          <p>{c.contactP2}</p>
+        </section>
+
+        <section>
+          <h2>{c.summaryTitle}</h2>
+          <p set:html={c.summaryHtml} />
+        </section>
+      </div>
+
+      <div class="sources-cta">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__line"></span>{c.ctaEyebrow}</p>
+          <h2>{c.ctaTitle}</h2>
+        </div>
+        <a class="btn btn--primary" href={paths.home(lang)}>
+          {c.ctaBtn}
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+    </main>
+
+    <SiteFooter lang={lang} />
+  </div>
+</BaseLayout>

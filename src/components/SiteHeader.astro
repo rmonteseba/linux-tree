@@ -1,0 +1,54 @@
+---
+import Icon from "./Icon.astro";
+import { otherLang, paths, ui } from "../lib/i18n";
+import type { Lang } from "../lib/registry";
+
+interface Props {
+  lang: Lang;
+  altHref: string;
+  current?: "home" | "directory" | "sources" | "privacy" | "distro";
+  ctaHref?: string;
+  ctaLabel?: string;
+}
+
+const { lang, altHref, current = "home", ctaHref, ctaLabel } = Astro.props;
+const t = ui[lang];
+const alt = otherLang(lang);
+---
+
+<header class="site-head">
+  <a class="brand" href={paths.home(lang)} aria-label={t.homeAria}>
+    <span class="brand__mark" aria-hidden="true"><i></i></span>
+    linux<span class="brand__slash">/</span>tree
+  </a>
+  <nav class="site-head__nav" aria-label={t.navAria}>
+    <a href={paths.directory(lang)} aria-current={current === "directory" ? "page" : undefined}>{t.directory}</a>
+    <a href={paths.sources(lang)} aria-current={current === "sources" ? "page" : undefined}>{t.sources}</a>
+    <a class="site-lang" href={altHref} hreflang={alt} lang={alt} aria-label={t.langSwitch}>{alt.toUpperCase()}</a>
+    <a class="btn btn--primary btn--compact" href={ctaHref ?? paths.home(lang)}>
+      {ctaLabel ?? t.openSky}
+      <Icon name="arrow-right" size={15} />
+    </a>
+  </nav>
+</header>
+
+<style>
+  .site-lang {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 9px;
+    border: 1px solid rgba(245, 242, 234, 0.16);
+    border-radius: 999px;
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+  @media (max-width: 560px) {
+    .site-head__nav { gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .site-head__nav > a:not(.btn):not(.site-lang) { display: none; }
+  }
+</style>

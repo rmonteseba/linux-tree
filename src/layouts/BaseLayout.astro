@@ -39,6 +39,12 @@ const ogImage = new URL(image, site).href;
 const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT ?? "";
 const verification = process.env.GOOGLE_SITE_VERIFICATION ?? "";
 const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const isEn = lang === "en";
+const locale = isEn ? "en_US" : "es_CO";
+const siteName = isEn ? "Linux Tree" : "Árbol de Linux";
+const imageAlt = isEn
+  ? "Linux Tree: an interactive map of Linux distributions"
+  : "Árbol de Linux: un mapa interactivo de las distribuciones de Linux";
 ---
 
 <!doctype html>
@@ -63,15 +69,15 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     {verification && <meta name="google-site-verification" content={verification} />}
 
     <meta property="og:type" content={ogType} />
-    <meta property="og:site_name" content="Árbol de Linux" />
-    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content={locale} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Árbol de Linux: un mapa interactivo de las distribuciones de Linux" />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />

@@ -2,9 +2,26 @@
 interface Props {
   variant?: "inline" | "panel";
   slot?: string;
+  lang?: "es" | "en";
 }
 
-const { variant = "inline", slot } = Astro.props;
+const { variant = "inline", slot, lang = "es" } = Astro.props;
+const copy =
+  lang === "en"
+    ? {
+        ariaLive: "Advertising",
+        ariaPlaceholder: "Advertising space",
+        label: "Advertising",
+        title: "This space is reserved.",
+        body: "A sponsor or an AdSense unit goes here. The real ad activates when the build environment variables are set.",
+      }
+    : {
+        ariaLive: "Publicidad",
+        ariaPlaceholder: "Espacio publicitario",
+        label: "Publicidad",
+        title: "Este espacio está reservado.",
+        body: "Aquí va un patrocinador o una unidad de AdSense. El anuncio real se activa al definir las variables de entorno del build.",
+      };
 const client = import.meta.env.PUBLIC_ADSENSE_CLIENT ?? "";
 const adSlot = slot ?? import.meta.env.PUBLIC_ADSENSE_SLOT ?? "";
 const live = Boolean(client && adSlot);
@@ -12,8 +29,8 @@ const live = Boolean(client && adSlot);
 
 {
   live ? (
-    <aside class:list={["ad", `ad--${variant}`, "ad--live"]} aria-label="Publicidad">
-      <span class="ad__label">Publicidad</span>
+    <aside class:list={["ad", `ad--${variant}`, "ad--live"]} aria-label={copy.ariaLive}>
+      <span class="ad__label">{copy.label}</span>
       <ins
         class="adsbygoogle"
         style="display:block"
@@ -27,14 +44,11 @@ const live = Boolean(client && adSlot);
       </script>
     </aside>
   ) : (
-    <aside class:list={["ad", `ad--${variant}`, "ad--placeholder"]} aria-label="Espacio publicitario">
-      <span class="ad__label">Publicidad</span>
+    <aside class:list={["ad", `ad--${variant}`, "ad--placeholder"]} aria-label={copy.ariaPlaceholder}>
+      <span class="ad__label">{copy.label}</span>
       <div class="ad__copy">
-        <strong>Este espacio está reservado.</strong>
-        <span>
-          Aquí va un patrocinador o una unidad de AdSense. El anuncio real se
-          activa al definir las variables de entorno del build.
-        </span>
+        <strong>{copy.title}</strong>
+        <span>{copy.body}</span>
       </div>
     </aside>
   )

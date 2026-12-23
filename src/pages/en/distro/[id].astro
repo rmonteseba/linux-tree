@@ -1,0 +1,15 @@
+---
+import DistroArticle from "../../../components/DistroArticle.astro";
+import { nodes } from "../../../lib/registry";
+
+export function getStaticPaths() {
+  return nodes.map((node) => ({
+    params: { id: node.id },
+    props: { node },
+  }));
+}
+
+const { node } = Astro.props;
+---
+
+<DistroArticle lang="en" node={node} />

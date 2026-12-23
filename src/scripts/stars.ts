@@ -58,14 +58,14 @@ interface StarObj {
   sx: number;
   sy: number;
   front: boolean;
+  radius: number;
 }
 interface EdgeLine {
   from: string;
   to: string;
-  line: THREE.Line;
-  material: THREE.LineBasicMaterial;
-  positions: Float32Array;
-  geometry: THREE.BufferGeometry;
+  path: SVGPathElement;
+  arrow: SVGPathElement;
+  color: string;
   seed: number;
   curOpacity: number;
 }
@@ -238,7 +238,7 @@ async function boot(root: HTMLElement): Promise<void> {
   const logoStats = (image: HTMLImageElement): LogoStats => {
     const cached = logoStatsCache.get(image);
     if (cached) return cached;
-    const { canvas, ctx } = makeCanvas(24);
+    const { ctx } = makeCanvas(24);
     ctx.drawImage(image, 0, 0, 24, 24);
     const data = ctx.getImageData(0, 0, 24, 24).data;
     let sum = 0;
@@ -389,36 +389,34 @@ async function boot(root: HTMLElement): Promise<void> {
       sx: 0,
       sy: 0,
       front: false,
+      radius: 0,
     };
     starObjs.push(obj);
     objById.set(node.id, obj);
   });
 
-  // Dynamic lineage lines, rewritten every frame from animated star positions.
-  const edgeGroup = new THREE.Group();
-  scene.add(edgeGroup);
-  const SEGMENTS = 16;
+  // Connectors live in a crisp SVG overlay on top of the WebGL canvas: solid
+  // cream line + arrow for the parent, dashed era-colour line + arrow for
+  // direct children. Positions come from the same projections as the labels.
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const edgeSvg = document.getElementById("star-edges") as unknown as SVGSVGElement | null;
   const edgeLines: EdgeLine[] = [];
   let edgeSeed = 0;
-  for (const node of nodes) {
-    for (const parent of node.parents) {
-      if (!byId.has(parent.id)) continue;
-      edgeSeed += 1;
-      const positions = new Float32Array((SEGMENTS + 1) * 3);
-      const geometry = new THREE.BufferGeometry();
-      geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-      const material = new THREE.LineBasicMaterial({
-        color: eraFor(node.born).color,
-        transparent: true,
-        opacity: 0,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-      });
-      const line = new THREE.Line(geometry, material);
-      line.frustumCulled = false;
-      line.visible = false;
-      edgeGroup.add(line);
-      edgeLines.push({ from: parent.id, to: node.id, line, material, positions, geometry, seed: edgeSeed, curOpacity: 0 });
+  if (edgeSvg) {
+    for (const node of nodes) {
+      for (const parent of node.parents) {
+        if (!byId.has(parent.id)) continue;
+        edgeSeed += 1;
+        const path = document.createElementNS(SVG_NS, "path");
+        path.setAttribute("fill", "none");
+        path.setAttribute("stroke-linecap", "round");
+        path.style.display = "none";
+        const arrow = document.createElementNS(SVG_NS, "path");
+        arrow.setAttribute("fill", "none");
+        arrow.style.display = "none";
+        edgeSvg.append(path, arrow);
+        edgeLines.push({ from: parent.id, to: node.id, path, arrow, color: eraFor(node.born).hex, seed: edgeSeed, curOpacity: 0 });
+      }
     }
   }
 
@@ -477,6 +475,7 @@ async function boot(root: HTMLElement): Promise<void> {
     renderer.setSize(vw, vh, false);
     camera.aspect = vw / vh;
     camera.updateProjectionMatrix();
+    edgeSvg?.setAttribute("viewBox", `0 0 ${vw} ${vh}`);
   };
   setSize();
   window.addEventListener("resize", setSize);
@@ -498,7 +497,7 @@ async function boot(root: HTMLElement): Promise<void> {
   treeToggle.addEventListener("click", () => setTreeOpen(!treeOpen));
   treeClose?.addEventListener("click", () => setTreeOpen(false));
   treeBackdrop?.addEventListener("click", () => setTreeOpen(false));
-  treeRoot?.addEventListener("click", () => focusNode(rootNode.id, true));
+  treeRoot?.addEventListener("click", () => focusNode(rootNode.id));
   window.matchMedia("(max-width: 860px)").addEventListener("change", (event) => setTreeOpen(!event.matches));
 
   const buildTree = (id: string): HTMLElement => {
@@ -525,7 +524,7 @@ async function boot(root: HTMLElement): Promise<void> {
     const year = document.createElement("em");
     year.textContent = `${node.born}`;
     nodeBtn.append(dot, name, year);
-    nodeBtn.addEventListener("click", () => focusNode(id, true));
+    nodeBtn.addEventListener("click", () => focusNode(id));
     row.append(chev, nodeBtn);
     item.appendChild(row);
     let group: HTMLUListElement | null = null;
@@ -587,7 +586,7 @@ async function boot(root: HTMLElement): Promise<void> {
     metaEl.appendChild(chip(node.status === "archived" ? ui.chipStatusArchived : ui.chipStatusActive));
     taglineEl.textContent = loc(node.tagline);
     summaryEl.textContent = loc(node.summary);
-    linkEl.setAttribute("href", `/distro/${node.id}/`);
+    linkEl.setAttribute("href", `${lang === "en" ? "/en/distro/" : "/distro/"}${node.id}/`);
     linkLabel.textContent = ui.open ?? "";
   };
   const openCard = (obj: StarObj): void => {
@@ -602,9 +601,29 @@ async function boot(root: HTMLElement): Promise<void> {
   closeBtn.addEventListener("click", closeCard);
 
   /* --------------------------------------------------------- depth staging */
-  const FRONT = new THREE.Vector3(0, 4.8, 8);
+  // Screen-space anchors keep the diagram readable at every viewport: parents
+  // above, focus in the middle, direct children below. Grandchildren and deeper
+  // generations stay in the lineage tree instead of crowding the stage.
+  const designCamera = camera.clone();
+  const screenPoint = (nx: number, ny: number, z: number): THREE.Vector3 => {
+    const nearPoint = new THREE.Vector3(nx * 2 - 1, 1 - ny * 2, -1).unproject(designCamera);
+    const farPoint = new THREE.Vector3(nx * 2 - 1, 1 - ny * 2, 1).unproject(designCamera);
+    const direction = farPoint.sub(nearPoint);
+    const t = (z - nearPoint.z) / direction.z;
+    return nearPoint.add(direction.multiplyScalar(t));
+  };
   const stageTargets = (id: string): void => {
     const narrow = vw / vh < 0.82;
+    designCamera.fov = camera.fov;
+    designCamera.near = camera.near;
+    designCamera.far = camera.far;
+    designCamera.aspect = vw / vh;
+    designCamera.position.copy(FRONT_POS);
+    designCamera.up.set(0, 1, 0);
+    designCamera.lookAt(FRONT_TARGET);
+    designCamera.updateProjectionMatrix();
+    designCamera.updateMatrixWorld();
+
     for (const obj of starObjs) {
       obj.relDepth = null;
       obj.labelMode = "none";
@@ -618,109 +637,87 @@ async function boot(root: HTMLElement): Promise<void> {
     const focus = objById.get(id);
     if (!focus) return;
     focus.relDepth = 0;
-    focus.targetPos.copy(FRONT);
-    focus.targetScale = narrow ? 4.8 : 5.8;
+    focus.targetPos.copy(screenPoint(0.5, narrow ? 0.385 : 0.39, 8));
+    focus.targetScale = narrow ? 4.4 : 5.8;
     focus.targetHaloScale = focus.targetScale * 2.45;
     focus.targetDiscOpacity = 1;
     focus.targetHaloOpacity = 0.85;
     focus.labelMode = "focus";
     focus.pickable = true;
 
-    const groups = new Map<number, StarObj[]>();
-    const queue: { id: string; depth: number }[] = [{ id, depth: 0 }];
-    while (queue.length > 0) {
-      const current = queue.shift();
-      if (!current) break;
-      for (const childId of childrenMap.get(current.id) ?? []) {
-        const child = objById.get(childId);
-        if (!child) continue;
-        const depth = current.depth + 1;
-        if (depth > 4) continue;
-        child.relDepth = depth;
-        const list = groups.get(depth) ?? [];
-        list.push(child);
-        groups.set(depth, list);
-        queue.push({ id: childId, depth });
-      }
-    }
-    const specs: Record<number, { z: number; colsNarrow: number; colsWide: number; xStep: number; yTop: number; yStep: number; scale: number; disc: number; halo: number; label: LabelMode; pick: boolean }> = {
-      1: { z: -2.5, colsNarrow: 2, colsWide: 5, xStep: narrow ? 3.5 : 4.9, yTop: narrow ? 2.6 : 5.0, yStep: narrow ? 2.6 : 3.35, scale: narrow ? 2.25 : 2.6, disc: 0.84, halo: 0.46, label: "child", pick: true },
-      2: { z: -10, colsNarrow: 2, colsWide: 6, xStep: narrow ? 2.8 : 3.9, yTop: narrow ? -1.6 : 0.5, yStep: narrow ? 2.1 : 2.8, scale: narrow ? 1.65 : 1.85, disc: 0.64, halo: 0.3, label: "grand", pick: true },
-      3: { z: -17, colsNarrow: 2, colsWide: 5, xStep: narrow ? 2.3 : 3.4, yTop: -2.9, yStep: 2.5, scale: 1.3, disc: 0.4, halo: 0.18, label: "none", pick: true },
-      4: { z: -23, colsNarrow: 2, colsWide: 4, xStep: 3.0, yTop: -5.2, yStep: 2.2, scale: 0.9, disc: 0.2, halo: 0.09, label: "none", pick: false },
-    };
-    for (const [depth, list] of groups) {
-      const spec = specs[depth];
-      if (!spec) continue;
-      const cap = narrow ? (depth === 1 ? 4 : depth === 2 ? 4 : 0) : depth === 1 ? 10 : depth === 2 ? 6 : depth === 3 ? 5 : 4;
-      if (cap === 0) continue;
-      // Keep the stage legible: majors first, then oldest. Everything else
-      // stays reachable through the lineage tree and the 2D map.
-      const priority = [...list].sort(
-        (a, b) => Number(Boolean(b.node.major)) - Number(Boolean(a.node.major)) || a.node.born - b.node.born,
-      );
-      const shown = priority.slice(0, cap);
-      const cols = Math.min(shown.length, narrow ? spec.colsNarrow : spec.colsWide);
-      shown.forEach((obj, index) => {
+    // Direct children only: majors first, then oldest; the rest stay one click
+    // away in the lineage tree.
+    const kidObjs = (childrenMap.get(id) ?? [])
+      .map((childId) => objById.get(childId))
+      .filter((obj): obj is StarObj => Boolean(obj));
+    const priority = [...kidObjs].sort(
+      (a, b) => Number(Boolean(b.node.major)) - Number(Boolean(a.node.major)) || a.node.born - b.node.born,
+    );
+    const shownKids = priority.slice(0, narrow ? 3 : 8);
+    shownKids.forEach((obj, index) => {
+      let nx = 0.5;
+      let ny = 0.6;
+      let z = -4;
+      if (narrow) {
+        const total = shownKids.length;
+        if (total === 1) {
+          nx = 0.5;
+          ny = 0.55;
+        } else if (total === 2) {
+          nx = index === 0 ? 0.28 : 0.72;
+          ny = 0.53;
+        } else {
+          nx = 0.5 + (index - 1) * 0.3;
+          ny = 0.54;
+        }
+        z = -3;
+      } else {
+        const cols = Math.max(1, Math.min(4, shownKids.length));
         const row = Math.floor(index / cols);
         const col = index % cols;
-        const inRow = Math.min(cols, shown.length - row * cols);
-        const x = (col - (inRow - 1) / 2) * spec.xStep + (row % 2 === 0 ? 0 : 0.5);
-        const y = spec.yTop - row * spec.yStep + Math.sin(index * 1.9 + depth) * 0.3;
-        const z = spec.z - row * 1.5;
-        obj.targetPos.set(x, y, z);
-        obj.targetScale = spec.scale;
-        obj.targetHaloScale = spec.scale * 2.3;
-        obj.targetDiscOpacity = spec.disc;
-        obj.targetHaloOpacity = spec.halo;
-        obj.labelMode = spec.label;
-        obj.pickable = spec.pick;
-      });
-    }
+        const inRow = Math.min(cols, shownKids.length - row * cols);
+        const colStep = cols <= 2 ? 0.17 : cols === 3 ? 0.125 : 0.098;
+        nx = 0.5 + (col - (inRow - 1) / 2) * colStep;
+        ny = row === 0 ? 0.6 : 0.705;
+        z = -4 - row * 1.2;
+      }
+      obj.relDepth = 1;
+      obj.labelMode = "child";
+      obj.pickable = true;
+      obj.targetPos.copy(screenPoint(nx, ny, z));
+      obj.targetScale = narrow ? 2.25 : 2.6;
+      obj.targetHaloScale = obj.targetScale * 2.3;
+      obj.targetDiscOpacity = 0.86;
+      obj.targetHaloOpacity = 0.46;
+    });
 
-    // Direct parents (one or several) stay in view behind and above the focus,
-    // so jumping to a node never cuts its upstream lineage out of the diagram.
-    const parents: StarObj[] = [];
+    // Direct parents sit above the focus so the diagram never cuts upstream.
+    const parentObjs: StarObj[] = [];
     for (const relation of focus.node.parents) {
       const parent = objById.get(relation.id);
       if (!parent || parent === focus || parent.relDepth !== null) continue;
-      if (parents.some((existing) => existing.node.id === parent.node.id)) continue;
-      parents.push(parent);
+      if (parentObjs.some((existing) => existing.node.id === parent.node.id)) continue;
+      parentObjs.push(parent);
     }
-    const shownParents = parents.slice(0, narrow ? 3 : 4);
+    const shownParents = parentObjs.slice(0, narrow ? 3 : 4);
+    const parentCount = shownParents.length;
+    const parentStep = narrow ? (parentCount <= 2 ? 0.36 : 0.27) : parentCount <= 2 ? 0.13 : 0.09;
     shownParents.forEach((obj, index) => {
-      const count = shownParents.length;
-      const xStep = narrow ? 3.8 : 5.2;
-      const yBase = narrow ? 10.6 : 11.8;
+      const nx = 0.5 + (index - (parentCount - 1) / 2) * parentStep;
       obj.relDepth = -1;
       obj.labelMode = "parent";
       obj.pickable = true;
-      obj.targetPos.set((index - (count - 1) / 2) * xStep, yBase + Math.sin(index * 2.1 + 1) * 0.12, -9);
+      obj.targetPos.copy(screenPoint(nx, narrow ? 0.19 : 0.175, -7));
       obj.targetScale = narrow ? 2.0 : 2.25;
       obj.targetHaloScale = obj.targetScale * 2.25;
-      obj.targetDiscOpacity = 0.74;
-      obj.targetHaloOpacity = 0.32;
+      obj.targetDiscOpacity = 0.8;
+      obj.targetHaloOpacity = 0.34;
     });
   };
 
-  let focusTween: { start: number; fromPos: THREE.Vector3; toPos: THREE.Vector3; fromTarget: THREE.Vector3; toTarget: THREE.Vector3 } | null = null;
-  const resetCamera = (): void => {
-    if (reduced) {
-      camera.position.copy(FRONT_POS);
-      controls.target.copy(FRONT_TARGET);
-      controls.update();
-      focusTween = null;
-      return;
-    }
-    focusTween = {
-      start: performance.now(),
-      fromPos: camera.position.clone(),
-      toPos: FRONT_POS.clone(),
-      fromTarget: controls.target.clone(),
-      toTarget: FRONT_TARGET.clone(),
-    };
-  };
-  const focusNode = (id: string, moveCamera: boolean): void => {
+  // Selecting a star re-stages the lineage in place but never moves the camera:
+  // whatever orbit/zoom the visitor chose is preserved.
+  const focusNode = (id: string): void => {
     if (!byId.has(id)) return;
     focusId = id;
     expanded.add(id);
@@ -737,7 +734,10 @@ async function boot(root: HTMLElement): Promise<void> {
     renderTreeState();
     const activeRow = treeRows.get(id)?.row;
     if (activeRow) activeRow.scrollIntoView({ block: "nearest" });
-    if (moveCamera) resetCamera();
+    const url = new URL(window.location.href);
+    if (id === rootNode.id) url.searchParams.delete("node");
+    else url.searchParams.set("node", id);
+    window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
   };
 
   /* ------------------------------------------------------------ projections */
@@ -750,6 +750,9 @@ async function boot(root: HTMLElement): Promise<void> {
       obj.sx = (projected.x * 0.5 + 0.5) * vw;
       obj.sy = (-projected.y * 0.5 + 0.5) * vh;
       obj.front = projected.z > -1 && projected.z < 1;
+      const distance = camera.position.distanceTo(obj.curPos);
+      const tanHalfFov = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      obj.radius = (obj.curScale * vh) / (4 * Math.max(0.1, distance) * tanHalfFov);
       if (obj.pickable && obj.relDepth !== null && obj.curDiscOpacity > 0.2 && obj.front) pickables.push(obj);
     }
   };
@@ -787,8 +790,12 @@ async function boot(root: HTMLElement): Promise<void> {
     for (const selector of [".star-hero", ".star-card.is-open", ".star-tree:not(.is-closed)", ".star-legend", ".star-hint"]) {
       const el = document.querySelector(selector);
       if (!el) continue;
-      const r = el.getBoundingClientRect();
-      if (r.width > 0 && r.height > 0) result.push({ left: r.left, top: r.top, right: r.right, bottom: r.bottom });
+      // Measure the visible hero copy, not its empty padding box, so a parent
+      // label right below the headline is not hidden on phones.
+      const rects = selector === ".star-hero" ? Array.from(el.children).map((child) => child.getBoundingClientRect()) : [el.getBoundingClientRect()];
+      for (const r of rects) {
+        if (r.width > 0 && r.height > 0) result.push({ left: r.left, top: r.top, right: r.right, bottom: r.bottom });
+      }
     }
     return result;
   };
@@ -815,6 +822,7 @@ async function boot(root: HTMLElement): Promise<void> {
     }
     candidates.sort((a, b) => a.priority - b.priority);
     const placed: Rect[] = [];
+    const compact = vw <= 640;
     for (const { obj, forced } of candidates) {
       const isParent = obj.labelMode === "parent";
       const depth = obj.relDepth ?? 0;
@@ -827,25 +835,61 @@ async function boot(root: HTMLElement): Promise<void> {
       const charW = depth === 0 ? 7.6 : isParent ? 6.5 : depth === 1 ? 6.6 : depth === 2 ? 5.8 : 5.3;
       const width = Math.max(48, name.length * charW + 18);
       const height = depth === 0 ? 36 : isParent ? 29 : depth === 1 ? 30 : 24;
-      let left = obj.sx + Math.min(72, 24 + (3 - Math.min(3, Math.max(0, depth))) * 8) + (depth === 0 ? 42 : 0);
-      let top = obj.sy - height / 2;
+      const offset = Math.min(72, 24 + (3 - Math.min(3, Math.max(0, depth))) * 8);
+      const raw: { left: number; top: number }[] = [];
       if (isParent) {
-        left = obj.sx - width / 2;
-        top = obj.sy + 33;
+        raw.push(
+          { left: obj.sx - width / 2, top: obj.sy + 33 },
+          { left: obj.sx + 30, top: obj.sy - height / 2 },
+          { left: obj.sx - width - 30, top: obj.sy - height / 2 },
+          { left: obj.sx - width / 2, top: obj.sy - height - 28 },
+        );
+      } else if (depth === 0) {
+        raw.push(
+          { left: obj.sx + 90, top: obj.sy - height / 2 },
+          { left: obj.sx - width - 42, top: obj.sy - height / 2 },
+          { left: obj.sx - width / 2, top: obj.sy + 62 },
+          { left: obj.sx - width / 2, top: obj.sy - height - 62 },
+        );
+      } else if (compact) {
+        raw.push(
+          { left: obj.sx - width / 2, top: obj.sy + 24 },
+          { left: obj.sx - width / 2, top: obj.sy - height - 24 },
+          { left: obj.sx + offset, top: obj.sy - height / 2 },
+          { left: obj.sx - width - offset, top: obj.sy - height / 2 },
+        );
+      } else {
+        raw.push(
+          { left: obj.sx + offset, top: obj.sy - height / 2 },
+          { left: obj.sx - width - offset, top: obj.sy - height / 2 },
+          { left: obj.sx - width / 2, top: obj.sy + 24 },
+          { left: obj.sx - width / 2, top: obj.sy - height - 24 },
+        );
       }
-      if (left + width > vw - 8) left = Math.max(8, obj.sx - width - 20);
-      if (left < 8) left = 8;
-      if (top < 64) top = 64;
-      if (top + height > vh - 8) top = vh - height - 8;
-      const rect: Rect = { left, top, right: left + width, bottom: top + height };
       const isFocus = obj.labelMode === "focus";
-      if (!forced && !isFocus && (placed.some((other) => intersects(rect, other)) || blockers.some((blocker) => intersects(rect, blocker)))) {
+      let chosen: { left: number; top: number; rect: Rect } | null = null;
+      for (const pos of raw) {
+        let left = pos.left;
+        let top = pos.top;
+        if (isFocus || forced) {
+          left = Math.max(8, Math.min(vw - width - 8, left));
+          top = Math.max(64, Math.min(vh - height - 8, top));
+        } else if (left < 8 || left + width > vw - 8 || top < 64 || top + height > vh - 8) {
+          continue;
+        }
+        const rect: Rect = { left, top, right: left + width, bottom: top + height };
+        if (forced || isFocus || (!placed.some((other) => intersects(rect, other)) && !blockers.some((blocker) => intersects(rect, blocker)))) {
+          chosen = { left, top, rect };
+          break;
+        }
+      }
+      if (!chosen) {
         obj.label.classList.remove("is-visible");
         continue;
       }
-      placed.push(rect);
+      placed.push(chosen.rect);
       obj.label.classList.add("is-visible");
-      obj.label.style.transform = `translate3d(${left.toFixed(1)}px, ${top.toFixed(1)}px, 0)`;
+      obj.label.style.transform = `translate3d(${chosen.left.toFixed(1)}px, ${chosen.top.toFixed(1)}px, 0)`;
     }
   };
 
@@ -858,11 +902,7 @@ async function boot(root: HTMLElement): Promise<void> {
     hovered = hit;
     canvasHost.classList.toggle("is-pointing", Boolean(hit));
   };
-  controls.addEventListener("start", () => {
-    focusTween = null;
-  });
   interactive.addEventListener("pointerdown", (event) => {
-    focusTween = null;
     pointerDown = { x: event.clientX, y: event.clientY, t: performance.now() };
     canvasHost.classList.add("is-dragging");
   });
@@ -874,7 +914,7 @@ async function boot(root: HTMLElement): Promise<void> {
     const moved = Math.hypot(event.clientX - down.x, event.clientY - down.y);
     if (moved > 7 || performance.now() - down.t > 650) return;
     const hit = pick(event.clientX, event.clientY, event.pointerType === "touch" ? 40 : 28);
-    if (hit) focusNode(hit.node.id, true);
+    if (hit) focusNode(hit.node.id);
   };
   interactive.addEventListener("pointerup", endPointer);
   interactive.addEventListener("pointercancel", () => {
@@ -899,38 +939,85 @@ async function boot(root: HTMLElement): Promise<void> {
   /* -------------------------------------------------------------------- loop */
   let lastTime = performance.now();
   let elapsed = 0;
+  const CREAM_HEX = "#F5F2EA";
+  const hideEdge = (edge: EdgeLine): void => {
+    edge.path.style.display = "none";
+    edge.arrow.style.display = "none";
+  };
   const updateEdges = (delta: number): void => {
     const ease = 1 - Math.pow(0.001, delta);
     for (const edge of edgeLines) {
       const a = objById.get(edge.from);
       const b = objById.get(edge.to);
-      const active = Boolean(a && b && a.relDepth !== null && b.relDepth !== null && b.relDepth <= 4);
-      const upstream = edge.to === focusId && a?.relDepth === -1 && b?.relDepth === 0;
-      const targetOpacity = active
-        ? upstream
-          ? 0.52
-          : edge.from === focusId
-            ? 0.62
-            : Math.max(0.06, 0.34 - (b?.relDepth ?? 0) * 0.07)
-        : 0;
+      if (!a || !b) continue;
+      const visible = Boolean(
+        a.front &&
+          b.front &&
+          a.relDepth !== null &&
+          b.relDepth !== null &&
+          b.relDepth <= 2 &&
+          a.targetDiscOpacity > 0.02 &&
+          b.targetDiscOpacity > 0.02,
+      );
+      const upstream = edge.to === focusId && a.relDepth === -1 && b.relDepth === 0;
+      const directChild = edge.from === focusId && b.relDepth === 1;
+      const targetOpacity = visible ? (upstream ? 1 : directChild ? 0.95 : 0) : 0;
       edge.curOpacity += (targetOpacity - edge.curOpacity) * ease;
-      edge.line.visible = edge.curOpacity > 0.015;
-      edge.material.opacity = edge.curOpacity;
-      if (!active || !a || !b) continue;
-      const p0 = a.curPos;
-      const p1 = b.curPos;
-      const dist = p0.distanceTo(p1);
-      const control = p0.clone().add(p1).multiplyScalar(0.5);
-      control.y += 0.7 + dist * 0.06 + ((edge.seed % 5) - 2) * 0.2;
-      const arr = edge.positions;
-      for (let i = 0; i <= SEGMENTS; i += 1) {
-        const t = i / SEGMENTS;
-        const inv = 1 - t;
-        arr[i * 3] = inv * inv * p0.x + 2 * inv * t * control.x + t * t * p1.x;
-        arr[i * 3 + 1] = inv * inv * p0.y + 2 * inv * t * control.y + t * t * p1.y;
-        arr[i * 3 + 2] = inv * inv * p0.z + 2 * inv * t * control.z + t * t * p1.z;
+      const op = Math.min(1, edge.curOpacity);
+      const dx = b.sx - a.sx;
+      const dy = b.sy - a.sy;
+      const len = Math.hypot(dx, dy);
+      if (!visible || op < 0.025 || len < 12) {
+        hideEdge(edge);
+        continue;
       }
-      edge.geometry.attributes.position.needsUpdate = true;
+      const ux = dx / len;
+      const uy = dy / len;
+      const startPad = Math.min(len * 0.35, a.radius * 0.94);
+      const endPad = Math.min(len * 0.35, b.radius * 1.02);
+      if (len < startPad + endPad + 14) {
+        hideEdge(edge);
+        continue;
+      }
+      const x1 = a.sx + ux * startPad;
+      const y1 = a.sy + uy * startPad;
+      const x2 = b.sx - ux * endPad;
+      const y2 = b.sy - uy * endPad;
+      let cx = (x1 + x2) / 2;
+      let cy = (y1 + y2) / 2;
+      if (!upstream) {
+        const bend = Math.min(38, len * 0.13) * (edge.seed % 2 === 0 ? 1 : -1);
+        cx += -uy * bend;
+        cy += ux * bend;
+      }
+      const stroke = upstream ? CREAM_HEX : edge.color;
+      edge.path.setAttribute(
+        "d",
+        `M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`,
+      );
+      edge.path.setAttribute("stroke", stroke);
+      edge.path.setAttribute("stroke-width", upstream ? "2.6" : "2.1");
+      edge.path.setAttribute("stroke-dasharray", upstream ? "none" : "8 6");
+      edge.path.setAttribute("opacity", op.toFixed(3));
+      edge.path.style.display = "block";
+
+      let tx = x2 - cx;
+      let ty = y2 - cy;
+      const tl = Math.hypot(tx, ty) || 1;
+      tx /= tl;
+      ty /= tl;
+      const size = upstream ? 12 : 10;
+      const baseX = x2 - tx * size;
+      const baseY = y2 - ty * size;
+      const nx = -ty;
+      const ny = tx;
+      edge.arrow.setAttribute(
+        "d",
+        `M ${x2.toFixed(1)} ${y2.toFixed(1)} L ${(baseX + nx * size * 0.55).toFixed(1)} ${(baseY + ny * size * 0.55).toFixed(1)} L ${(baseX - nx * size * 0.55).toFixed(1)} ${(baseY - ny * size * 0.55).toFixed(1)} Z`,
+      );
+      edge.arrow.setAttribute("fill", stroke);
+      edge.arrow.setAttribute("opacity", op.toFixed(3));
+      edge.arrow.style.display = "block";
     }
   };
   const animate = (now: number): void => {
@@ -939,13 +1026,6 @@ async function boot(root: HTMLElement): Promise<void> {
     const delta = Math.min(0.05, (now - lastTime) / 1000);
     lastTime = now;
     elapsed += delta;
-    if (focusTween) {
-      const t = Math.min(1, (now - focusTween.start) / 700);
-      const ease = 1 - Math.pow(1 - t, 3);
-      camera.position.lerpVectors(focusTween.fromPos, focusTween.toPos, ease);
-      controls.target.lerpVectors(focusTween.fromTarget, focusTween.toTarget, ease);
-      if (t >= 1) focusTween = null;
-    }
     const ease = 1 - Math.pow(0.0015, delta);
     starObjs.forEach((obj, index) => {
       obj.curPos.lerp(obj.targetPos, ease);
@@ -964,18 +1044,21 @@ async function boot(root: HTMLElement): Promise<void> {
       obj.halo.visible = obj.curHaloOpacity > 0.01;
     });
     bgStars.rotation.y += delta * 0.004;
-    updateEdges(delta);
     controls.update();
     renderer.render(scene, camera);
     projectAll();
+    updateEdges(delta);
     layoutLabels();
   };
 
-  // Init: Linux is the root focus; desktop opens the lineage sidebar.
+  // Init: a ?node=<id> deep link wins; otherwise Linux is the root focus.
   setTreeOpen(treeOpen);
-  focusNode(rootNode.id, false);
+  const requestedId = new URLSearchParams(window.location.search).get("node");
+  const initialId = requestedId && byId.has(requestedId) ? requestedId : rootNode.id;
+  focusNode(initialId);
   renderer.render(scene, camera);
   projectAll();
+  updateEdges(0.05);
   layoutLabels();
   requestAnimationFrame(animate);
   requestAnimationFrame(() => {

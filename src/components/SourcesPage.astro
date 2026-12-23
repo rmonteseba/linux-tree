@@ -1,0 +1,270 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "./SiteHeader.astro";
+import SiteFooter from "./SiteFooter.astro";
+import Icon from "./Icon.astro";
+import AdSlot from "./AdSlot.astro";
+import { stats } from "../lib/registry";
+import { paths } from "../lib/i18n";
+import "../styles/article.css";
+
+interface Props {
+  lang: "es" | "en";
+}
+const { lang } = Astro.props;
+const es = lang === "es";
+const site = Astro.site ?? new URL("https://arboldelinux.pages.dev");
+const canonical = paths.sources(lang);
+const altHref = paths.sources(lang === "es" ? "en" : "es");
+const families = stats.families - 1;
+
+const c = es
+  ? {
+      title: "Fuentes y método — Árbol de Linux",
+      description:
+        "Cómo se construyó el cielo 3D del árbol de Linux: criterios de selección, fechas, tipos de linaje, fuentes, publicidad y verificación para buscadores.",
+      crumb: "Fuentes y método",
+      eyebrow: "Método · versión 0.2",
+      h1a: "Un mapa curado,",
+      h1b: "no un censo.",
+      lede: `El árbol reúne ${stats.projects} proyectos y ${families} familias para contar cómo se diversificó Linux desde 1991. No están todas las distribuciones que existen —serían cientos o miles—, sino las que explican mejor las ramas, los cambios de base y las ideas que se repitieron.`,
+      s1t: "Qué entra y qué no",
+      s1p1: `Hay una raíz (el kernel), ${families} familias y ${stats.projects} proyectos: ${stats.nodes} nodos en total. El criterio es de <strong>influencia estructural</strong>: que un proyecto haya creado una rama grande, inaugurado una forma de trabajar o cambiado de base de manera significativa. Por eso conviven distribuciones masivas como Ubuntu con proyectos pequeños como LFS.`,
+      s1p2: `El mapa incluye ${stats.archived} proyectos descontinuados porque su historia explica el presente: sin el CentOS clásico no se entienden Rocky y AlmaLinux; sin el primer SteamOS no se entiende SteamOS 3. Las distribuciones que son sólo un sabor de escritorio de otra (Kubuntu, Xubuntu y compañía) se mencionan en su ficha cuando ayuda, pero no se dibujan como nodos separados.`,
+      s2t: "Cómo leer el cielo",
+      s2parent: "Línea sólida con flecha",
+      s2parentD: "Es el papá (o uno de los papás) del nodo enfocado: la flecha entra en el foco.",
+      s2child: "Línea punteada con flecha",
+      s2childD: "Es una hija o derivada directa: la flecha sale del foco hacia la estrella hija.",
+      s2deep: "Líneas tenues y puntos pequeños",
+      s2deepD: "Nietos y generaciones más profundas se van atenuando; los que no caben siguen accesibles desde el árbol de linaje lateral.",
+      s2color: "Color",
+      s2colorD: "La etapa de origen: ámbar (1991—1994), coral (1995—2003), cian (2004—2009), violeta (2010—2016) y menta (2017—2026).",
+      s2focus: "Tamaño y posición",
+      s2focusD: "La estrella enfocada es la más grande y está al frente; sus papás quedan arriba y detrás, y sus hijas detrás y más pequeñas. Al seleccionar otra estrella se conserva la perspectiva de cámara que hayas elegido.",
+      s3t: "Fechas y relaciones",
+      s3p1: `El año de un nodo es el de su <strong>origen o primer lanzamiento público</strong>, según el caso: el proyecto pudo empezar antes y madurar después. Por eso Gentoo figura en 2000 (Enoch nació en 1999 y Gentoo 1.0 llegó en 2002) y NixOS en 2006 (Nix existe desde 2003). Cuando la fecha de origen y la primera estable difieren mucho, la ficha lo explica.`,
+      s3p2: `Las relaciones también son una simplificación deliberada. Un proyecto puede tener dos bases —MX Linux bebe de antiX y Debian— y una misma distribución puede cambiar de familia con los años: SteamOS clásico (2013, Debian) y SteamOS 3 (2022, Arch) son dos nodos porque son dos decisiones técnicas distintas. Qubes OS usa Fedora como plantilla principal, y ChromeOS usa herramientas de Gentoo: se dibujan como derivaciones porque esa es la base que declaran.`,
+      s4t: "Datos, validación y límites",
+      s4p1: `Todo el contenido vive en un único registro bilingüe (<code>src/data/registry.json</code>), descargable en <code>/data/registry.json</code>. El build comprueba que los identificadores sean únicos, que cada padre exista y que los cuatro textos de cada nodo estén en español e inglés. El cielo tiene ${stats.nodes} nodos y ${stats.edges} relaciones; los logos viven en <code>public/logos/</code> con su manifiesto de procedencia.`,
+      s4p2: "Límites honestos: no es un inventario exhaustivo, algunas fechas tienen discrepancias entre fuentes y ciertas relaciones son discutibles. Si encuentras un error, la ficha y el archivo de datos son el lugar para corregirlo.",
+      s5t: "Publicidad y monetización",
+      s5p1: "El prototipo reserva espacios publicitarios en las fichas, pero <strong>todavía no muestra anuncios reales</strong>. Cuando exista una cuenta de AdSense aprobada (o un patrocinador), las variables <code>PUBLIC_ADSENSE_CLIENT</code> y <code>PUBLIC_ADSENSE_SLOT</code> activan el script y las unidades sin cambiar el diseño. Los espacios están etiquetados como «Publicidad» para no confundirlos con contenido.",
+      s5p2: "La hipótesis de negocio es sencilla: tráfico orgánico de personas que buscan «árbol genealógico de Linux», «historia de Debian» o «distribuciones basadas en Arch», más enlaces de afiliado o patrocinio de proyectos open source si el tráfico lo justifica. No hay analítica instalada en este prototipo.",
+      s6t: "Buscadores e indexación",
+      s6p1: "El cielo 3D es una aplicación, pero cada nodo tiene una ficha estática en <code>/distro/&lt;id&gt;/</code> (y su versión inglesa en <code>/en/distro/&lt;id&gt;/</code>) con su texto completo, enlaces internos y datos estructurados; además hay un directorio estático en <code>/directorio/</code> y <code>/en/directory/</code>. El sitio publica <code>robots.txt</code>, un sitemap bilingüe y metadatos Open Graph, con canónicas y alternates <code>hreflang</code>.",
+      s6p2: "El antiguo mapa interactivo 2D se archivó en diciembre de 2026: sus direcciones antiguas redirigen al cielo 3D y su código queda en el historial de Git. Para conectar Google Search Console sólo falta verificar la propiedad: el token se pasa en <code>GOOGLE_SITE_VERIFICATION</code> al construir.",
+      refsEyebrow: "Referencias clave",
+      refsTitle: "Fuentes que resolvieron fechas y relaciones",
+      refs: [
+        { name: "Linux Kernel Archives", url: "https://www.kernel.org/", d: "Historial de versiones del kernel." },
+        { name: "Debian — About Debian", url: "https://www.debian.org/intro/about", d: "Origen, gobernanza y filosofía del proyecto." },
+        { name: "Fedora Wiki — History of Red Hat Linux", url: "https://fedoraproject.org/wiki/History_of_Red_Hat_Linux", d: "Fechas de RHEL y la transición a Fedora." },
+        { name: "SUSE — How SUSE builds its Enterprise Linux distribution", url: "https://www.suse.com/blog/how-suse-builds-its-enterprise-linux-distribution-part-1", d: "La base Slackware de 1994 y el salto a Jurix en 1996." },
+        { name: "Proxmox — 10-year anniversary", url: "https://proxmox.com/en/about/company-details/press-releases/proxmox-ve-turns-10", d: "Primera versión pública de Proxmox VE en abril de 2008." },
+        { name: "Nura — Project rebrand: Nura", url: "https://nura.eco/blog/2026/09/27/nura-rename/", d: "El cambio de nombre de postmarketOS en septiembre de 2026." },
+        { name: "Clear Linux — End of life notice", url: "https://community.clearlinux.org/t/all-good-things-come-to-an-end-shutting-down-clear-linux-os/10716", d: "Cierre del proyecto el 18 de julio de 2025." },
+        { name: "Bazzite — 1.0 announcement", url: "https://universal-blue.discourse.group/t/bazzite-1-0-announcement/49", d: "Primera versión estable, agosto de 2023." },
+      ],
+      refsNote: "Cada ficha enlaza además a su artículo de Wikipedia en inglés, que se usó como referencia enciclopédica de contraste. Los datos se revisaron en diciembre de 2026.",
+      ctaEyebrow: "Volver al cielo",
+      ctaTitle: "La mejor forma de entenderlo es recorrerlo.",
+      ctaBtn: "Abrir el cielo 3D",
+    }
+  : {
+      title: "Sources and method — Linux Tree",
+      description:
+        "How the Linux tree 3D sky was built: selection criteria, dates, lineage types, sources, advertising and search-engine verification.",
+      crumb: "Sources and method",
+      eyebrow: "Method · version 0.2",
+      h1a: "A curated map,",
+      h1b: "not a census.",
+      lede: `The tree gathers ${stats.projects} projects and ${families} families to tell how Linux diversified since 1991. It does not include every distribution in existence —there are hundreds or thousands— but the ones that best explain the branches, base changes and ideas that repeated.`,
+      s1t: "What is in and what is not",
+      s1p1: `There is one root (the kernel), ${families} families and ${stats.projects} projects: ${stats.nodes} nodes in total. The criterion is <strong>structural influence</strong>: a project created a large branch, pioneered a way of working or changed its base in a meaningful way. That is why huge distributions such as Ubuntu sit next to small projects such as LFS.`,
+      s1p2: `The map includes ${stats.archived} discontinued projects because their history explains the present: without classic CentOS you cannot understand Rocky and AlmaLinux; without the first SteamOS you cannot understand SteamOS 3. Distributions that are only a desktop flavour of another (Kubuntu, Xubuntu and friends) are mentioned in their page when useful, but are not drawn as separate nodes.`,
+      s2t: "How to read the sky",
+      s2parent: "Solid line with arrow",
+      s2parentD: "It is the parent (or one of the parents) of the focused node: the arrow points into the focus.",
+      s2child: "Dashed line with arrow",
+      s2childD: "It is a direct child or derivative: the arrow leaves the focus towards the child star.",
+      s2deep: "Faint lines and small dots",
+      s2deepD: "Grandchildren and deeper generations fade out; those that do not fit remain reachable from the side lineage tree.",
+      s2color: "Colour",
+      s2colorD: "The era of origin: amber (1991—1994), coral (1995—2003), cyan (2004—2009), violet (2010—2016) and mint (2017—2026).",
+      s2focus: "Size and position",
+      s2focusD: "The focused star is the largest and sits in front; its parents sit above and behind, and its children behind and smaller. Selecting another star keeps whatever camera perspective you chose.",
+      s3t: "Dates and relationships",
+      s3p1: `A node's year is its <strong>origin or first public release</strong>, whichever applies: the project may have started earlier and matured later. That is why Gentoo appears in 2000 (Enoch was born in 1999 and Gentoo 1.0 arrived in 2002) and NixOS in 2006 (Nix exists since 2003). When the origin date and the first stable release differ a lot, the page explains it.`,
+      s3p2: `Relationships are also a deliberate simplification. A project can have two bases —MX Linux draws from antiX and Debian— and the same distribution can change family over the years: classic SteamOS (2013, Debian) and SteamOS 3 (2022, Arch) are two nodes because they are two different technical decisions. Qubes OS uses Fedora as its main template, and ChromeOS uses Gentoo tools: they are drawn as derivatives because that is the base they declare.`,
+      s4t: "Data, validation and limits",
+      s4p1: `All content lives in one bilingual registry (<code>src/data/registry.json</code>), downloadable at <code>/data/registry.json</code>. The build checks that identifiers are unique, every parent exists and all four prose fields for every node are present in Spanish and English. The sky has ${stats.nodes} nodes and ${stats.edges} relationships; logos live in <code>public/logos/</code> with their provenance manifest.`,
+      s4p2: "Honest limits: this is not an exhaustive inventory, some dates differ between sources and certain relationships are debatable. If you find a mistake, the page and the data file are the place to fix it.",
+      s5t: "Advertising and monetisation",
+      s5p1: "The prototype reserves advertising spaces on the pages, but <strong>does not show real ads yet</strong>. Once there is an approved AdSense account (or a sponsor), the <code>PUBLIC_ADSENSE_CLIENT</code> and <code>PUBLIC_ADSENSE_SLOT</code> variables enable the script and units without changing the design. Spaces are labelled “Advertising” so they are not confused with content.",
+      s5p2: "The business hypothesis is simple: organic traffic from people searching for “Linux family tree”, “history of Debian” or “Arch-based distributions”, plus affiliate links or open-source project sponsorship if traffic justifies it. No analytics are installed in this prototype.",
+      s6t: "Search engines and indexing",
+      s6p1: "The 3D sky is an application, but every node has a static page at <code>/distro/&lt;id&gt;/</code> (and its English version at <code>/en/distro/&lt;id&gt;/</code>) with its full text, internal links and structured data; there is also a static directory at <code>/directorio/</code> and <code>/en/directory/</code>. The site publishes <code>robots.txt</code>, a bilingual sitemap and Open Graph metadata, with canonical URLs and <code>hreflang</code> alternates.",
+      s6p2: "The old interactive 2D map was archived in December 2026: its old URLs redirect to the 3D sky and its code remains in Git history. To connect Google Search Console, only ownership verification remains: the token is passed in <code>GOOGLE_SITE_VERIFICATION</code> at build time.",
+      refsEyebrow: "Key references",
+      refsTitle: "Sources that settled dates and relationships",
+      refs: [
+        { name: "Linux Kernel Archives", url: "https://www.kernel.org/", d: "Kernel release history." },
+        { name: "Debian — About Debian", url: "https://www.debian.org/intro/about", d: "Origin, governance and philosophy of the project." },
+        { name: "Fedora Wiki — History of Red Hat Linux", url: "https://fedoraproject.org/wiki/History_of_Red_Hat_Linux", d: "RHEL dates and the transition to Fedora." },
+        { name: "SUSE — How SUSE builds its Enterprise Linux distribution", url: "https://www.suse.com/blog/how-suse-builds-its-enterprise-linux-distribution-part-1", d: "The 1994 Slackware base and the 1996 move to Jurix." },
+        { name: "Proxmox — 10-year anniversary", url: "https://proxmox.com/en/about/company-details/press-releases/proxmox-ve-turns-10", d: "First public Proxmox VE release in April 2008." },
+        { name: "Nura — Project rebrand: Nura", url: "https://nura.eco/blog/2026/09/27/nura-rename/", d: "postmarketOS renamed to Nura in September 2026." },
+        { name: "Clear Linux — End of life notice", url: "https://community.clearlinux.org/t/all-good-things-come-to-an-end-shutting-down-clear-linux-os/10716", d: "Project shutdown on 18 July 2025." },
+        { name: "Bazzite — 1.0 announcement", url: "https://universal-blue.discourse.group/t/bazzite-1-0-announcement/49", d: "First stable release, August 2023." },
+      ],
+      refsNote: "Each page also links to its English Wikipedia article, used as an encyclopaedic cross-reference. Data was reviewed in December 2026.",
+      ctaEyebrow: "Back to the sky",
+      ctaTitle: "The best way to understand it is to explore it.",
+      ctaBtn: "Open the 3D sky",
+    };
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  name: c.title,
+  url: new URL(canonical, site).href,
+  inLanguage: lang,
+  dateModified: "2026-12-21",
+  isPartOf: { "@type": "WebSite", name: es ? "Árbol de Linux" : "Linux Tree", url: site.href },
+  description: c.description,
+};
+---
+
+<BaseLayout
+  title={c.title}
+  description={c.description}
+  canonicalPath={canonical}
+  bodyClass="article-page sources-page"
+  lang={lang}
+  era={{ color: "#49D6E9", rgb: "73,214,233" }}
+  jsonLd={jsonLd}
+  alternates={[
+    { hreflang: "es", href: "/fuentes/" },
+    { hreflang: "en", href: "/en/sources/" },
+    { hreflang: "x-default", href: "/fuentes/" },
+  ]}
+>
+  <div class="site-shell">
+    <SiteHeader lang={lang} altHref={altHref} current="sources" />
+
+    <main class="article sources">
+      <nav class="crumbs" aria-label={es ? "Miga de pan" : "Breadcrumb"}>
+        <a href={paths.home(lang)}>{es ? "Árbol de Linux" : "Linux Tree"}</a>
+        <span aria-hidden="true">/</span>
+        <span>{c.crumb}</span>
+      </nav>
+
+      <header class="article__hero">
+        <p class="eyebrow"><span class="eyebrow__line"></span>{c.eyebrow}</p>
+        <h1>{c.h1a}<br />{c.h1b}</h1>
+        <p class="article__lede">{c.lede}</p>
+      </header>
+
+      <div class="sources-grid">
+        <section>
+          <span class="sources__num">01</span>
+          <h2>{c.s1t}</h2>
+          <p set:html={c.s1p1} />
+          <p set:html={c.s1p2} />
+        </section>
+
+        <section>
+          <span class="sources__num">02</span>
+          <h2>{c.s2t}</h2>
+          <dl class="legend sky-key">
+            <div>
+              <dt><span class="keyline keyline--parent" aria-hidden="true"></span>{c.s2parent}</dt>
+              <dd>{c.s2parentD}</dd>
+            </div>
+            <div>
+              <dt><span class="keyline keyline--child" aria-hidden="true"></span>{c.s2child}</dt>
+              <dd>{c.s2childD}</dd>
+            </div>
+            <div>
+              <dt><span class="legend__dot"></span>{c.s2color}</dt>
+              <dd>{c.s2colorD}</dd>
+            </div>
+            <div>
+              <dt><span class="legend__shape legend__shape--square"></span>{c.s2deep}</dt>
+              <dd>{c.s2deepD}</dd>
+            </div>
+            <div>
+              <dt><span class="legend__shape"></span>{c.s2focus}</dt>
+              <dd>{c.s2focusD}</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section>
+          <span class="sources__num">03</span>
+          <h2>{c.s3t}</h2>
+          <p set:html={c.s3p1} />
+          <p set:html={c.s3p2} />
+        </section>
+
+        <section>
+          <span class="sources__num">04</span>
+          <h2>{c.s4t}</h2>
+          <p set:html={c.s4p1} />
+          <p set:html={c.s4p2} />
+        </section>
+
+        <section>
+          <span class="sources__num">05</span>
+          <h2>{c.s5t}</h2>
+          <p set:html={c.s5p1} />
+          <p set:html={c.s5p2} />
+        </section>
+
+        <section>
+          <span class="sources__num">06</span>
+          <h2>{c.s6t}</h2>
+          <p set:html={c.s6p1} />
+          <p set:html={c.s6p2} />
+        </section>
+      </div>
+
+      <section class="sources-refs" aria-labelledby="refs-title">
+        <span class="eyebrow">{c.refsEyebrow}</span>
+        <h2 id="refs-title">{c.refsTitle}</h2>
+        <ul>
+          {c.refs.map((ref) => (
+            <li>
+              <a href={ref.url} target="_blank" rel="noopener noreferrer">{ref.name}</a>
+              <span>{ref.d}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="sources-note">{c.refsNote}</p>
+      </section>
+
+      <AdSlot variant="inline" lang={lang} />
+
+      <div class="sources-cta">
+        <div>
+          <span class="eyebrow">{c.ctaEyebrow}</span>
+          <h2>{c.ctaTitle}</h2>
+        </div>
+        <a class="btn btn--primary" href={paths.home(lang)}>
+          {c.ctaBtn}
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+    </main>
+
+    <SiteFooter lang={lang} />
+  </div>
+</BaseLayout>
+
+<style>
+  .keyline { position: relative; display: inline-block; width: 32px; height: 2px; margin-right: 8px; vertical-align: middle; background: #F5F2EA; }
+  .keyline::after { content: ""; position: absolute; right: -1px; top: 50%; transform: translateY(-50%); border-left: 7px solid #F5F2EA; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+  .keyline--child { background: none; border-top: 2px dashed #49D6E9; height: 0; }
+  .keyline--child::after { border-left-color: #49D6E9; }
+</style>
