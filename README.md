@@ -222,8 +222,10 @@ A second, explorable view reads `/data/registry.json` at runtime and paints one
 glowing star per node with **its distro logo at the centre**, coloured halos by
 era, thin curved lineage filaments and a starfield backdrop. It is staged by
 lineage depth around the focused node: the kernel (or whatever node you jump
-to) is the large front star with its HUD card, direct children sit behind it
-smaller and dimmer (up to 10 on desktop / 4 on phone, majors first), then
+to) is the large front star with its HUD card, its direct parent or parents sit
+behind and above it as dimmer, clickable stars with a distinct label border
+(so the diagram keeps the upstream lineage in view), direct children sit behind
+it smaller and dimmer (up to 10 on desktop / 4 on phone, majors first), then
 grandchildren and generations 3–4 shrink almost to ghosts. Everything else
 stays reachable from the **lineage tree sidebar** (`ÁRBOL` / `Tree`), which
 lists all 61 nodes, highlights the current location, expands ancestors on

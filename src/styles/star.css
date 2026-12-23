@@ -577,6 +577,14 @@ body.star-page .grain {
 .star-tree__row.is-active .star-tree__node { color: #fff; font-weight: 600; }
 .star-tree-backdrop { display: none; }
 
+.star-label.is-parent {
+  opacity: 0.9;
+  padding: 3px 9px 3px 8px;
+  border-left: 2px solid var(--c, #49D6E9);
+  background: rgba(3, 6, 14, 0.52);
+}
+.star-label.is-parent strong { color: rgba(245, 242, 234, 0.88); font-size: 12px; font-weight: 500; }
+.star-label.is-parent em { font-size: 8.5px; opacity: 0.75; }
 .star-label.is-depth1 { opacity: 0.82; background: rgba(3, 6, 14, 0.26); }
 .star-label.is-depth1 strong { color: rgba(245, 242, 234, 0.86); font-size: 12px; font-weight: 500; }
 .star-label.is-depth2 { opacity: 0.62; padding: 1px 6px; background: rgba(3, 6, 14, 0.24); }
